@@ -293,17 +293,47 @@ async function fetchIcons() {
     const items = {};
     // 依版本由新到舊排列每個賽季的英雄，之後挑出與目前陣容最吻合的賽季
     const sets = Object.entries(json.sets || {})
-      .map(([k, v]) => [Number(k) || 0, (v.champions || []).filter((c) => c.name && (c.squareIcon || c.icon))])
-      .sort((a, b) => b[0] - a[0])
-      .map(([, champs]) => champs);
+      .map(([k, v]) => [Number(k) || 0, (v.champions || []).filter((c) => c.name && (c.squareIcon || c.icon)), v.traits || []])
+      .sort((a, b) => b[0] - a[0]);
+    const full = sets.map(([, champions, traits]) => ({ champions, traits }));
     for (const it of json.items || []) {
       if (it.name && it.icon && !items[it.name]) items[it.name] = cdragonAsset(it.icon);
     }
-    return { sets, items };
+    return { sets: full.map((x) => x.champions), full, items };
   } catch (e) {
     console.warn(`⚠ 無法取得 Community Dragon 圖示：${e.message}`);
-    return { sets: [], items: {} };
+    return { sets: [], full: [], items: {} };
   }
+}
+
+/**
+ * OP.GG 沒給羈絆的英雄（通常是沒上榜的英雄），用 Community Dragon 同賽季資料補上羈絆與費用。
+ * 羈絆不在 OP.GG 清單時，用 Community Dragon 的門檻資料新增。
+ */
+export function fillFromCdragon(full, details) {
+  if (!full?.length) return;
+  const known = new Set(Object.keys(details.champions));
+  const set = [...full].sort((a, b) => b.champions.filter((c) => known.has(c.name)).length - a.champions.filter((c) => known.has(c.name)).length)[0];
+  if (!set) return;
+  const byName = new Map(set.champions.map((c) => [c.name, c]));
+  const traitByName = new Map((set.traits || []).map((t) => [t.name, t]));
+  const filled = [];
+  for (const [name, d] of Object.entries(details.champions)) {
+    if (d.traits?.length) continue;
+    const c = byName.get(name);
+    const traits = (c?.traits || []).filter(Boolean);
+    if (!traits.length) continue;
+    d.traits = traits;
+    if (!d.cost && Number.isFinite(c.cost)) d.cost = c.cost;
+    for (const t of traits) {
+      if (details.traits[t]) continue;
+      const src = traitByName.get(t);
+      const levels = (src?.effects || []).filter((e) => Number.isFinite(e.minUnits) && e.minUnits > 0).map((e) => ({ count: e.minUnits, style: Number(e.style) || 0 }));
+      details.traits[t] = { levels: levels.length > 1 ? levels : [], desc: cleanDescription(src?.desc || ''), image: null };
+    }
+    filled.push(name);
+  }
+  if (filled.length) console.log(`從 Community Dragon 補上羈絆：${filled.join('、')}`);
 }
 
 /** 先用與陣容棋子重疊最多的賽季，再用其他賽季補缺 */
@@ -385,6 +415,7 @@ async function run({ dry }) {
   // 有羈絆資料最多的頁面先處理，其他頁補上缺的英雄
   const tablesList = [...(opggAssets.tables || [])].sort((a, b) => (b.traits?.length || 0) - (a.traits?.length || 0));
   for (const t of tablesList) enrichFromTables(t, icons, details);
+  fillFromCdragon(rawIcons.full, details);
   const noTraits = Object.entries(details.champions).filter(([, c]) => !c.traits?.length).map(([n]) => n);
   if (noTraits.length) {
     console.warn(`⚠ 沒有羈絆資料的英雄：${noTraits.join('、')}`);

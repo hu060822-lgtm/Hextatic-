@@ -136,3 +136,12 @@ test('tables：羈絆、解鎖、合成（含格式不同的欄位）', async ()
   assert.deepEqual(details.items['無盡之刃'].from, ['暴風之劍', '格鬥手套']);
   assert.equal(icons.items['暴風之劍'], 'a');
 });
+
+test('fillFromCdragon 補上沒有羈絆的英雄', async () => {
+  const { fillFromCdragon } = await import('../fetch-data.mjs');
+  const details = { champions: { a: { cost: 1, traits: ['X'] }, baron: { cost: 7 } }, traits: { X: { levels: [] } } };
+  const full = [{ champions: [{ name: 'a', traits: ['X'] }, { name: 'baron', cost: 7, traits: ['X', 'Y'] }], traits: [{ name: 'Y', effects: [{ minUnits: 2, style: 1 }, { minUnits: 4, style: 3 }] }] }];
+  fillFromCdragon(full, details);
+  assert.deepEqual(details.champions.baron.traits, ['X', 'Y']);
+  assert.deepEqual(details.traits.Y.levels.map((l) => l.count), [2, 4]);
+});
