@@ -15,7 +15,7 @@ import {
   parseTables, parseTitle, parsePatch, parseSet, num, columnIndex,
   parseCarryItems, splitList,
 } from './lib/markdown.mjs';
-import { extractAssets, mergeAssets, extractTables, cleanDescription } from './lib/opgg-html.mjs';
+import { extractAssets, mergeAssets, extractTables, cleanDescription, unescapePayload } from './lib/opgg-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.join(ROOT, 'app', 'data');
@@ -201,6 +201,14 @@ async function fetchOpggAssets() {
       const html = await fetchText(url, { retries: 2, accept: 'text/html,application/xhtml+xml' });
       list.push(extractAssets(html));
       const t = extractTables(html);
+      if (process.env.DEBUG_PAGES && EXTRA_PAGES.includes(page)) {
+        const u = unescapePayload(html);
+        for (const name of ['銳空', '巴龍納什']) {
+          const i = u.indexOf(`"${name}"`);
+          console.log(`DEBUG ${page} ${name} @${i}: ${i >= 0 ? u.slice(Math.max(0, i - 300), i + 500).replace(/\s+/g, ' ') : '-'}`);
+        }
+        console.log(`DEBUG ${page} keys: ${[...new Set([...u.matchAll(/"([a-zA-Z]+)":\[\{/g)].map((m) => m[1]))].slice(0, 40).join(',')}`);
+      }
       if (t?.champions?.length) {
         tablesList.push(t);
         console.log(`${page}：tables 英雄 ${t.champions.length}、羈絆 ${t.traits?.length || 0}、裝備 ${t.items?.length || 0}`);
