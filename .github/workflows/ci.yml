@@ -17,6 +17,8 @@ jobs:
         run: node scripts/fetch-data.mjs
       - name: OP.GG 圖片格式診斷
         run: node scripts/dev/probe-images.mjs || true
+      - name: 輸出資料快照（暫時，供開發預覽）
+        run: echo "DATA_B64:$(tar czf - app/data/*.json | base64 -w0)"
       - name: 上傳抓到的資料（方便檢查）
         uses: actions/upload-artifact@v4
         with:
