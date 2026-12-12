@@ -192,8 +192,8 @@ export function compExtras(payload) {
   const champ = (i) => T.champions?.[i]?.name;
   const item = (i) => T.items?.[i]?.name;
   for (const c of payload.value.comps) {
-    if (!c?.name || out[c.name]) continue;
-    out[c.name] = {
+    if (!c?.name) continue;
+    (out[c.name] ||= []).push({
       id: c.id || null,
       opTier: c.integratedTier?.tier || null,
       opRank: c.integratedTier?.rank ?? null,
@@ -209,9 +209,26 @@ export function compExtras(payload) {
         core: !!u.isCore,
         items: (u.items || []).map(item).filter(Boolean),
       })).filter((u) => u.name),
-    };
+    });
   }
   return out;
+}
+
+/**
+ * 幫統計陣容找對應的補充資料：名稱相同（忽略括號裡的「徽章」等說明）中，棋子重疊最多的那個；
+ * 名稱對不上時，棋子幾乎一樣（最多差 1 隻）也算。
+ */
+export function matchExtra(comp, extras) {
+  const strip = (n) => String(n).replace(/[（(][^）)]*[）)]/g, '').replace(/\s+/g, '');
+  const all = Object.entries(extras).flatMap(([name, arr]) => arr.map((x) => ({ name, x })));
+  const overlap = (x) => x.units.filter((u) => comp.units.includes(u.name)).length;
+  const ranked = all.map((e) => ({ ...e, ov: overlap(e.x), same: strip(e.name) === strip(comp.name) }))
+    .sort((a, b) => b.same - a.same || b.ov - a.ov);
+  const best = ranked[0];
+  if (!best) return null;
+  if (best.same && best.ov >= Math.min(comp.units.length, 4)) return best.x;
+  const close = ranked.filter((e) => e.ov >= comp.units.length - 1).sort((a, b) => b.ov - a.ov)[0];
+  return close ? close.x : null;
 }
 
 /**

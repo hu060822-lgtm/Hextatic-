@@ -171,10 +171,11 @@ test('陣容頁 payload：OP 評級、完整出裝；詳細頁站位；菁英推
   const wrap = (o) => `<script>self.__next_f.push([1,"${JSON.stringify(o).replace(/"/g, '\\"')}"])</script>`;
   const tables = { champions: [{ name: '艾希' }, { name: '安妮' }], items: [{ name: '無盡之刃' }, { name: '皇冠守衛' }], traits: [] };
   const list = wrap({ tables, value: { comps: [{ id: 'abc', name: '重裝戰士 艾希', integratedTier: { tier: 'A', rank: 4 }, stats: { score: 3.87, top2Rate: 0.2773 }, level: 8, isReroll: true, units: [{ champion: 0, items: [0], star: 3, role: 'carry', isCore: true }, { champion: 1, items: [1], star: 2, role: 'tank' }] }] } });
-  const ex = H.compExtras(H.extractPayload(list, (v) => Array.isArray(v.comps)));
-  assert.equal(ex['重裝戰士 艾希'].opTier, 'A');
-  assert.equal(ex['重裝戰士 艾希'].top2, 27.7);
-  assert.deepEqual(ex['重裝戰士 艾希'].units[1], { name: '安妮', star: 2, role: 'tank', core: false, items: ['皇冠守衛'] });
+  const exAll = H.compExtras(H.extractPayload(list, (v) => Array.isArray(v.comps)));
+  const ex = H.matchExtra({ name: '重裝戰士 艾希 (重裝戰士徽章)', units: ['艾希', '安妮'] }, exAll);
+  assert.equal(ex.opTier, 'A');
+  assert.equal(ex.top2, 27.7);
+  assert.deepEqual(ex.units[1], { name: '安妮', star: 2, role: 'tank', core: false, items: ['皇冠守衛'] });
   const cell = (champion, x, y) => ({ champion, items: [], cell: { x, y } });
   const detail = wrap({ tables, value: { comp: { level: 2, units: [{ champion: 0 }, { champion: 1 }] }, buildUp: [
     { level: 2, play: 10, units: [cell(0, 1, 1), cell(1, 4, 4)] },

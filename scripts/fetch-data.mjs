@@ -15,7 +15,7 @@ import {
   parseTables, parseTitle, parsePatch, parseSet, num, columnIndex,
   parseCarryItems, splitList,
 } from './lib/markdown.mjs';
-import { extractAssets, mergeAssets, extractTables, cleanDescription, extractChampionList, extractPayload, compExtras, extractBoard, extractElite } from './lib/opgg-html.mjs';
+import { extractAssets, mergeAssets, extractTables, cleanDescription, extractChampionList, extractPayload, compExtras, matchExtra, extractBoard, extractElite } from './lib/opgg-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.join(ROOT, 'app', 'data');
@@ -500,7 +500,7 @@ async function run({ dry }) {
   const extras = compExtras(opggAssets.compsPayload);
   let extraHit = 0;
   for (const c of comps) {
-    const x = extras[c.name];
+    const x = matchExtra(c, extras);
     if (!x) continue;
     extraHit++;
     Object.assign(c, { opTier: x.opTier, opRank: x.opRank, score: x.score, top2: x.top2, level: x.level, reroll: x.reroll, difficulty: x.difficulty, lineup: x.units, opggId: x.id });
