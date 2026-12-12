@@ -84,13 +84,25 @@ export function heroIndex(comps, builds, details) {
 // 羈絆門檻的顏色等級（OP.GG style：1 銅、2 銀、3 金、4 稜彩/彩、5 傳說）
 const STYLE_VALUE = { 0: 0, 1: 1, 2: 2.6, 3: 5, 4: 7.5, 5: 9 };
 
+// 每個羈絆排序好的門檻只算一次（排列組合時這個函式會被呼叫上萬次）
+const levelCache = new WeakMap();
+function sortedLevels(traits, name) {
+  let m = levelCache.get(traits);
+  if (!m) levelCache.set(traits, (m = new Map()));
+  if (!m.has(name)) {
+    const lv = traits[name]?.levels;
+    m.set(name, Array.isArray(lv) ? lv.slice().sort((a, b) => a.count - b.count) : []);
+  }
+  return m.get(name);
+}
+
 /** 計算一組英雄啟動的羈絆 */
 export function activeTraits(units, champs, traits) {
   const count = new Map();
   for (const u of units) for (const t of champs[u]?.traits || []) count.set(t, (count.get(t) || 0) + 1);
   const out = [];
   for (const [name, n] of count) {
-    const levels = (traits[name]?.levels || []).slice().sort((a, b) => a.count - b.count);
+    const levels = sortedLevels(traits, name);
     if (!levels.length) { // 沒有門檻資料的通常是英雄專屬羈絆，上場就啟動
       out.push({ name, count: n, active: { count: 1, style: 0, unique: true }, next: null, style: 0, unique: true });
       continue;
@@ -159,25 +171,27 @@ function scoreBoard(units, ctx) {
 export function searchBoards(opt) {
   const {
     size, anchors = [], champs, traits, strength = {}, allowUnlock = false, maxCost = 99,
-    keep = null, keepBonus = 0, beam = 60, results = 8, strengthWeight = 2, decay = 0.72,
+    keep = null, keepBonus = 0, beam = 60, results = 8, strengthWeight = 2, decay = 0.72, extra = null, wide = false,
   } = opt;
   const ctx = { champs, traits, strength, strengthWeight, keep, keepBonus, decay, anchors: new Set(anchors), unlockPenalty: allowUnlock ? 0.4 : 99 };
   const pool = (opt.pool || Object.keys(champs)).filter((u) => champs[u]?.traits?.length
     && (champs[u].cost || 1) <= maxCost && (allowUnlock || !champs[u].unlock || anchors.includes(u)));
   let states = [{ units: [...new Set(anchors)].filter((u) => champs[u]), score: 0 }];
-  states[0].score = scoreBoard(states[0].units, ctx);
+  states[0].score = scoreBoard(states[0].units, ctx) + (extra ? extra(states[0].units) : 0);
   while (states[0].units.length < size) {
     const next = new Map();
     for (const s of states) {
       const have = new Set(s.units);
       const traitsHave = new Set(s.units.flatMap((u) => champs[u].traits));
       // 優先考慮和現有羈絆有關的英雄；盤面還空的時候全部都考慮
-      const cands = pool.filter((u) => !have.has(u) && (traitsHave.size === 0 || champs[u].traits.some((t) => traitsHave.has(t)) || (strength[u] ?? 0) > 0.5 || keep?.has(u)));
+      let cands = pool.filter((u) => !have.has(u) && (wide || traitsHave.size === 0 || champs[u].traits.some((t) => traitsHave.has(t)) || (strength[u] ?? 0) > 0.5 || keep?.has(u)));
+      // 相關英雄用完時改成全部考慮，避免盤面湊不滿人口
+      if (!cands.length) cands = pool.filter((u) => !have.has(u));
       for (const u of cands) {
         const units = [...s.units, u].sort();
         const key = units.join('|');
         if (next.has(key)) continue;
-        next.set(key, { units, score: scoreBoard(units, ctx) });
+        next.set(key, { units, score: scoreBoard(units, ctx) + (extra ? extra(units) : 0) });
       }
     }
     if (!next.size) break;
@@ -205,20 +219,131 @@ export function closestComp(units, comps) {
 // 各人口通常能買到的最高費用
 const COST_CAP = { 3: 2, 4: 2, 5: 3, 6: 3, 7: 4, 8: 4, 9: 5, 10: 7 };
 
-/** 過渡陣容：從大成陣容往回推 4、6、8 人口該怎麼排 */
+/**
+ * 把 OP.GG 的解鎖條件文字轉成可以在盤面上檢查的條件。
+ * 回傳 { level, checks: [{ kind, ... }], manual: [文字] }
+ *   kind 'traitsActive'：啟動 N 項以上非唯一羈絆
+ *   kind 'traitUnits'：場上 N 名不同的某些羈絆英雄
+ *   kind 'traitOn'：場上要有某羈絆的英雄（並盡量啟動）
+ *   kind 'unitOn'：場上要有某位英雄（例如 2 星安妮）
+ * 盤面無法判斷的部分（道具、金錢、擊殺數…）放在 manual，只顯示文字。
+ */
+export function parseUnlock(lines, champs, traits, self = '') {
+  const out = { level: 0, checks: [], manual: [] };
+  if (!Array.isArray(lines)) return out;
+  const traitNames = Object.keys(traits).sort((a, b) => b.length - a.length);
+  const champNames = Object.keys(champs).filter((n) => n !== self).sort((a, b) => b.length - a.length);
+  const found = (text, names) => {
+    const hit = [];
+    let rest = text;
+    for (const n of names) if (rest.includes(n)) { hit.push(n); rest = rest.split(n).join('\u0000'); }
+    return hit;
+  };
+  for (const raw of lines) {
+    const text = String(raw);
+    const lv = text.match(/解鎖等級[:：]\s*(\d+)/);
+    if (lv) { out.level = Number(lv[1]); continue; }
+    const act = text.match(/啟動\s*(\d+)\s*項以上(?:非唯一)?特性/);
+    if (act) { out.checks.push({ kind: 'traitsActive', count: Number(act[1]), text }); continue; }
+    const ts = found(text, traitNames);
+    const cs = found(text, champNames);
+    const cnt = text.match(/(\d+)\s*(?:名|個|位)(?:不同|不重複)/);
+    if (cnt && ts.length) { out.checks.push({ kind: 'traitUnits', count: Number(cnt[1]), traits: ts, text }); continue; }
+    if (cs.length) { out.checks.push({ kind: 'unitOn', units: cs, text }); continue; }
+    if (ts.length) { out.checks.push({ kind: 'traitOn', traits: ts, text }); continue; }
+    out.manual.push(text);
+  }
+  return out;
+}
+
+/** 檢查盤面達成解鎖條件的程度：回傳 0~1（1 = 盤面部分全部達成） */
+export function unlockProgress(units, req, champs, traits) {
+  if (!req?.checks?.length) return 1;
+  let sum = 0;
+  for (const c of req.checks) {
+    if (c.kind === 'traitsActive') {
+      const n = activeTraits(units, champs, traits).filter((t) => t.active && !t.unique).length;
+      sum += Math.min(1, n / c.count);
+    } else if (c.kind === 'traitUnits') {
+      const n = units.filter((u) => (champs[u]?.traits || []).some((t) => c.traits.includes(t))).length;
+      sum += Math.min(1, n / c.count);
+    } else if (c.kind === 'unitOn') {
+      sum += c.units.some((u) => units.includes(u)) ? 1 : 0;
+    } else if (c.kind === 'traitOn') {
+      const at = activeTraits(units, champs, traits).filter((t) => c.traits.includes(t.name));
+      sum += at.length ? 1 : 0; // 場上有這個羈絆的英雄就算達成
+    }
+  }
+  return sum / req.checks.length;
+}
+
+/** 挑過渡的人口：從 4 開始，加入解鎖需要的人口，中間差太多再補一站 */
+function pickSteps(finalSize, unlockSizes) {
+  const set = new Set([4, ...unlockSizes.filter((n) => n >= 3 && n <= finalSize)]);
+  const sorted = () => [...set].filter((n) => n < finalSize || unlockSizes.includes(n)).sort((a, b) => a - b);
+  for (let guard = 0; guard < 4; guard++) {
+    const list = [...sorted(), finalSize];
+    let added = false;
+    for (let i = 0; i < list.length - 1; i++) {
+      if (list[i + 1] - list[i] > 2) { set.add(list[i] + 2); added = true; break; }
+    }
+    if (!added) break;
+  }
+  return sorted();
+}
+
+/**
+ * 過渡陣容：從大成陣容往回推每個階段該怎麼排。
+ * 大成裡有需要解鎖的英雄時，會多一站「解鎖陣容」：在需要的等級湊出解鎖條件，
+ * 解鎖後再換成大成。人口依解鎖條件彈性調整（不固定 4／6／8）。
+ */
 export function transitions(finalUnits, opt) {
-  const { champs, traits, strength = {}, steps = [4, 6, 8] } = opt;
+  const { champs, traits, strength = {} } = opt;
   const finalSet = new Set(finalUnits);
+  const finalSize = finalUnits.length;
+  // 大成裡需要解鎖的英雄
+  const locks = finalUnits.filter((u) => champs[u]?.unlock).map((u) => {
+    const req = parseUnlock(champs[u].unlock, champs, traits, u);
+    const need = req.checks.reduce((m, c) => Math.max(m, c.kind === 'traitUnits' ? c.count : c.kind === 'traitsActive' ? Math.ceil(c.count * 0.9) : 1), 0);
+    const size = Math.min(finalSize, Math.max(req.level || 0, need, 4));
+    return { unit: u, req, size };
+  });
+  const steps = opt.steps || pickSteps(finalSize, locks.map((l) => l.size));
   const out = [];
-  for (const n of steps.filter((x) => x < finalUnits.length)) {
+  const unlocked = new Set(); // 前面階段已解鎖的英雄，後面可以使用
+  for (const n of steps) {
     const cap = COST_CAP[n] ?? 5;
-    const [best] = searchBoards({
-      size: n, champs, traits, strength, maxCost: cap, allowUnlock: false,
+    const here = locks.filter((l) => l.size === n && !unlocked.has(l.unit));
+    // 這一站可用的英雄：一般英雄 + 已解鎖的大成英雄
+    const pool = Object.keys(champs).filter((u) => !champs[u].unlock || unlocked.has(u));
+    const base = {
+      size: n, champs, traits, strength, pool, allowUnlock: true, maxCost: here.length ? Math.max(cap, 5) : cap,
       keep: finalSet, keepBonus: 1.6, beam: 40, results: 1, strengthWeight: 0.6,
-    });
+    };
+    if (here.length) {
+      // 解鎖站：分數加上解鎖條件達成度，達成越多越好
+      const reqs = here.map((l) => l.req);
+      const wide = reqs.some((r) => r.checks.some((c) => c.kind === 'traitsActive')); // 要開很多羈絆時考慮所有英雄
+      const progress = (units) => reqs.reduce((m, r) => Math.min(m, unlockProgress(units, r, champs, traits)), 1);
+      const run = (w, extraOpt) => searchBoards({ ...base, wide, ...extraOpt, extra: (units) => reqs.reduce((sum, r) => sum + w * unlockProgress(units, r, champs, traits), 0) })[0];
+      let best = run(12, { beam: wide ? 80 : 60 });
+      // 沒完全達成時，放寬「留大成英雄」與強度的權重再找一次，以解鎖為優先
+      if (best && progress(best.units) < 1) {
+        const alt = run(40, { beam: wide ? 200 : 100, strengthWeight: 0.1, keepBonus: 0.4 });
+        if (alt && progress(alt.units) > progress(best.units)) best = alt;
+      }
+      if (best) {
+        const unlocks = here.map((l) => ({ unit: l.unit, level: l.req.level, text: champs[l.unit].unlock, progress: unlockProgress(best.units, l.req, champs, traits), manual: l.req.manual }));
+        out.push({ size: n, maxCost: base.maxCost, units: best.units, traits: best.traits, keep: best.units.filter((u) => finalSet.has(u)), unlocks });
+      }
+      here.forEach((l) => unlocked.add(l.unit));
+      continue;
+    }
+    if (n >= finalSize) continue;
+    const [best] = searchBoards(base);
     if (best) out.push({ size: n, maxCost: cap, units: best.units, traits: best.traits, keep: best.units.filter((u) => finalSet.has(u)) });
   }
-  out.push({ size: finalUnits.length, maxCost: null, units: finalUnits, traits: activeTraits(finalUnits, champs, traits), keep: finalUnits });
+  out.push({ size: finalSize, maxCost: null, units: finalUnits, traits: activeTraits(finalUnits, champs, traits), keep: finalUnits, final: true });
   return out;
 }
 

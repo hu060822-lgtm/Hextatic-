@@ -61,11 +61,21 @@ const check = (name, ok, extra = '') => { results.push({ name, ok }); console.lo
   const evoBtn = win.locator('[data-evo]').first();
   if (await evoBtn.count()) {
     await evoBtn.click();
-    await win.waitForTimeout(800);
+    await win.waitForSelector('.evo-step', { timeout: 15000 }).catch(() => {});
     const steps = await win.locator('.evo-step').count();
-    check('過渡陣容（4/6/8 人口）', steps >= 3, `${steps} 階段`);
+    check('過渡陣容', steps >= 3, `${steps} 階段`);
     await win.locator('article.card').first().screenshot({ path: path.join(outDir, '11-evolution.png') });
-    await evoBtn.click();
+    await win.locator('[data-evo]').first().click();
+    // 有需解鎖英雄的陣容：要出現解鎖站
+    const lockedCard = win.locator('article.card:has(.unlocks)').first();
+    if (await lockedCard.count()) {
+      await lockedCard.locator('[data-evo]').click();
+      await win.waitForSelector('.evo-step.unlock', { timeout: 20000 }).catch(() => {});
+      const u = await win.locator('.unlock-step').count();
+      check('解鎖站（依解鎖條件規劃）', u >= 1, `${u} 個解鎖條件`);
+      await win.locator('article.card:has(.evo-step.unlock)').first().screenshot({ path: path.join(outDir, '14-unlock.png') });
+      await win.locator('article.card:has(.evo-step.unlock) [data-evo]').first().click();
+    }
   } else check('過渡陣容按鈕', false, '沒有羈絆資料');
 
   // 新功能：陣容實驗室

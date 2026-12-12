@@ -28,10 +28,13 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       updated: ${{ steps.commit.outputs.updated }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -60,7 +63,13 @@ jobs:
           else
             PATCH=$(node -p "require('./app/data/meta.json').patch")
             git commit -m "chore(data): 更新攻略資料（版本 ${PATCH}）"
-            git push
+            # 抓資料期間 main 可能有新的合併，先接上最新版本再推送
+            ok=false
+            for i in 1 2 3; do
+              if git pull --rebase origin main && git push; then ok=true; break; fi
+              sleep $((i * 5))
+            done
+            $ok || { echo "::error::推送資料失敗"; exit 1; }
             echo "updated=true" >> "$GITHUB_OUTPUT"
           fi
 

@@ -35,7 +35,8 @@ async function fetchText(url, { retries = 3, accept = 'text/markdown, text/plain
   let lastErr;
   for (let i = 0; i < retries; i++) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: accept } });
+      // 30 秒沒回應就重試，避免網站卡住時整個排程一直掛著
+      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: accept }, signal: AbortSignal.timeout(30_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.text();
     } catch (e) {
@@ -288,7 +289,7 @@ function cdragonAsset(p) {
 async function fetchIcons() {
   try {
     const lang = LOCALE.replace('-', '_').toLowerCase();
-    const res = await fetch(`https://raw.communitydragon.org/latest/cdragon/tft/${lang}.json`, { headers: { 'User-Agent': UA } });
+    const res = await fetch(`https://raw.communitydragon.org/latest/cdragon/tft/${lang}.json`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30_000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
     const items = {};
@@ -322,7 +323,7 @@ export function pickChampionIcons(sets, unitNames) {
 
 async function fetchRiotVersion() {
   try {
-    const res = await fetch('https://ddragon.leagueoflegends.com/api/versions.json', { headers: { 'User-Agent': UA } });
+    const res = await fetch('https://ddragon.leagueoflegends.com/api/versions.json', { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30_000) });
     const list = await res.json();
     return list[0] || null;
   } catch {

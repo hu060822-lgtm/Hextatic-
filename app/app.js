@@ -21,7 +21,7 @@ const store = {
 };
 
 const TABS = ['comps', 'lab', 'forge', 'heroes', 'items', 'augments'];
-const savedTab = localStorage.getItem('tab');
+const savedTab = store.get('tab', null) ?? localStorage.getItem('tab');
 const state = {
   tab: TABS.includes(savedTab) ? savedTab : savedTab === 'builds' ? 'heroes' : 'comps',
   q: '',
@@ -58,11 +58,15 @@ async function loadFrom(base, bust) {
   return out;
 }
 
+// 資料至少要有陣容、裝備、海克斯三個清單才拿來用（避免半套資料把畫面弄壞）
+const valid = (d) => !!d && Array.isArray(d.comps) && d.comps.length > 0 && Array.isArray(d.items) && Array.isArray(d.augments) && Array.isArray(d.builds) && !!d.meta;
+
 async function load(bust = false) {
   let lastErr;
   for (const base of BASES) {
     try {
       const data = await loadFrom(base, bust);
+      if (!valid(data)) throw new Error(`${base} 的資料格式不完整`);
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch { /* 空間不足就略過 */ }
       return data;
     } catch (e) {
@@ -70,8 +74,8 @@ async function load(bust = false) {
     }
   }
   // 離線時用上次成功讀到的資料
-  const cached = localStorage.getItem(CACHE_KEY);
-  if (cached) return JSON.parse(cached);
+  const saved = store.get(CACHE_KEY, null);
+  if (valid(saved)) return saved;
   throw lastErr;
 }
 
@@ -105,17 +109,37 @@ function labCtx() {
   return { champs: d.champions, traits: d.traits, strength: (state._strength ||= unitStrength(state.data.comps)) };
 }
 
+// 計算量大的結果在同一份資料內重複使用（點按鈕重繪畫面時不必重算）
+const memo = new Map();
+function cached(key, fn) {
+  if (!memo.has(key)) memo.set(key, fn());
+  return memo.get(key);
+}
+const heroes = () => cached('heroes', () => heroIndex(state.data.comps, state.data.builds, state.data.details));
+
+function unlockStepHtml(u) {
+  const pct = Math.round(u.progress * 100);
+  const board = u.text.filter((t) => !/解鎖等級/.test(t) && !u.manual.includes(t));
+  const status = !board.length ? ''
+    : pct >= 100 ? '<em class="ok">✓ 這站的陣容可以達成</em>'
+      : `<em class="warn">陣容達成 ${pct}%，可用羈絆紋章補足</em>`;
+  const parts = [u.level ? `等級 ${u.level}` : '', ...board.map(esc)].filter(Boolean).join('・');
+  const extra = u.manual.length ? `<div class="unlock-manual">⚠ 另需手動達成：${u.manual.map(esc).join('；')}</div>` : '';
+  return `<div class="unlock-step"><span class="lock-tag">🔓 解鎖 ${esc(u.unit)}</span>${parts} ${status}${extra}</div>`;
+}
+
 function evolutionHtml(units) {
-  const steps = transitions(units, labCtx());
-  return `<div class="evo">${steps.map((st, i) => `
-    <div class="evo-step">
-      <div class="evo-label"><b>${st.size}</b><span>${i === steps.length - 1 ? '大成' : `人口${st.maxCost ? `・≤${st.maxCost} 費` : ''}`}</span></div>
+  const steps = cached(`evo:${units.join('|')}`, () => transitions(units, labCtx()));
+  return `<div class="evo">${steps.map((st) => `
+    <div class="evo-step${st.unlocks ? ' unlock' : ''}">
+      <div class="evo-label"><b>${st.size}</b><span>${st.final ? '大成' : st.unlocks ? '解鎖站' : `人口${st.maxCost ? `・≤${st.maxCost} 費` : ''}`}</span></div>
       <div class="evo-body">
+        ${st.unlocks ? st.unlocks.map(unlockStepHtml).join('') : ''}
         <div class="units small">${st.units.map((u) => unitHtml(u, false).replace('class="unit', `class="unit${st.keep.includes(u) ? '' : ' temp'}`)).join('')}</div>
         ${traitBar(st.units)}
       </div>
     </div>`).join('')}
-    <p class="hint">暗色的是過渡用的棋子，之後會換掉；亮的會一路留到大成。</p>
+    <p class="hint">暗色的是過渡用的棋子，之後會換掉；亮的會一路留到大成。🔓 解鎖站是為了開出大成需要的英雄，達成條件後再換成下一站。</p>
   </div>`;
 }
 
@@ -155,7 +179,7 @@ function labCard(r, i) {
     ${traitBar(r.units)}
     <div class="units">${r.units.map((u) => unitHtml(u, state.lab.anchors.includes(u))).join('')}</div>
     ${unlockNotes(r.units)}
-    <button type="button" class="evo-btn" data-evo="${esc(key)}" aria-expanded="${state.open.has(key)}">${state.open.has(key) ? '▾ 收起過渡陣容' : '▸ 過渡陣容：4／6／8 人口怎麼排'}</button>
+    <button type="button" class="evo-btn" data-evo="${esc(key)}" aria-expanded="${state.open.has(key)}">${state.open.has(key) ? '▾ 收起過渡陣容' : '▸ 過渡陣容與解鎖路線'}</button>
     ${state.open.has(key) ? evolutionHtml(r.units) : ''}
   </article>`;
 }
@@ -255,7 +279,7 @@ const views = {
             <div class="carry-row"><span class="who">${esc(x.unit)}</span><div class="items">${x.items.map(itemHtml).join('')}</div></div>`).join('')}
           </div>` : ''}
           ${unlockNotes(c.units)}
-          ${hasTraitData() ? `<button type="button" class="evo-btn" data-evo="${esc(c.name)}" aria-expanded="${state.open.has(c.name)}">${state.open.has(c.name) ? '▾ 收起過渡陣容' : '▸ 過渡陣容：4／6／8 人口怎麼排'}</button>
+          ${hasTraitData() ? `<button type="button" class="evo-btn" data-evo="${esc(c.name)}" aria-expanded="${state.open.has(c.name)}">${state.open.has(c.name) ? '▾ 收起過渡陣容' : '▸ 過渡陣容與解鎖路線'}</button>
           ${state.open.has(c.name) ? evolutionHtml(c.units) : ''}` : ''}
         </article>`;
     },
@@ -318,6 +342,9 @@ const findComp = (name) => state.data.comps.find((c) => c.name === name);
 
 function compactView() {
   const c = state.pinned && findComp(state.pinned);
+  if (state.pinned && !c) {
+    return empty(`「${state.pinned}」已不在最新的熱門陣容裡`, '資料更新後這個陣容掉出榜外了，到「陣容」分頁重新釘選一個吧。');
+  }
   if (!c) {
     return empty('還沒有釘選陣容', '到「陣容」分頁按卡片上的圖釘，選好這局要玩的陣容。');
   }
@@ -379,7 +406,7 @@ function forgeView() {
 
 function heroGrid(q) {
   const f = state.filters.heroes;
-  const list = heroIndex(state.data.comps, state.data.builds, state.data.details).filter((h) => {
+  const list = heroes().filter((h) => {
     if (f === 'carry' && !h.carryIn) return false;
     if (/^\d$/.test(f) && (f === '5' ? h.cost < 5 : h.cost !== Number(f))) return false;
     return match(q, h.name, h.builds.map((b) => b.items));
@@ -393,7 +420,7 @@ function heroGrid(q) {
 }
 
 function heroDetail(name) {
-  const h = heroIndex(state.data.comps, state.data.builds, state.data.details).find((x) => x.name === name);
+  const h = heroes().find((x) => x.name === name);
   if (!h) { state.hero = null; return heroGrid(''); }
   const comps = [...h.comps].sort((a, b) => (a.avgPlace ?? 9) - (b.avgPlace ?? 9));
   return `<button type="button" class="back" data-hero-back>← 所有英雄</button>
@@ -464,6 +491,7 @@ async function init(bust = false, quiet = false) {
     state.data = data;
     state._strength = null;
     state.labResults = null;
+    memo.clear();
     renderMeta();
     render();
   } catch (e) {
@@ -481,7 +509,7 @@ document.querySelector('.tabs').addEventListener('click', (e) => {
   if (!b) return;
   if (state.tab === b.dataset.tab && state.hero) state.hero = null;
   state.tab = b.dataset.tab;
-  localStorage.setItem('tab', state.tab);
+  store.set('tab', state.tab);
   render();
   window.scrollTo(0, 0);
 });
@@ -504,7 +532,13 @@ $('#view').addEventListener('click', (e) => {
     store.set('forge', state.forge);
   } else if (t.dataset.evo != null) {
     const k = t.dataset.evo;
-    if (state.open.has(k)) state.open.delete(k); else state.open.add(k);
+    if (state.open.has(k)) state.open.delete(k);
+    else {
+      state.open.add(k);
+      t.textContent = '計算中…';
+      requestAnimationFrame(() => setTimeout(render, 0)); // 先讓「計算中」顯示出來
+      return;
+    }
   } else if (t.dataset.labSize != null) {
     state.lab.size = Number(t.dataset.labSize); store.set('lab', state.lab);
   } else if (t.dataset.labAdd != null) {
@@ -516,7 +550,8 @@ $('#view').addEventListener('click', (e) => {
     state.lab.anchors = state.lab.anchors.filter((x) => x !== t.dataset.labRemove); store.set('lab', state.lab);
   } else if (t.hasAttribute('data-lab-go')) {
     t.textContent = '計算中…';
-    setTimeout(() => { runLab(); render(); }, 20);
+    t.disabled = true;
+    requestAnimationFrame(() => setTimeout(() => { runLab(); render(); }, 0));
     return;
   } else if (t.dataset.hero != null) {
     state.hero = t.dataset.hero;
@@ -548,7 +583,15 @@ $('#filters').addEventListener('click', (e) => {
   state.filters[b.dataset.filter] = b.dataset.value;
   render();
 });
-$('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+let searchTimer;
+$('#q').addEventListener('input', (e) => {
+  state.q = e.target.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(render, 120); // 打字時不每個字都重畫
+});
+$('#q').addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && e.target.value) { e.target.value = ''; state.q = ''; render(); }
+});
 $('#refresh').addEventListener('click', () => init(true));
 
 // 圖片讀不到時：英雄換成文字頭像，其餘直接移除（不用 inline onerror，符合擴充功能 CSP）

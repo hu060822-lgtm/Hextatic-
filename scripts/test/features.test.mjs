@@ -115,3 +115,43 @@ test('自創陣容：以不同羈絆為核心，結果彼此不同', async () =>
   for (let i = 1; i < r.length; i++) assert.ok(r[i].units.filter((u) => !r[0].units.includes(u)).length >= 3);
   assert.ok(r.every((x) => !x.units.includes('x1'))); // 預設不用需解鎖英雄
 });
+
+test('searchBoards 相關英雄用完時仍會湊滿人口', async () => {
+  const { searchBoards } = await import('../../app/features.js');
+  const champs = { A: { cost: 1, traits: ['x'] }, B: { cost: 1, traits: ['x'] }, C: { cost: 1, traits: ['y'] }, D: { cost: 1, traits: ['z'] } };
+  const traits = { x: { levels: [{ count: 2, style: 1 }] }, y: { levels: [{ count: 2, style: 1 }] }, z: { levels: [{ count: 2, style: 1 }] } };
+  const [best] = searchBoards({ size: 4, anchors: ['A'], champs, traits });
+  assert.equal(best.units.length, 4);
+});
+
+test('activeTraits 門檻資料格式不對時不會出錯', async () => {
+  const { activeTraits } = await import('../../app/features.js');
+  const r = activeTraits(['A'], { A: { traits: ['x'] } }, { x: { levels: 'bad' } });
+  assert.equal(r[0].unique, true);
+});
+
+test('解鎖條件解析與解鎖站', async () => {
+  const { parseUnlock, unlockProgress, transitions } = await import('../../app/features.js');
+  const champs = {
+    a1: { cost: 1, traits: ['A'] }, a2: { cost: 1, traits: ['A'] }, a3: { cost: 2, traits: ['A', 'B'] },
+    b1: { cost: 1, traits: ['B'] }, b2: { cost: 2, traits: ['B'] }, c1: { cost: 1, traits: ['C'] }, c2: { cost: 3, traits: ['C'] },
+    boss: { cost: 5, traits: ['A', 'C'], unlock: ['解鎖等級：6', '3名不同的A或C英雄。'] },
+    star: { cost: 4, traits: ['B'], unlock: ['裝備1件道具的2星a1'] },
+    gold: { cost: 4, traits: ['C'], unlock: ['戰鬥結束時擁有85或更多金錢。'] },
+  };
+  const traits = { A: { levels: [{ count: 2, style: 1 }, { count: 4, style: 3 }] }, B: { levels: [{ count: 2, style: 1 }] }, C: { levels: [{ count: 2, style: 1 }] } };
+  const r = parseUnlock(champs.boss.unlock, champs, traits, 'boss');
+  assert.equal(r.level, 6);
+  assert.deepEqual(r.checks.map((c) => [c.kind, c.count]), [['traitUnits', 3]]);
+  assert.equal(parseUnlock(champs.star.unlock, champs, traits, 'star').checks[0].kind, 'unitOn');
+  assert.equal(parseUnlock(champs.gold.unlock, champs, traits, 'gold').manual.length, 1);
+  assert.equal(unlockProgress(['a1', 'a2', 'c1'], r, champs, traits), 1);
+  const final = ['boss', 'a1', 'a2', 'a3', 'b1', 'b2', 'c1', 'star'];
+  const steps = transitions(final, { champs, traits });
+  const st = steps.find((s) => s.unlocks?.some((u) => u.unit === 'boss'));
+  assert.ok(st, '要有 boss 的解鎖站');
+  assert.equal(st.size, 6);
+  assert.ok(!st.units.includes('boss'));
+  assert.equal(st.unlocks.find((u) => u.unit === 'boss').progress, 1);
+  assert.ok(steps.at(-1).final);
+});
