@@ -31,11 +31,11 @@ const PAGES = {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchText(url, { retries = 3 } = {}) {
+async function fetchText(url, { retries = 3, accept = 'text/markdown, text/plain, */*' } = {}) {
   let lastErr;
   for (let i = 0; i < retries; i++) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/markdown, text/plain, */*' } });
+      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: accept } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.text();
     } catch (e) {
@@ -194,11 +194,14 @@ async function fetchOpggAssets() {
   for (const page of Object.values(PAGES)) {
     const url = `https://op.gg/${LOCALE}/${page.replace(/\.md$/, '')}`;
     try {
-      const html = await fetchText(url, { retries: 2 });
+      const html = await fetchText(url, { retries: 2, accept: 'text/html,application/xhtml+xml' });
       list.push(extractAssets(html));
       if (!tables?.traits?.length) {
         const t = extractTables(html);
-        if (t?.traits?.length && t?.champions?.length) tables = t;
+        if (t?.traits?.length && t?.champions?.length) {
+          tables = t;
+          console.log('羈絆原始資料範例：', JSON.stringify({ ...t.traits[0], champions: undefined, description: undefined }).slice(0, 400));
+        }
       }
     } catch (e) {
       console.warn(`⚠ 無法取得 OP.GG 圖片資料：${e.message}`);
