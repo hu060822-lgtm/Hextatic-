@@ -163,3 +163,11 @@ test('英雄頁列出所有英雄，包含沒上榜的', async () => {
   assert.deepEqual(h.map((x) => x.name), ['a', 'baron']);
   assert.equal(h[1].comps.length, 0);
 });
+
+test('解鎖條件：換行串接的多個條件與「等級N以上」', async () => {
+  const { parseUnlock } = await import('../../app/features.js');
+  const champs = { a: { traits: ['A'] }, rakan: { traits: ['A'] } };
+  const r = parseUnlock(['在等級8以上時連贏4場戰鬥\n在等級8以上時連輸3場戰鬥'], champs, { A: {} }, 'rakan');
+  assert.equal(r.level, 8);
+  assert.equal(r.manual.length, 2);
+});

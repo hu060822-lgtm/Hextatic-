@@ -83,7 +83,10 @@ async function load(bust = false) {
 
 function champIcon(name) { return state.data?.icons?.champions?.[name] || null; }
 function champCost(name) { return state.data?.details?.champions?.[name]?.cost || 0; }
-function champLock(name) { return state.data?.details?.champions?.[name]?.unlock || null; }
+function champLock(name) {
+  const u = state.data?.details?.champions?.[name]?.unlock;
+  return u ? u.flatMap((x) => String(x).split(/\n+/)).map((t) => t.trim()).filter(Boolean) : null;
+}
 const hasTraitData = () => Object.keys(state.data?.details?.traits || {}).length > 0;
 
 // 羈絆列：顯示這組英雄啟動的羈絆

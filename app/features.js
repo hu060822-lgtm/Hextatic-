@@ -241,10 +241,12 @@ export function parseUnlock(lines, champs, traits, self = '') {
     for (const n of names) if (rest.includes(n)) { hit.push(n); rest = rest.split(n).join('\u0000'); }
     return hit;
   };
-  for (const raw of lines) {
-    const text = String(raw);
+  // 一筆資料可能用換行串了好幾個條件，拆開來各自判斷
+  for (const text of lines.flatMap((l) => String(l).split(/\n+/)).map((t) => t.trim()).filter(Boolean)) {
     const lv = text.match(/解鎖等級[:：]\s*(\d+)/);
     if (lv) { out.level = Number(lv[1]); continue; }
+    const lvAbove = text.match(/等級\s*(\d+)\s*以上/); // 例如「在等級8以上時連贏4場戰鬥」
+    if (lvAbove) out.level = Math.max(out.level, Number(lvAbove[1]));
     const act = text.match(/啟動\s*(\d+)\s*項以上(?:非唯一)?特性/);
     if (act) { out.checks.push({ kind: 'traitsActive', count: Number(act[1]), text }); continue; }
     const ts = found(text, traitNames);
@@ -335,7 +337,7 @@ export function transitions(finalUnits, opt) {
         if (alt && progress(alt.units) > progress(best.units)) best = alt;
       }
       if (best) {
-        const unlocks = here.map((l) => ({ unit: l.unit, level: l.req.level, text: champs[l.unit].unlock, progress: unlockProgress(best.units, l.req, champs, traits), manual: l.req.manual }));
+        const unlocks = here.map((l) => ({ unit: l.unit, level: l.req.level, text: champs[l.unit].unlock.flatMap((x) => String(x).split(/\n+/)).map((t) => t.trim()).filter(Boolean), progress: unlockProgress(best.units, l.req, champs, traits), manual: l.req.manual }));
         out.push({ size: n, maxCost: base.maxCost, units: best.units, traits: best.traits, keep: best.units.filter((u) => finalSet.has(u)), unlocks });
       }
       here.forEach((l) => unlocked.add(l.unit));
