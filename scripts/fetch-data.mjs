@@ -293,6 +293,13 @@ async function run({ dry }) {
 
   console.log(`版本 ${patch}｜陣容 ${comps.length}｜海克斯 ${augments.length}｜裝備 ${items.length}｜英雄出裝 ${builds.length}`);
   console.log('前三陣容：', comps.slice(0, 3).map((c) => `${c.tier} ${c.name}`).join('、'));
+  const count = (arr, f) => Object.entries(arr.reduce((m, x) => ((m[f(x)] = (m[f(x)] || 0) + 1), m), {})).map(([k, v]) => `${k}:${v}`).join(' ');
+  console.log('海克斯評級：', count(augments, (a) => a.tier), '｜稀有度：', count(augments, (a) => a.rarity || '(空)'));
+  const units = new Set(comps.flatMap((c) => c.units));
+  const itemNames = new Set([...items.map((i) => i.name), ...comps.flatMap((c) => c.carries.flatMap((x) => x.items))]);
+  const hit = (set, map) => `${[...set].filter((n) => map[n]).length}/${set.size}`;
+  console.log(`圖示對應：英雄 ${hit(units, icons.champions)}、裝備 ${hit(itemNames, icons.items)}、海克斯 ${hit(new Set(augments.map((a) => a.name)), icons.items)}`);
+  console.log('範例：', JSON.stringify({ comp: comps[0], augment: augments[0], item: items[0] }).slice(0, 900));
   if (dry) return;
 
   await mkdir(DATA_DIR, { recursive: true });
