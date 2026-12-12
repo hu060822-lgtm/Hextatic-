@@ -30,7 +30,7 @@ const PAGES = {
 };
 
 // 只用來補圖片、羈絆的額外 HTML 頁面（有就用，404 就略過）
-const EXTRA_PAGES = ['tft/game-guide/champions', 'tft/meta-trends/champion', 'tft/game-guide/traits'];
+const EXTRA_PAGES = ['tft/meta-trends/champion', 'tft/game-guide/champions'];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -318,9 +318,15 @@ async function fetchIcons() {
  * 用 OP.GG 英雄頁的英雄清單補上羈絆（tables 裡沒有的英雄，例如 7 費英雄）。
  * 專屬羈絆（UniqueTrait）不在羈絆清單時新增為「上場就啟動」的羈絆。
  */
-export function fillFromChampList(list, details) {
+export function fillFromChampList(list, details, icons = null) {
   const filled = [];
+  const added = [];
   for (const c of list || []) {
+    if (!details.champions[c.name] && c.cost > 0) { // 其他地方都沒出現的英雄
+      details.champions[c.name] = { cost: c.cost };
+      if (icons && c.image && !icons.champions[c.name]) icons.champions[c.name] = c.image;
+      added.push(c.name);
+    }
     const d = details.champions[c.name];
     if (!d || d.traits?.length) continue;
     const names = c.traits.map((t) => t.name);
@@ -332,6 +338,7 @@ export function fillFromChampList(list, details) {
     if (!d.unlock && c.unlock) d.unlock = c.unlock.map(cleanDescription);
     filled.push(`${c.name}（${names.join('/')}）`);
   }
+  if (added.length) console.log(`從 OP.GG 英雄頁新增英雄：${added.join('、')}`);
   if (filled.length) console.log(`從 OP.GG 英雄頁補上羈絆：${filled.join('、')}`);
 }
 
@@ -444,7 +451,7 @@ async function run({ dry }) {
   // 有羈絆資料最多的頁面先處理，其他頁補上缺的英雄
   const tablesList = [...(opggAssets.tables || [])].sort((a, b) => (b.traits?.length || 0) - (a.traits?.length || 0));
   for (const t of tablesList) enrichFromTables(t, icons, details);
-  fillFromChampList(opggAssets.champList, details);
+  fillFromChampList(opggAssets.champList, details, icons);
   fillFromCdragon(rawIcons.full, details);
   const noTraits = Object.entries(details.champions).filter(([, c]) => !c.traits?.length).map(([n]) => n);
   if (noTraits.length) {

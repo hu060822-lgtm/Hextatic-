@@ -142,6 +142,7 @@ export function extractChampionList(html) {
         const list = arr.filter((c) => c?.name && Array.isArray(c.traits) && c.traits.some((t) => t?.name)).map((c) => ({
           name: c.name,
           cost: Number.isFinite(c.cost) ? c.cost : null,
+          image: c.imageUrl || null,
           traits: c.traits.filter((t) => t?.name).map((t) => ({ name: t.name, unique: /UniqueTrait/i.test(t.key || ''), image: t.imageUrl || null })),
           unlock: Array.isArray(c.unlock) && c.unlock.length ? c.unlock : null,
         }));
