@@ -82,7 +82,7 @@ export function heroIndex(comps, builds, details) {
 // ---------- 自創陣容（排列組合） ----------
 
 // 羈絆門檻的顏色等級（OP.GG style：1 銅、2 銀、3 金、4 稜彩/彩、5 傳說）
-const STYLE_VALUE = { 0: 0, 1: 1, 2: 2.2, 3: 3.6, 4: 5, 5: 6.5 };
+const STYLE_VALUE = { 0: 0, 1: 1, 2: 2.6, 3: 5, 4: 7.5, 5: 9 };
 
 /** 計算一組英雄啟動的羈絆 */
 export function activeTraits(units, champs, traits) {
@@ -91,6 +91,10 @@ export function activeTraits(units, champs, traits) {
   const out = [];
   for (const [name, n] of count) {
     const levels = (traits[name]?.levels || []).slice().sort((a, b) => a.count - b.count);
+    if (!levels.length) { // 沒有門檻資料的通常是英雄專屬羈絆，上場就啟動
+      out.push({ name, count: n, active: { count: 1, style: 0, unique: true }, next: null, style: 0, unique: true });
+      continue;
+    }
     let active = null;
     let next = null;
     for (const l of levels) {
@@ -126,19 +130,22 @@ export function unitStrength(comps) {
 
 function scoreBoard(units, ctx) {
   let score = 0;
+  const values = [];
   for (const t of activeTraits(units, ctx.champs, ctx.traits)) {
     if (!t.active) {
-      score -= 0.15 * t.count; // 沒開的羈絆算浪費
+      score -= 0.25 * t.count; // 沒開的羈絆算浪費
       continue;
     }
-    score += STYLE_VALUE[t.style] ?? t.style;
+    if (t.unique) { score += 0.3; continue; }
     // 剛好卡在門檻最好，多出來的人沒有加成
-    score -= 0.1 * (t.count - t.active.count);
+    values.push((STYLE_VALUE[t.style] ?? t.style) - 0.3 * (t.count - t.active.count));
   }
+  // 羈絆越多加成遞減：鼓勵一個深羈絆搭配幾個小羈絆，而不是什麼都開 2
+  values.sort((a, b) => b - a).forEach((v, i) => { score += v * ctx.decay ** i; });
   for (const u of units) {
     score += (ctx.strength[u] ?? 0.15) * ctx.strengthWeight;
     if (ctx.keep?.has(u)) score += ctx.keepBonus || 0;
-    if (ctx.champs[u]?.unlock) score -= ctx.unlockPenalty;
+    if (ctx.champs[u]?.unlock && !ctx.anchors?.has(u)) score -= ctx.unlockPenalty;
   }
   return score;
 }
@@ -152,9 +159,9 @@ function scoreBoard(units, ctx) {
 export function searchBoards(opt) {
   const {
     size, anchors = [], champs, traits, strength = {}, allowUnlock = false, maxCost = 99,
-    keep = null, keepBonus = 0, beam = 60, results = 8, strengthWeight = 1.2,
+    keep = null, keepBonus = 0, beam = 60, results = 8, strengthWeight = 2, decay = 0.72,
   } = opt;
-  const ctx = { champs, traits, strength, strengthWeight, keep, keepBonus, unlockPenalty: allowUnlock ? 0.4 : 99 };
+  const ctx = { champs, traits, strength, strengthWeight, keep, keepBonus, decay, anchors: new Set(anchors), unlockPenalty: allowUnlock ? 0.4 : 99 };
   const pool = (opt.pool || Object.keys(champs)).filter((u) => champs[u]?.traits?.length
     && (champs[u].cost || 1) <= maxCost && (allowUnlock || !champs[u].unlock || anchors.includes(u)));
   let states = [{ units: [...new Set(anchors)].filter((u) => champs[u]), score: 0 }];
@@ -213,4 +220,40 @@ export function transitions(finalUnits, opt) {
   }
   out.push({ size: finalUnits.length, maxCost: null, units: finalUnits, traits: activeTraits(finalUnits, champs, traits), keep: finalUnits });
   return out;
+}
+
+/**
+ * 自創陣容：以每個羈絆為核心各跑一次排列組合，再挑分數高、彼此差異大的組合。
+ * 回傳的每個結果帶 core（核心羈絆名稱）。
+ */
+export function generateComps(opt) {
+  const { champs, traits, strength = {}, size = 8, anchors = [], allowUnlock = false, results = 6 } = opt;
+  const usable = (u) => champs[u]?.traits?.length && (allowUnlock || !champs[u].unlock || anchors.includes(u));
+  const anchorTraits = new Set(anchors.flatMap((u) => champs[u]?.traits || []));
+  const out = [];
+  for (const [name, t] of Object.entries(traits)) {
+    const levels = (t.levels || []).slice().sort((a, b) => a.count - b.count);
+    if (levels.length < 2) continue;
+    // 指定英雄時，只用和指定英雄有關的羈絆當核心（另外保留幾個最強的羈絆）
+    const members = Object.keys(champs).filter((u) => champs[u].traits?.includes(name) && usable(u))
+      .sort((a, b) => (strength[b] ?? 0) - (strength[a] ?? 0));
+    const target = levels.filter((l) => l.count <= Math.min(size - anchors.length + members.filter((m) => anchors.includes(m)).length, members.length)).pop();
+    if (!target || target.count < 2) continue;
+    if (anchors.length && !anchorTraits.has(name) && target.count < 4) continue;
+    const seed = [...new Set([...anchors, ...members.filter((m) => !anchors.includes(m)).slice(0, Math.max(0, target.count - members.filter((m) => anchors.includes(m)).length))])];
+    if (seed.length > size) continue;
+    const [best] = searchBoards({ ...opt, size, anchors: seed, allowUnlock, beam: 24, results: 1 });
+    if (best) {
+      // 回報時只把使用者指定的英雄當作 anchor
+      best.core = name;
+      out.push(best);
+    }
+  }
+  out.sort((a, b) => b.score - a.score);
+  const picked = [];
+  for (const s of out) {
+    if (picked.every((p) => s.units.filter((u) => !p.units.includes(u)).length >= 3)) picked.push(s);
+    if (picked.length >= results) break;
+  }
+  return picked;
 }

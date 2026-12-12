@@ -100,3 +100,18 @@ test('英雄強度與相似陣容', () => {
   assert.ok(s.a1 > s.a2);
   assert.equal(closestComp(['a1', 'b1'], comps).overlap, 1);
 });
+
+test('沒有門檻的英雄專屬羈絆視為啟動', () => {
+  const t = activeTraits(['u'], { u: { traits: ['專屬'] } }, { 專屬: { levels: [] } });
+  assert.equal(t[0].unique, true);
+  assert.ok(t[0].active);
+});
+
+test('自創陣容：以不同羈絆為核心，結果彼此不同', async () => {
+  const { generateComps } = await import('../../app/features.js');
+  const r = generateComps({ size: 5, champs, traits, results: 4 });
+  assert.ok(r.length >= 1);
+  assert.ok(r.every((x) => x.core && x.units.length === 5));
+  for (let i = 1; i < r.length; i++) assert.ok(r[i].units.filter((u) => !r[0].units.includes(u)).length >= 3);
+  assert.ok(r.every((x) => !x.units.includes('x1'))); // 預設不用需解鎖英雄
+});

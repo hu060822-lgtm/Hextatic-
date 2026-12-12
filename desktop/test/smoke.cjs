@@ -55,6 +55,30 @@ const check = (name, ok, extra = '') => { results.push({ name, ok }); console.lo
     await win.screenshot({ path: path.join(outDir, '5-augment-desc.png') });
   }
 
+  // 新功能：過渡陣容
+  const evoBtn = win.locator('[data-evo]').first();
+  if (await evoBtn.count()) {
+    await evoBtn.click();
+    await win.waitForTimeout(800);
+    const steps = await win.locator('.evo-step').count();
+    check('過渡陣容（4/6/8 人口）', steps >= 3, `${steps} 階段`);
+    await win.locator('article.card').first().screenshot({ path: path.join(outDir, '11-evolution.png') });
+    await evoBtn.click();
+  } else check('過渡陣容按鈕', false, '沒有羈絆資料');
+
+  // 新功能：陣容實驗室
+  await win.click('[data-tab=lab]');
+  await win.waitForTimeout(500);
+  await win.click('[data-lab-go]');
+  await win.waitForSelector('.lab-card', { timeout: 20000 }).catch(() => {});
+  const labCards = await win.locator('.lab-card').count();
+  check('陣容實驗室產生自創陣容', labCards >= 3, `${labCards} 組`);
+  await win.screenshot({ path: path.join(outDir, '12-lab.png') });
+  if (labCards) {
+    await win.locator('.lab-card').first().scrollIntoViewIfNeeded();
+    await win.locator('.lab-card').first().screenshot({ path: path.join(outDir, '13-lab-card.png') });
+  }
+
   // 新功能：英雄頁
   await win.click('[data-tab=heroes]');
   await win.waitForTimeout(800);

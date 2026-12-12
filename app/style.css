@@ -498,3 +498,7 @@ body.compact .meta { display: none; }
 .tag { font: 11px var(--mono); padding: 1px 8px; border: 1px solid var(--line); color: var(--muted); }
 .tag.new { border-color: var(--neon-g); color: var(--neon-g); box-shadow: 0 0 8px -2px var(--neon-g); }
 .hero-traits { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.trait.unique { border-style: dashed; color: #c8c5ea; }
+.tabs { padding-left: 8px; padding-right: 8px; }
+.tabs button { min-width: 0; font-size: 12px; letter-spacing: 0; padding: 8px 0; white-space: nowrap; clip-path: polygon(7px 0, 100% 0, 100% 100%, 0 100%, 0 7px); }
+.evo-label span { white-space: nowrap; }

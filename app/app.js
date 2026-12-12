@@ -1,5 +1,5 @@
 // Hextatic 聯盟戰棋攻略：網頁版、Chrome 擴充功能、桌面版共用同一份程式
-import { recipesOf, componentsOf, craftableNow, recommendComps, heroIndex, activeTraits, unitStrength, searchBoards, transitions, closestComp } from './features.js';
+import { recipesOf, componentsOf, craftableNow, recommendComps, heroIndex, activeTraits, unitStrength, generateComps, transitions, closestComp } from './features.js';
 
 const REMOTE = 'https://raw.githubusercontent.com/hu060822-lgtm/Hextatic-/main/app/data/';
 const isExtension = location.protocol === 'chrome-extension:' || location.protocol === 'moz-extension:';
@@ -90,7 +90,7 @@ function traitBar(units, { all = false } = {}) {
   return `<div class="traits">${list.map((t) => {
     const img = state.data.details.traits[t.name]?.image;
     const lv = t.active ? t.active.count : (t.next?.count ?? '');
-    return `<span class="trait s${t.style}" title="${esc(t.name)} ${t.count}${lv ? `/${lv}` : ''}${t.next ? `（再 ${t.next.count - t.count} 隻升級）` : ''}">${img ? `<img src="${esc(img)}" alt="">` : ''}${esc(t.name)}<b>${t.count}</b></span>`;
+    return `<span class="trait s${t.style}${t.unique ? ' unique' : ''}" title="${esc(t.name)} ${t.count}${lv ? `/${lv}` : ''}${t.next ? `（再 ${t.next.count - t.count} 隻升級）` : ''}">${img ? `<img src="${esc(img)}" alt="">` : ''}${esc(t.name)}<b>${t.count}</b></span>`;
   }).join('')}</div>`;
 }
 
@@ -150,7 +150,7 @@ function labCard(r, i) {
     : `<span class="tag">近似：${esc(near.comp.name)}（${near.overlap} 隻相同）</span>`;
   const key = `lab:${r.units.join('|')}`;
   return `<article class="card t-C lab-card">
-    <div class="card-head"><span class="tier tier-C">EXP</span><h2>實驗陣容 ${i + 1}</h2><span class="rank">${String(i + 1).padStart(2, '0')}</span></div>
+    <div class="card-head"><span class="tier tier-C">EXP</span><h2>${r.core ? `${esc(r.core)}核心` : `實驗陣容 ${i + 1}`}</h2><span class="rank">${String(i + 1).padStart(2, '0')}</span></div>
     <div class="lab-tags">${novelty}<span class="tag">羈絆分數 ${r.score.toFixed(1)}</span></div>
     ${traitBar(r.units)}
     <div class="units">${r.units.map((u) => unitHtml(u, state.lab.anchors.includes(u))).join('')}</div>
@@ -162,7 +162,7 @@ function labCard(r, i) {
 
 function runLab() {
   const ctx = labCtx();
-  state.labResults = searchBoards({ ...ctx, size: state.lab.size, anchors: state.lab.anchors, allowUnlock: state.lab.unlock, results: 6 });
+  state.labResults = generateComps({ ...ctx, size: state.lab.size, anchors: state.lab.anchors, allowUnlock: state.lab.unlock, results: 6 });
 }
 function itemDetail(name) { return state.data?.details?.items?.[name] || null; }
 function augDesc(name) { return state.data?.details?.augments?.[name]?.desc || ''; }
