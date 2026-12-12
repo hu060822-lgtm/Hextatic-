@@ -155,3 +155,11 @@ test('解鎖條件解析與解鎖站', async () => {
   assert.equal(st.unlocks.find((u) => u.unit === 'boss').progress, 1);
   assert.ok(steps.at(-1).final);
 });
+
+test('英雄頁列出所有英雄，包含沒上榜的', async () => {
+  const { heroIndex } = await import('../../app/features.js');
+  const comps = [{ name: 'X', units: ['a'], carries: [] }];
+  const h = heroIndex(comps, [], { champions: { a: { cost: 1 }, baron: { cost: 7 } } });
+  assert.deepEqual(h.map((x) => x.name), ['a', 'baron']);
+  assert.equal(h[1].comps.length, 0);
+});

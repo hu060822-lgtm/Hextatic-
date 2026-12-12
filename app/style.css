@@ -514,3 +514,8 @@ body.compact .meta { display: none; }
 .unlock-step em.ok { color: var(--neon-c); }
 .unlock-step em.warn { color: var(--neon-y); }
 .unlock-manual { color: var(--text); opacity: .8; }
+
+/* 散件推薦：展開的陣容 */
+.rec-row .evo-btn { margin-top: 6px; }
+.rec-detail { margin-top: 8px; }
+.rec-detail .card { margin: 0; }

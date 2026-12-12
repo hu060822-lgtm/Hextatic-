@@ -191,18 +191,16 @@ export function buildChampionBuilds(comps) {
 
 async function fetchOpggAssets() {
   const list = [];
-  let tables = null;
+  const tablesList = []; // 每一頁的 tables 各自獨立（羈絆編號只在同一頁內有效）
   for (const page of Object.values(PAGES)) {
     const url = `https://op.gg/${LOCALE}/${page.replace(/\.md$/, '')}`;
     try {
       const html = await fetchText(url, { retries: 2, accept: 'text/html,application/xhtml+xml' });
       list.push(extractAssets(html));
-      if (!tables?.traits?.length) {
-        const t = extractTables(html);
-        if (t?.traits?.length && t?.champions?.length) {
-          tables = t;
-          console.log('羈絆原始資料範例：', JSON.stringify({ ...t.traits[0], champions: undefined, description: undefined }).slice(0, 400));
-        }
+      const t = extractTables(html);
+      if (t?.champions?.length) {
+        tablesList.push(t);
+        console.log(`${page}：tables 英雄 ${t.champions.length}、羈絆 ${t.traits?.length || 0}、裝備 ${t.items?.length || 0}`);
       }
     } catch (e) {
       console.warn(`⚠ 無法取得 OP.GG 圖片資料：${e.message}`);
@@ -210,7 +208,7 @@ async function fetchOpggAssets() {
     await sleep(800);
   }
   const assets = mergeAssets(...list);
-  assets.tables = tables;
+  assets.tables = tablesList;
   return assets;
 }
 
@@ -295,17 +293,47 @@ async function fetchIcons() {
     const items = {};
     // 依版本由新到舊排列每個賽季的英雄，之後挑出與目前陣容最吻合的賽季
     const sets = Object.entries(json.sets || {})
-      .map(([k, v]) => [Number(k) || 0, (v.champions || []).filter((c) => c.name && (c.squareIcon || c.icon))])
-      .sort((a, b) => b[0] - a[0])
-      .map(([, champs]) => champs);
+      .map(([k, v]) => [Number(k) || 0, (v.champions || []).filter((c) => c.name && (c.squareIcon || c.icon)), v.traits || []])
+      .sort((a, b) => b[0] - a[0]);
+    const full = sets.map(([, champions, traits]) => ({ champions, traits }));
     for (const it of json.items || []) {
       if (it.name && it.icon && !items[it.name]) items[it.name] = cdragonAsset(it.icon);
     }
-    return { sets, items };
+    return { sets: full.map((x) => x.champions), full, items };
   } catch (e) {
     console.warn(`⚠ 無法取得 Community Dragon 圖示：${e.message}`);
-    return { sets: [], items: {} };
+    return { sets: [], full: [], items: {} };
   }
+}
+
+/**
+ * OP.GG 沒給羈絆的英雄（通常是沒上榜的英雄），用 Community Dragon 同賽季資料補上羈絆與費用。
+ * 只接受 OP.GG 本賽季羈絆清單裡有的羈絆。
+ */
+export function fillFromCdragon(full, details) {
+  if (!full?.length) return;
+  const known = new Set(Object.keys(details.champions));
+  const set = [...full].sort((a, b) => b.champions.filter((c) => known.has(c.name)).length - a.champions.filter((c) => known.has(c.name)).length)[0];
+  if (!set) return;
+  const byName = new Map(set.champions.map((c) => [c.name, c]));
+  const filled = [];
+  const skipped = [];
+  for (const [name, d] of Object.entries(details.champions)) {
+    if (d.traits?.length) continue;
+    const c = byName.get(name);
+    const traits = (c?.traits || []).filter(Boolean);
+    if (!traits.length) continue;
+    // 只接受 OP.GG 本賽季羈絆清單裡有的羈絆，避免把別的賽季（同名英雄）的羈絆混進來
+    if (!traits.every((t) => details.traits[t])) {
+      skipped.push(`${name}（${traits.join('/')}）`);
+      continue;
+    }
+    d.traits = traits;
+    if (!d.cost && Number.isFinite(c.cost)) d.cost = c.cost;
+    filled.push(name);
+  }
+  if (filled.length) console.log(`從 Community Dragon 補上羈絆：${filled.join('、')}`);
+  if (skipped.length) console.log(`Community Dragon 的羈絆不在本賽季清單，略過：${skipped.join('、')}`);
 }
 
 /** 先用與陣容棋子重疊最多的賽季，再用其他賽季補缺 */
@@ -384,7 +412,15 @@ async function run({ dry }) {
   const builds = buildChampionBuilds(comps);
   const allUnits = [...new Set(comps.flatMap((c) => c.units))];
   const { icons, details } = buildAssets(opggAssets, rawIcons.items, pickChampionIcons(rawIcons.sets, allUnits));
-  enrichFromTables(opggAssets.tables, icons, details);
+  // 有羈絆資料最多的頁面先處理，其他頁補上缺的英雄
+  const tablesList = [...(opggAssets.tables || [])].sort((a, b) => (b.traits?.length || 0) - (a.traits?.length || 0));
+  for (const t of tablesList) enrichFromTables(t, icons, details);
+  fillFromCdragon(rawIcons.full, details);
+  const noTraits = Object.entries(details.champions).filter(([, c]) => !c.traits?.length).map(([n]) => n);
+  if (noTraits.length) {
+    console.warn(`⚠ 沒有羈絆資料的英雄：${noTraits.join('、')}`);
+    for (const t of tablesList) for (const c of t.champions || []) if (noTraits.includes(c.name)) console.log('  原始資料：', JSON.stringify({ ...c, imageUrl: undefined }).slice(0, 300));
+  }
   // 只保留用得到的圖示，讓 icons.json 保持輕量
   const used = new Set([...items.map((i) => i.name), ...augments.map((a) => a.name), ...comps.flatMap((c) => c.carries.flatMap((x) => x.items))]);
   for (const k of Object.keys(details.items)) for (const c of details.items[k].from || []) used.add(c); // 合成用的散件
