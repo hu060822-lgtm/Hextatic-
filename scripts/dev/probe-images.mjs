@@ -1,13 +1,12 @@
-// 暫時性診斷：看 OP.GG 頁面上的圖片網址格式
+// 暫時性診斷：看 OP.GG 頁面上的圖片和名稱怎麼對應
 const UA = 'Hextatic-TFT-Helper/1.0 (open-source TFT guide widget)';
-for (const u of ['https://op.gg/zh-tw/tft/meta-trends/comps', 'https://op.gg/zh-tw/tft/meta-trends/augments', 'https://op.gg/zh-tw/tft/meta-trends/item']) {
+for (const [u, key] of [['https://op.gg/zh-tw/tft/meta-trends/comps', 'tiles/ashe.jpg'], ['https://op.gg/zh-tw/tft/meta-trends/augments', 'pandoras-items.jpg'], ['https://op.gg/zh-tw/tft/meta-trends/item', 'DA_InfinityEdge.png']]) {
   const html = await (await fetch(u, { headers: { 'User-Agent': UA } })).text();
-  console.log('==', u, html.length);
-  const imgs = [...html.matchAll(/<img[^>]*>/g)].map((m) => m[0]);
-  console.log('img tags', imgs.length);
-  for (const t of imgs.slice(0, 25)) console.log(t.slice(0, 300));
-  const urls = [...new Set([...html.matchAll(/https?:\/\/[^"'\s)\\]+\.(?:png|webp|jpg)/g)].map((m) => m[0]))];
-  console.log('image urls', urls.length);
-  console.log(urls.filter((x) => /champ|item|augment|tft/i.test(x)).slice(0, 40).join('\n'));
+  console.log('==', u);
+  const imgs = [...html.matchAll(/<img[^>]*c-tft-api[^>]*>/g)].map((m) => m[0]);
+  console.log('cdn img tags', imgs.length);
+  for (const t of imgs.slice(0, 8)) console.log('TAG', t.slice(0, 400));
+  let i = 0, n = 0;
+  while ((i = html.indexOf(key, i + 1)) !== -1 && n < 3) { console.log('CTX', JSON.stringify(html.slice(Math.max(0, i - 400), i + 150))); n++; }
   await new Promise((r) => setTimeout(r, 1000));
 }
