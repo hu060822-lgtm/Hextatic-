@@ -139,9 +139,10 @@ test('tables：羈絆、解鎖、合成（含格式不同的欄位）', async ()
 
 test('fillFromCdragon 補上沒有羈絆的英雄', async () => {
   const { fillFromCdragon } = await import('../fetch-data.mjs');
-  const details = { champions: { a: { cost: 1, traits: ['X'] }, baron: { cost: 7 } }, traits: { X: { levels: [] } } };
-  const full = [{ champions: [{ name: 'a', traits: ['X'] }, { name: 'baron', cost: 7, traits: ['X', 'Y'] }], traits: [{ name: 'Y', effects: [{ minUnits: 2, style: 1 }, { minUnits: 4, style: 3 }] }] }];
+  const details = { champions: { a: { cost: 1, traits: ['X'] }, baron: { cost: 7 }, old: { cost: 1 } }, traits: { X: { levels: [] }, Y: { levels: [] } } };
+  const full = [{ champions: [{ name: 'a', traits: ['X'] }, { name: 'baron', cost: 7, traits: ['X', 'Y'] }, { name: 'old', traits: ['舊賽季羈絆'] }] }];
   fillFromCdragon(full, details);
   assert.deepEqual(details.champions.baron.traits, ['X', 'Y']);
-  assert.deepEqual(details.traits.Y.levels.map((l) => l.count), [2, 4]);
+  assert.equal(details.champions.old.traits, undefined); // 別的賽季羈絆不混進來
+  assert.equal(details.traits['舊賽季羈絆'], undefined);
 });

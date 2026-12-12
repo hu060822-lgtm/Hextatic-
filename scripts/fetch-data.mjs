@@ -308,7 +308,7 @@ async function fetchIcons() {
 
 /**
  * OP.GG 沒給羈絆的英雄（通常是沒上榜的英雄），用 Community Dragon 同賽季資料補上羈絆與費用。
- * 羈絆不在 OP.GG 清單時，用 Community Dragon 的門檻資料新增。
+ * 只接受 OP.GG 本賽季羈絆清單裡有的羈絆。
  */
 export function fillFromCdragon(full, details) {
   if (!full?.length) return;
@@ -316,24 +316,24 @@ export function fillFromCdragon(full, details) {
   const set = [...full].sort((a, b) => b.champions.filter((c) => known.has(c.name)).length - a.champions.filter((c) => known.has(c.name)).length)[0];
   if (!set) return;
   const byName = new Map(set.champions.map((c) => [c.name, c]));
-  const traitByName = new Map((set.traits || []).map((t) => [t.name, t]));
   const filled = [];
+  const skipped = [];
   for (const [name, d] of Object.entries(details.champions)) {
     if (d.traits?.length) continue;
     const c = byName.get(name);
     const traits = (c?.traits || []).filter(Boolean);
     if (!traits.length) continue;
+    // 只接受 OP.GG 本賽季羈絆清單裡有的羈絆，避免把別的賽季（同名英雄）的羈絆混進來
+    if (!traits.every((t) => details.traits[t])) {
+      skipped.push(`${name}（${traits.join('/')}）`);
+      continue;
+    }
     d.traits = traits;
     if (!d.cost && Number.isFinite(c.cost)) d.cost = c.cost;
-    for (const t of traits) {
-      if (details.traits[t]) continue;
-      const src = traitByName.get(t);
-      const levels = (src?.effects || []).filter((e) => Number.isFinite(e.minUnits) && e.minUnits > 0).map((e) => ({ count: e.minUnits, style: Number(e.style) || 0 }));
-      details.traits[t] = { levels: levels.length > 1 ? levels : [], desc: cleanDescription(src?.desc || ''), image: null };
-    }
     filled.push(name);
   }
   if (filled.length) console.log(`從 Community Dragon 補上羈絆：${filled.join('、')}`);
+  if (skipped.length) console.log(`Community Dragon 的羈絆不在本賽季清單，略過：${skipped.join('、')}`);
 }
 
 /** 先用與陣容棋子重疊最多的賽季，再用其他賽季補缺 */
