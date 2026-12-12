@@ -15,6 +15,7 @@ import {
   parseTables, parseTitle, parsePatch, parseSet, num, columnIndex,
   parseCarryItems, splitList,
 } from './lib/markdown.mjs';
+import { extractAssets, mergeAssets } from './lib/opgg-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.join(ROOT, 'app', 'data');
@@ -185,7 +186,50 @@ export function buildChampionBuilds(comps) {
     .sort((a, b) => (a.builds[0].bestAvg ?? 9) - (b.builds[0].bestAvg ?? 9));
 }
 
-// ---------- 圖示（Community Dragon，取不到就略過） ----------
+// ---------- OP.GG 圖片與說明（從網頁內嵌資料取得，取不到就略過） ----------
+
+async function fetchOpggAssets() {
+  const list = [];
+  for (const page of Object.values(PAGES)) {
+    const url = `https://op.gg/${LOCALE}/${page.replace(/\.md$/, '')}`;
+    try {
+      const html = await fetchText(url, { retries: 2 });
+      list.push(extractAssets(html));
+    } catch (e) {
+      console.warn(`⚠ 無法取得 OP.GG 圖片資料：${e.message}`);
+    }
+    await sleep(800);
+  }
+  return mergeAssets(...list);
+}
+
+/** 整理成介面用的 icons.json（名稱 → 圖片）與 details.json（費用、說明、合成） */
+export function buildAssets(opgg, cdragonItems, cdragonChamps) {
+  const icons = { champions: {}, items: {} };
+  const details = { champions: {}, items: {}, augments: {} };
+  for (const [n, url] of Object.entries(cdragonChamps || {})) icons.champions[n] = url;
+  for (const [n, url] of Object.entries(cdragonItems || {})) icons.items[n] = url;
+  const keyToName = {};
+  for (const [n, v] of Object.entries(opgg.items)) if (v.key) keyToName[v.key] = n;
+  for (const [n, v] of Object.entries(opgg.champions)) {
+    icons.champions[n] = v.image; // OP.GG 優先
+    if (v.cost) details.champions[n] = { cost: v.cost };
+  }
+  for (const [n, v] of Object.entries(opgg.items)) {
+    icons.items[n] = v.image;
+    const d = {};
+    if (v.desc) d.desc = v.desc;
+    if (v.from) d.from = v.from.map((k) => keyToName[k] || k);
+    if (Object.keys(d).length) details.items[n] = d;
+  }
+  for (const [n, v] of Object.entries(opgg.augments)) {
+    icons.items[n] = v.image;
+    if (v.desc) details.augments[n] = { desc: v.desc };
+  }
+  return { icons, details };
+}
+
+// ---------- 圖示備援（Community Dragon，取不到就略過） ----------
 
 function cdragonAsset(p) {
   if (!p) return null;
@@ -279,8 +323,9 @@ async function run({ dry }) {
   const comps$ = fetchOpgg(PAGES.comps);
   const augments$ = comps$.then(() => sleep(800)).then(() => fetchOpgg(PAGES.augments));
   const items$ = augments$.then(() => sleep(800)).then(() => fetchOpgg(PAGES.items));
-  const [compsPage, augPage, itemPage, rawIcons, riotVersion] = await Promise.all([
-    comps$, augments$, items$, fetchIcons(), fetchRiotVersion(),
+  const assets$ = items$.then(() => sleep(800)).then(fetchOpggAssets);
+  const [compsPage, augPage, itemPage, opggAssets, rawIcons, riotVersion] = await Promise.all([
+    comps$, augments$, items$, assets$, fetchIcons(), fetchRiotVersion(),
   ]);
 
   const comps = buildComps(compsPage.md);
@@ -288,9 +333,10 @@ async function run({ dry }) {
   const items = buildItems(itemPage.md);
   const builds = buildChampionBuilds(comps);
   const allUnits = [...new Set(comps.flatMap((c) => c.units))];
-  const icons = { champions: pickChampionIcons(rawIcons.sets, allUnits), items: rawIcons.items };
+  const { icons, details } = buildAssets(opggAssets, rawIcons.items, pickChampionIcons(rawIcons.sets, allUnits));
   // 只保留用得到的圖示，讓 icons.json 保持輕量
   const used = new Set([...items.map((i) => i.name), ...augments.map((a) => a.name), ...comps.flatMap((c) => c.carries.flatMap((x) => x.items))]);
+  for (const k of Object.keys(details.items)) for (const c of details.items[k].from || []) used.add(c); // 合成用的散件
   icons.items = Object.fromEntries(Object.entries(icons.items).filter(([k]) => used.has(k)));
   icons.champions = Object.fromEntries(Object.entries(icons.champions).filter(([k]) => allUnits.includes(k) || builds.some((b) => b.unit === k)));
   const patch = parsePatch(compsPage.md) || parsePatch(itemPage.md) || parsePatch(augPage.md);
@@ -316,6 +362,7 @@ async function run({ dry }) {
   const units = new Set(comps.flatMap((c) => c.units));
   const itemNames = new Set([...items.map((i) => i.name), ...comps.flatMap((c) => c.carries.flatMap((x) => x.items))]);
   const hit = (set, map) => `${[...set].filter((n) => map[n]).length}/${set.size}`;
+  console.log(`OP.GG 圖片：英雄 ${Object.keys(opggAssets.champions).length}、裝備 ${Object.keys(opggAssets.items).length}、海克斯 ${Object.keys(opggAssets.augments).length}`);
   console.log(`圖示對應：英雄 ${hit(units, icons.champions)}、裝備 ${hit(itemNames, icons.items)}、海克斯 ${hit(new Set(augments.map((a) => a.name)), icons.items)}`);
   console.log('範例：', JSON.stringify({ comp: comps[0], augment: augments[0], item: items[0] }).slice(0, 900));
   if (dry) return;
@@ -328,6 +375,7 @@ async function run({ dry }) {
     w('items.json', items),
     w('builds.json', builds),
     w('icons.json', icons),
+    w('details.json', details),
   ]);
   await w('meta.json', meta); // 最後寫 meta，代表整組資料完成
   console.log('✅ 已寫入 app/data/');

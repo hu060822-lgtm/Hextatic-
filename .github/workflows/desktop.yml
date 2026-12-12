@@ -2,7 +2,7 @@ name: 打包桌面版 (.exe)
 
 on:
   pull_request:
-    paths: ['desktop/**', 'app/**', '.github/workflows/desktop.yml']
+    paths: ['desktop/**', 'app/**', 'scripts/**', '.github/workflows/desktop.yml']
   push:
     branches: [main]
     paths: ['desktop/**', 'app/*.*', 'app/icons/**', '.github/workflows/desktop.yml']
@@ -14,9 +14,6 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
-    defaults:
-      run:
-        working-directory: desktop
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,17 +21,52 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: desktop/package-lock.json
-      - run: npm ci
+
+      - name: 抓取最新攻略資料（內建一份，離線也能用）
+        run: node scripts/fetch-data.mjs
+        continue-on-error: true
+
       - name: 打包 Windows 安裝檔與免安裝版
-        run: npm run dist
+        working-directory: desktop
+        run: |
+          npm ci
+          npm run dist
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: 靜默安裝並確認安裝結果
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem desktop/dist/Hextatic-Setup-*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Hextatic*.exe' | Where-Object { $_.Name -notmatch 'Uninstall' } | Select-Object -First 1
+          if (-not $exe) { Write-Error '找不到安裝後的程式'; exit 1 }
+          Write-Host "✅ 已安裝：$($exe.FullName)"
+          "HEXTATIC_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Windows 實機測試（啟動安裝好的 .exe）
+        working-directory: desktop
+        run: |
+          npm install --no-save playwright-core@1
+          node test/smoke.cjs "$env:HEXTATIC_EXE" shots
+        shell: pwsh
+
+      - name: 輸出測試截圖（文字格式，供預覽）
+        if: always()
+        shell: pwsh
+        working-directory: desktop
+        run: |
+          Get-ChildItem shots/*.png -ErrorAction SilentlyContinue | ForEach-Object {
+            Write-Host ("SHOT:" + $_.Name + ":" + [Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName)))
+          }
+
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: Hextatic-windows
           path: |
             desktop/dist/*.exe
-          if-no-files-found: error
+            desktop/shots/*.png
 
       # main 分支更新時，發佈到固定的「desktop-latest」Release，下載連結永遠不變
       - name: 發佈到 Releases

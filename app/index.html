@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hextatic 聯盟戰棋攻略</title>
   <link rel="icon" href="icons/icon-48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +15,7 @@
     <div class="brand">
       <img src="icons/icon-48.png" alt="" width="28" height="28">
       <div>
-        <h1>Hextatic 戰棋攻略</h1>
+        <h1>Hextatic<span class="slash">//</span><span class="zh">戰棋攻略</span></h1>
         <p class="meta" id="meta">載入中…</p>
       </div>
     </div>
@@ -36,7 +39,7 @@
     <label class="search">
       <span class="sr-only">搜尋</span>
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
-      <input id="q" type="search" placeholder="搜尋英雄、裝備、海克斯…" autocomplete="off">
+      <input id="q" type="search" placeholder="搜尋英雄、裝備、海克斯_" autocomplete="off">
     </label>
     <div class="filters" id="filters"></div>
   </div>
@@ -44,8 +47,8 @@
   <main id="view" aria-live="polite"></main>
 
   <footer class="foot">
-    資料來源：<a id="source" href="https://op.gg/zh-tw/tft/meta-trends/comps" target="_blank" rel="noopener">OP.GG</a>
-    · 每次改版與每三天自動更新 · 非 Riot Games 官方產品
+    DATA SRC <a id="source" href="https://op.gg/zh-tw/tft/meta-trends/comps" target="_blank" rel="noopener">OP.GG</a>
+    · 改版即更新／每 3 天同步 · 非 Riot Games 官方產品
   </footer>
 
   <script src="app.js" type="module"></script>

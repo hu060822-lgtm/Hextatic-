@@ -96,3 +96,20 @@ test('英雄圖示挑選最吻合的賽季', async () => {
   assert.match(r['艾希'], /a_old\.png$/);
   assert.ok(r['安妮']);
 });
+
+test('OP.GG 網頁內嵌資料：圖片、費用、說明、合成', async () => {
+  const { extractAssets } = await import('../lib/opgg-html.mjs');
+  const { buildAssets } = await import('../fetch-data.mjs');
+  const a = extractAssets(fx('page.html'));
+  assert.equal(a.champions['艾希'].image, 'https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ashe.jpg');
+  assert.equal(a.champions['艾希'].cost, 2);
+  assert.equal(a.items['無盡之刃'].desc, '獲得精準。\n\n精準：技能傷害可以暴擊。');
+  assert.deepEqual(a.items['無盡之刃'].from, ['DA_BFSword', 'DA_SparringGloves']);
+  assert.equal(a.augments['潘朵拉的道具'].rarity, 'silver');
+  const { icons, details } = buildAssets(a, { 舊裝備: 'x' }, { 艾希: 'cdragon' });
+  assert.match(icons.champions['艾希'], /op\.gg/);
+  assert.equal(icons.items['舊裝備'], 'x');
+  assert.deepEqual(details.items['無盡之刃'].from, ['暴風大劍', 'DA_SparringGloves']);
+  assert.equal(details.champions['艾希'].cost, 2);
+  assert.ok(details.augments['潘朵拉的道具'].desc);
+});
