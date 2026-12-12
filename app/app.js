@@ -104,6 +104,44 @@ function unlockNotes(units) {
   return `<div class="unlocks">${locked.map((u) => `<div class="unlock-row"><span class="lock-tag">🔒 ${esc(u)}</span>${champLock(u).map(esc).join('；')}</div>`).join('')}</div>`;
 }
 
+// ---------- 背景計算（Web Worker，不支援時改在主執行緒算） ----------
+
+let worker = null;
+let jobId = 0;
+const jobs = new Map();
+try {
+  worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  worker.onmessage = (e) => {
+    const job = jobs.get(e.data.id);
+    if (!job) return;
+    jobs.delete(e.data.id);
+    if (e.data.error) job.reject(new Error(e.data.error)); else job.resolve(e.data.result);
+  };
+  worker.onerror = () => { worker = null; for (const j of jobs.values()) j.reject(new Error('worker 失敗')); jobs.clear(); };
+} catch { worker = null; }
+
+function post(type, args) {
+  return new Promise((resolve, reject) => {
+    const id = ++jobId;
+    jobs.set(id, { resolve, reject });
+    worker.postMessage({ id, type, args });
+  });
+}
+
+let workerReady = null; // 這份資料已送進 worker 的 Promise
+async function compute(type, args) {
+  const local = () => (type === 'lab' ? generateComps({ ...labCtx(), ...args }) : transitions(args.units, labCtx()));
+  if (!worker) return local();
+  try {
+    workerReady ||= post('init', labCtx());
+    await workerReady;
+    return await post(type, args);
+  } catch {
+    worker = null; // 背景計算失敗就改用主執行緒
+    return local();
+  }
+}
+
 function labCtx() {
   const d = state.data.details;
   return { champs: d.champions, traits: d.traits, strength: (state._strength ||= unitStrength(state.data.comps)) };
@@ -111,6 +149,8 @@ function labCtx() {
 
 // 計算量大的結果在同一份資料內重複使用（點按鈕重繪畫面時不必重算）
 const memo = new Map();
+const pending = new Set(); // 背景計算中的項目
+let dataGen = 0; // 資料版本，重新載入後舊的計算結果不採用
 function cached(key, fn) {
   if (!memo.has(key)) memo.set(key, fn());
   return memo.get(key);
@@ -129,7 +169,22 @@ function unlockStepHtml(u) {
 }
 
 function evolutionHtml(units) {
-  const steps = cached(`evo:${units.join('|')}`, () => transitions(units, labCtx()));
+  const key = `evo:${units.join('|')}`;
+  if (!memo.has(key)) {
+    if (!pending.has(key)) {
+      pending.add(key);
+      const gen = dataGen;
+      compute('evo', { units }).then((r) => r, () => []).then((r) => {
+        pending.delete(key);
+        if (gen !== dataGen) return; // 資料已更新，丟掉舊結果
+        memo.set(key, r);
+        render();
+      });
+    }
+    return '<div class="evo"><p class="hint calc">⟳ 計算過渡陣容與解鎖路線中…</p></div>';
+  }
+  const steps = memo.get(key);
+  if (!steps.length) return '<div class="evo"><p class="hint">算不出過渡陣容，請重新整理再試一次。</p></div>';
   return `<div class="evo">${steps.map((st) => `
     <div class="evo-step${st.unlocks ? ' unlock' : ''}">
       <div class="evo-label"><b>${st.size}</b><span>${st.final ? '大成' : st.unlocks ? '解鎖站' : `人口${st.maxCost ? `・≤${st.maxCost} 費` : ''}`}</span></div>
@@ -184,9 +239,15 @@ function labCard(r, i) {
   </article>`;
 }
 
-function runLab() {
-  const ctx = labCtx();
-  state.labResults = generateComps({ ...ctx, size: state.lab.size, anchors: state.lab.anchors, allowUnlock: state.lab.unlock, results: 6 });
+async function runLab() {
+  const gen = dataGen;
+  try {
+    const r = await compute('lab', { size: state.lab.size, anchors: state.lab.anchors, allowUnlock: state.lab.unlock, results: 6 });
+    if (gen === dataGen) state.labResults = r;
+  } catch (e) {
+    console.error(e);
+    state.labResults = [];
+  }
 }
 function itemDetail(name) { return state.data?.details?.items?.[name] || null; }
 function augDesc(name) { return state.data?.details?.augments?.[name]?.desc || ''; }
@@ -484,16 +545,40 @@ function renderMeta() {
   if (m.sources?.comps) $('#source').href = m.sources.comps.replace(/\.md$/, '');
 }
 
+let toastTimer;
+function toast(text) {
+  let el = $('#toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast';
+    el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+  }
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 6000);
+}
+
 async function init(bust = false, quiet = false) {
   const btn = $('#refresh');
   btn.classList.add('spin');
   try {
     const data = await load(bust);
     if (quiet && state.data && data.meta?.updatedAt === state.data.meta?.updatedAt) return;
+    const prev = state.data?.meta;
     state.data = data;
+    if (prev && prev.updatedAt !== data.meta?.updatedAt) {
+      toast(prev.patch && data.meta?.patch && prev.patch !== data.meta.patch
+        ? `▲ 偵測到改版：攻略資料已更新到 ${data.meta.patch}`
+        : '▲ 攻略資料已更新');
+    }
     state._strength = null;
     state.labResults = null;
     memo.clear();
+    pending.clear();
+    dataGen++;
+    workerReady = null; // 新資料要重新送進 worker
     renderMeta();
     render();
   } catch (e) {
@@ -538,12 +623,7 @@ $('#view').addEventListener('click', (e) => {
   } else if (t.dataset.evo != null) {
     const k = t.dataset.evo;
     if (state.open.has(k)) state.open.delete(k);
-    else {
-      state.open.add(k);
-      t.textContent = '計算中…';
-      requestAnimationFrame(() => setTimeout(render, 0)); // 先讓「計算中」顯示出來
-      return;
-    }
+    else state.open.add(k); // 還沒算過會先顯示「計算中」，背景算完自動更新
   } else if (t.dataset.labSize != null) {
     state.lab.size = Number(t.dataset.labSize); store.set('lab', state.lab);
   } else if (t.dataset.labAdd != null) {
@@ -556,7 +636,7 @@ $('#view').addEventListener('click', (e) => {
   } else if (t.hasAttribute('data-lab-go')) {
     t.textContent = '計算中…';
     t.disabled = true;
-    requestAnimationFrame(() => setTimeout(() => { runLab(); render(); }, 0));
+    runLab().then(render);
     return;
   } else if (t.dataset.hero != null) {
     state.hero = t.dataset.hero;

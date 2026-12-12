@@ -146,3 +146,21 @@ test('fillFromCdragon 補上沒有羈絆的英雄', async () => {
   assert.equal(details.champions.old.traits, undefined); // 別的賽季羈絆不混進來
   assert.equal(details.traits['舊賽季羈絆'], undefined);
 });
+
+test('英雄頁英雄清單：補上 7 費英雄的羈絆', async () => {
+  const { extractChampionList } = await import('../lib/opgg-html.mjs');
+  const { fillFromChampList } = await import('../fetch-data.mjs');
+  const payload = JSON.stringify({ champions: [
+    { key: 'DA_Rakan19', name: '銳空', cost: 7, traits: [{ key: 'DA_Rakan19_UniqueTrait', name: '男團' }, { key: 'DA_Choreographer19', name: '編舞者' }] },
+    { key: 'DA_Ashe19', name: '艾希', cost: 2, traits: [{ key: 'x', name: '海灘流行樂' }] },
+  ] }).replace(/"/g, '\\"');
+  const html = `<script>self.__next_f.push([1,"${payload}"])</script>`;
+  const list = extractChampionList(html);
+  assert.equal(list.length, 2);
+  assert.equal(list[0].traits[0].unique, true);
+  const details = { champions: { 銳空: { cost: 7 }, 艾希: { cost: 2, traits: ['海灘流行樂'] } }, traits: { 編舞者: { levels: [{ count: 2, style: 1 }] } } };
+  fillFromChampList(list, details);
+  assert.deepEqual(details.champions.銳空.traits, ['男團', '編舞者']);
+  assert.deepEqual(details.traits.男團.levels, []);
+  assert.equal(details.traits.編舞者.levels.length, 1);
+});

@@ -104,3 +104,52 @@ export function extractTables(html) {
   }
   return null;
 }
+
+/** 從 start（'{' 或 '['）往後找出對應的結尾，會略過字串內容 */
+function sliceJson(text, start, max) {
+  let depth = 0;
+  let inStr = false;
+  for (let i = start; i < text.length && i - start < max; i++) {
+    const ch = text[i];
+    if (inStr) {
+      if (ch === '\\') i++;
+      else if (ch === '"') inStr = false;
+      continue;
+    }
+    if (ch === '"') inStr = true;
+    else if (ch === '{' || ch === '[') depth++;
+    else if (ch === '}' || ch === ']') {
+      depth--;
+      if (depth === 0) return text.slice(start, i + 1);
+    }
+  }
+  return null;
+}
+
+/**
+ * OP.GG 英雄頁（meta-trends/champion）的英雄清單：每位英雄直接帶羈絆名稱。
+ * 回傳 [{ name, cost, traits: [{ name, unique }], unlock }]，找不到回傳 []
+ */
+export function extractChampionList(html) {
+  const text = unescapePayload(html);
+  let best = [];
+  let i = text.indexOf('"champions":[{');
+  while (i !== -1) {
+    const raw = sliceJson(text, i + '"champions":'.length, 5_000_000);
+    if (raw) {
+      try {
+        const arr = JSON.parse(raw);
+        const list = arr.filter((c) => c?.name && Array.isArray(c.traits) && c.traits.some((t) => t?.name)).map((c) => ({
+          name: c.name,
+          cost: Number.isFinite(c.cost) ? c.cost : null,
+          image: c.imageUrl || null,
+          traits: c.traits.filter((t) => t?.name).map((t) => ({ name: t.name, unique: /UniqueTrait/i.test(t.key || ''), image: t.imageUrl || null })),
+          unlock: Array.isArray(c.unlock) && c.unlock.length ? c.unlock : null,
+        }));
+        if (list.length > best.length) best = list;
+      } catch { /* 換下一個 */ }
+    }
+    i = text.indexOf('"champions":[{', i + 1);
+  }
+  return best;
+}
