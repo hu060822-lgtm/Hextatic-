@@ -4,11 +4,16 @@
 //   - 不讀取、不寫入遊戲記憶體，不注入任何程式到遊戲
 //   - 不擷取遊戲畫面，不模擬滑鼠鍵盤，不自動操作
 //   - 只顯示從 GitHub 上的 OP.GG 整理資料，跟開瀏覽器看攻略相同
+//   - 程式更新只從本專案的 GitHub Releases 下載
 
 const { app, BrowserWindow, Tray, Menu, globalShortcut, ipcMain, protocol, net, nativeImage, shell, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
+const { autoUpdater } = require('electron-updater');
+
+const RELEASES_URL = 'https://github.com/hu060822-lgtm/Hextatic-/releases/latest';
+const isPortable = !!process.env.PORTABLE_EXECUTABLE_DIR;
 
 const WEB_DIR = path.join(__dirname, 'web');
 const SETTINGS_FILE = () => path.join(app.getPath('userData'), 'settings.json');
@@ -22,6 +27,7 @@ const HOTKEYS = {
 
 let win;
 let tray;
+let compactRestore = null; // 精簡模式前的視窗大小
 let settings = { bounds: null, opacity: 0.92, clickThrough: false, alwaysOnTop: true };
 
 function loadSettings() {
@@ -94,6 +100,7 @@ function createWindow() {
   win.once('ready-to-show', () => win.show());
 
   const remember = () => {
+    if (compactRestore) return; // 精簡模式的大小不記
     if (!win.isMinimized()) settings.bounds = win.getBounds();
     saveSettings();
   };
@@ -147,6 +154,39 @@ function setAlwaysOnTop(on) {
   sendState();
 }
 
+/** 精簡模式：視窗高度貼合內容；height 為 0 時恢復原本大小 */
+function setCompact(height) {
+  if (height > 0) {
+    if (!compactRestore) compactRestore = win.getBounds();
+    win.setMinimumSize(300, 100);
+    const [w] = win.getSize();
+    win.setSize(w, Math.max(100, Math.min(640, Math.round(height))));
+  } else if (compactRestore) {
+    win.setMinimumSize(340, 320);
+    win.setBounds(compactRestore);
+    compactRestore = null;
+  }
+}
+
+// ---------- 程式自動更新（GitHub Releases） ----------
+
+function sendUpdate(info) {
+  win?.webContents.send('update', info);
+}
+
+function setupUpdater() {
+  if (!app.isPackaged) return;
+  autoUpdater.autoDownload = !isPortable; // 免安裝版不能自動安裝，只提醒
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('update-available', (i) => sendUpdate({ state: isPortable ? 'manual' : 'downloading', version: i.version }));
+  autoUpdater.on('download-progress', (p) => sendUpdate({ state: 'downloading', percent: Math.round(p.percent) }));
+  autoUpdater.on('update-downloaded', (i) => sendUpdate({ state: 'ready', version: i.version }));
+  autoUpdater.on('error', (e) => console.warn('檢查更新失敗', e?.message));
+  const check = () => autoUpdater.checkForUpdates().catch((e) => console.warn('檢查更新失敗', e?.message));
+  setTimeout(check, 5000);
+  setInterval(check, 6 * 60 * 60 * 1000);
+}
+
 function refreshTray() {
   if (!tray) return;
   const pct = Math.round(settings.opacity * 100);
@@ -189,6 +229,9 @@ ipcMain.on('control', (_e, { action, value }) => {
     case 'clickThrough': setClickThrough(value); break;
     case 'alwaysOnTop': setAlwaysOnTop(value); break;
     case 'ready': sendState(); break;
+    case 'compact': setCompact(Number(value) || 0); break;
+    case 'installUpdate': autoUpdater.quitAndInstall(false, true); break;
+    case 'openReleases': shell.openExternal(RELEASES_URL); break;
     default: break;
   }
 });
@@ -204,6 +247,7 @@ if (!app.requestSingleInstanceLock()) {
     createWindow();
     createTray();
     registerHotkeys();
+    setupUpdater();
   });
   app.on('will-quit', () => globalShortcut.unregisterAll());
   app.on('window-all-closed', () => app.quit());

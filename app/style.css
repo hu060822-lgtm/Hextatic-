@@ -334,3 +334,96 @@ body.desktop h1 .zh, body.desktop h1 .slash { display: none; }
   -webkit-appearance: none; appearance: none; width: 10px; height: 14px; background: var(--neon-y);
   box-shadow: 0 0 6px var(--neon-y); cursor: pointer; border: 0;
 }
+
+/* ---------- 釘選 ---------- */
+.pin-btn {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; cursor: pointer;
+  background: transparent; border: 1px solid var(--line); color: var(--muted); font: 600 11px var(--mono);
+}
+.pin-btn:hover { color: var(--neon-y); border-color: var(--neon-y); }
+.pin-btn[aria-pressed="true"] { color: var(--ink); background: var(--neon-y); border-color: var(--neon-y); box-shadow: 0 0 10px rgba(249, 240, 2, .5); }
+.card.pinned { border-color: var(--neon-y); box-shadow: inset 0 0 24px -12px var(--neon-y); }
+
+/* ---------- 精簡模式 ---------- */
+body.compact .tabs, body.compact .toolbar, body.compact .foot { display: none; }
+body.compact main { padding-top: 8px; }
+body.compact .meta { display: none; }
+.compact-card {
+  --accent: var(--neon-y); padding: 8px 10px; background: var(--surface); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); box-shadow: -4px 0 14px -8px var(--accent);
+}
+.compact-card.t-S { --accent: var(--tier-s); }
+.compact-card.t-A { --accent: var(--tier-a); }
+.compact-card.t-B { --accent: var(--tier-b); }
+.compact-card.t-C { --accent: var(--tier-c); }
+.compact-card.t-OP { --accent: var(--tier-op); }
+.compact-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.compact-head strong { flex: 1; font-size: 15px; letter-spacing: .04em; }
+.compact-avg { font: 700 12px var(--mono); color: var(--accent); }
+.units.small { gap: 4px; }
+.units.small .unit { width: 38px; font-size: 10px; }
+.units.small .unit img, .units.small .unit .ph { width: 34px; height: 34px; }
+.compact-items { display: grid; gap: 3px; margin-top: 6px; }
+.compact-items .who { min-width: 52px; font-size: 11px; }
+.items.icons-only .item { font-size: 0; gap: 0; padding: 1px; }
+.items.icons-only .item img { width: 24px; height: 24px; }
+.items.icons-only .item.noimg { font-size: 11px; padding: 1px 6px; }
+
+/* ---------- 散件反查 ---------- */
+.forge-head { display: flex; align-items: center; justify-content: space-between; }
+.forge-head h3, .sec-title { font: 600 12px var(--mono); color: var(--neon-c); letter-spacing: .08em; margin: 4px 0 8px; }
+.chip[disabled] { opacity: .4; cursor: default; }
+.forge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
+.forge-slot {
+  position: relative; display: grid; justify-items: center; gap: 2px; padding: 6px 2px 4px; cursor: pointer;
+  background: rgba(0, 0, 0, .35); border: 1px solid var(--line); color: var(--muted); user-select: none;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+.forge-slot:hover { border-color: var(--neon-c); color: var(--text); }
+.forge-slot.on { border-color: var(--neon-y); background: rgba(249, 240, 2, .08); color: var(--neon-y); }
+.forge-slot img, .ph-item { width: 32px; height: 32px; }
+.ph-item { display: grid; place-items: center; background: var(--surface-2); font-size: 11px; color: var(--text); }
+.forge-slot .nm { font-size: 10px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.forge-slot .cnt {
+  position: absolute; top: 2px; right: 4px; min-width: 16px; height: 16px; display: grid; place-items: center;
+  background: var(--neon-y); color: var(--ink); font: 800 11px var(--mono);
+}
+.forge-hand { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; font: 12px var(--mono); color: var(--muted); }
+.hand-chip { display: inline-flex; align-items: center; gap: 2px; padding: 1px 4px 1px 1px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); cursor: pointer; }
+.hand-chip img, .hand-chip .ph-item { width: 22px; height: 22px; font-size: 9px; }
+.hand-chip:hover { border-color: var(--neon-m); color: var(--neon-m); }
+.craft-list { display: grid; gap: 6px; margin-top: 8px; }
+.craft-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.craft-row .recipe img, .craft-row .recipe .ph-item { width: 18px; height: 18px; font-size: 8px; }
+.craft-avg { margin-left: auto; font: 700 12px var(--mono); color: var(--neon-y); }
+.rec-row { padding: 8px 0; border-top: 1px dashed var(--line); display: grid; gap: 6px; }
+.rec-row:first-of-type { border-top: 0; }
+.rec-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rec-title strong { font-size: 14px; }
+.rec-score { font: 11px var(--mono); color: var(--neon-c); margin-left: auto; }
+.item.dim { opacity: .45; border-style: dashed; }
+.hint { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+.hint.center { text-align: center; padding: 16px; font-family: var(--mono); }
+
+/* ---------- 英雄頁 ---------- */
+.hero-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.hero-tile { display: grid; justify-items: center; gap: 0; padding: 6px 2px; background: transparent; border: 1px solid transparent; cursor: pointer; }
+.hero-tile:hover { border-color: var(--neon-c); background: rgba(0, 240, 255, .05); }
+.hero-tile .unit { width: 56px; font-size: 12px; }
+.hero-tile .unit img, .hero-tile .unit .ph { width: 50px; height: 50px; }
+.hero-sub { font: 10px var(--mono); color: var(--muted); }
+.back { background: none; border: 0; color: var(--neon-c); font: 600 12px var(--mono); cursor: pointer; padding: 0; justify-self: start; }
+.back:hover { text-shadow: 0 0 8px var(--neon-c); }
+.hero-head .unit { width: 64px; }
+.hero-head .unit img, .hero-head .unit .ph { width: 60px; height: 60px; }
+.hero-head .unit span { display: none; }
+.hero-head h2 { font-size: 20px; }
+.hero-meta { margin: 2px 0 0; font: 12px var(--mono); color: var(--neon-c); }
+
+/* ---------- 自動更新提示 ---------- */
+.update-bar {
+  display: flex; align-items: center; gap: 8px; padding: 6px 16px; font: 12px var(--mono);
+  background: rgba(61, 255, 154, .1); border-bottom: 1px solid var(--neon-g); color: var(--neon-g);
+}
+.update-bar[hidden] { display: none; }
+.update-bar button { margin-left: auto; background: var(--neon-g); color: var(--ink); border: 0; font: 700 12px var(--mono); padding: 2px 10px; cursor: pointer; }

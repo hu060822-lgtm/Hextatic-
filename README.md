@@ -11,19 +11,23 @@
 
 | 用法 | 說明 |
 | --- | --- |
-| **Windows 桌面版 (.exe)** | 置頂小視窗，可蓋在遊戲上面看攻略。到 [Releases](https://github.com/hu060822-lgtm/Hextatic-/releases/tag/desktop-latest) 下載 |
+| **Windows 桌面版 (.exe)** | 置頂小視窗，可蓋在遊戲上面看攻略。到 [Releases](https://github.com/hu060822-lgtm/Hextatic-/releases/latest) 下載 |
 | 網頁 | 部署在 GitHub Pages：`https://hu060822-lgtm.github.io/Hextatic-/` |
 | Chrome / Edge 擴充功能 | 點瀏覽器工具列圖示就能開啟的小視窗；每次開啟都會讀 GitHub 上最新的資料，資料更新後不必重裝 |
 
 ## 桌面版 (.exe)
 
-到 [Releases → desktop-latest](https://github.com/hu060822-lgtm/Hextatic-/releases/tag/desktop-latest) 下載安裝版（`Hextatic-Setup-*.exe`）或免安裝版（`Hextatic-Portable-*.exe`）。程式沒有數位簽章，第一次執行時若出現「Windows 已保護您的電腦」，請點「其他資訊」→「仍要執行」。
+到 [Releases](https://github.com/hu060822-lgtm/Hextatic-/releases/latest) 下載安裝版（`Hextatic-Setup-*.exe`）或免安裝版（`Hextatic-Portable-*.exe`）。程式沒有數位簽章，第一次執行時若出現「Windows 已保護您的電腦」，請點「其他資訊」→「仍要執行」。
 
 | 快捷鍵 | 功能 |
 | --- | --- |
 | `Ctrl+Shift+T` | 顯示／隱藏視窗 |
 | `Ctrl+Shift+X` | 切換滑鼠穿透（開啟後滑鼠可以直接點到後面的遊戲） |
 | `Ctrl+Shift+↑ / ↓` | 調整透明度 |
+
+**功能**：陣容（可釘選）、散件反查（點選手上的散件，列出能合的裝備與適合的陣容）、英雄頁、裝備、海克斯。右上角的「精簡模式」會把視窗縮成一小條，只顯示釘選的陣容和出裝，適合邊玩邊看。
+
+**更新**：攻略資料每次開啟與每小時自動從網路更新；程式本身用安裝版的話會自動下載新版，關閉程式時安裝。免安裝版會提示有新版，需手動下載。
 
 系統匣圖示的右鍵選單也能切換這些功能、重設視窗位置或結束程式。遊戲請設定為 **無邊框視窗** 模式，置頂視窗才蓋得上去（獨佔全螢幕會蓋不住）。
 
@@ -66,5 +70,7 @@ cd desktop && npm install
 npm start                        # 本機執行桌面版
 npm run dist                     # 在 Windows 上打包 .exe（GitHub Actions 會自動做）
 ```
+
+**發佈桌面版新版本**：修改 `desktop/package.json` 的 `version`（例如 1.1.0 → 1.2.0）並合併到 main，GitHub Actions 會打包、在 Windows 上測試後發佈到 Releases，已安裝的使用者會自動更新。
 
 可用環境變數：`OPGG_LOCALE`（預設 `zh-tw`）、`REFRESH_DAYS`（預設 `3`）。

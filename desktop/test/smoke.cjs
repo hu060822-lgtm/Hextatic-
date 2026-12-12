@@ -55,6 +55,47 @@ const check = (name, ok, extra = '') => { results.push({ name, ok }); console.lo
     await win.screenshot({ path: path.join(outDir, '5-augment-desc.png') });
   }
 
+  // 新功能：英雄頁
+  await win.click('[data-tab=heroes]');
+  await win.waitForTimeout(800);
+  const heroes = await win.locator('.hero-tile').count();
+  check('英雄列表', heroes > 10, `${heroes} 位`);
+  await win.screenshot({ path: path.join(outDir, '7-heroes.png') });
+  await win.locator('.hero-tile').first().click();
+  await win.waitForTimeout(1200);
+  check('英雄頁顯示出現的陣容', await win.locator('article.card').count() > 1);
+  await win.screenshot({ path: path.join(outDir, '8-hero-detail.png') });
+
+  // 新功能：散件反查
+  await win.click('[data-tab=forge]');
+  await win.waitForTimeout(800);
+  const slots = await win.locator('[data-forge-add]').count();
+  check('散件格子', slots >= 8, `${slots} 種`);
+  for (const i of [0, 1, 0, 2]) await win.locator('[data-forge-add]').nth(i).click();
+  await win.waitForTimeout(1200);
+  const craftRows = await win.locator('.craft-row').count();
+  const recRows = await win.locator('.rec-row').count();
+  check('散件反查：能合的裝備', craftRows > 0, `${craftRows} 件`);
+  check('散件反查：推薦陣容', recRows > 0, `${recRows} 組`);
+  await win.screenshot({ path: path.join(outDir, '9-forge.png') });
+
+  // 新功能：釘選＋精簡模式（視窗縮小貼合內容）
+  await win.click('[data-tab=comps]');
+  await win.waitForTimeout(500);
+  await win.locator('article.card [data-pin]').nth(1).click();
+  await win.waitForTimeout(300);
+  check('釘選陣容並排到最上面', await win.locator('article.card').first().evaluate((el) => el.classList.contains('pinned')));
+  const hBefore = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getBounds().height);
+  await win.click('#compact');
+  await win.waitForTimeout(1500);
+  const hCompact = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getBounds().height);
+  check('精簡模式縮小視窗', hCompact < hBefore, `${hBefore} → ${hCompact}`);
+  await win.screenshot({ path: path.join(outDir, '10-compact.png') });
+  await win.click('#compact');
+  await win.waitForTimeout(800);
+  const hAfter = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getBounds().height);
+  check('離開精簡模式恢復大小', Math.abs(hAfter - hBefore) < 4, `${hAfter}`);
+
   // 透明度滑桿
   await win.click('[data-tab=comps]');
   await win.fill('#op', '60');
