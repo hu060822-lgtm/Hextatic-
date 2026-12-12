@@ -1,0 +1,2177 @@
+[
+ {
+  "rank": 1,
+  "name": "棋手之盾",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.58,
+  "top4": 67.7,
+  "winRate": 20.3,
+  "games": 28496,
+  "holders": [
+   "卡桑帝",
+   "斯溫",
+   "歐拉夫"
+  ]
+ },
+ {
+  "rank": 2,
+  "name": "棋手皇冠",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.7,
+  "top4": 64.6,
+  "winRate": 22.1,
+  "games": 263819,
+  "holders": [
+   "巴德",
+   "路西恩",
+   "吶兒"
+  ]
+ },
+ {
+  "rank": 3,
+  "name": "竊賊手套",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.74,
+  "top4": 64.2,
+  "winRate": 19.1,
+  "games": 3064098,
+  "holders": [
+   "雷歐娜",
+   "卡桑帝",
+   "洛克"
+  ]
+ },
+ {
+  "rank": 4,
+  "name": "史特拉克手套",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.89,
+  "top4": 61.6,
+  "winRate": 17.1,
+  "games": 2220705,
+  "holders": [
+   "蓋倫",
+   "葛雷夫",
+   "斯米奇"
+  ]
+ },
+ {
+  "rank": 5,
+  "name": "適性神盔",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.89,
+  "top4": 61.8,
+  "winRate": 17.7,
+  "games": 1868664,
+  "holders": [
+   "弗拉迪米爾",
+   "梅爾",
+   "亞盧妮"
+  ]
+ },
+ {
+  "rank": 6,
+  "name": "黑魔禁書",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.9,
+  "top4": 60.9,
+  "winRate": 19,
+  "games": 2782278,
+  "holders": [
+   "瑟菈紛",
+   "梅爾",
+   "弗拉迪米爾"
+  ]
+ },
+ {
+  "rank": 7,
+  "name": "虛空之杖",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.92,
+  "top4": 60.7,
+  "winRate": 18.3,
+  "games": 2863701,
+  "holders": [
+   "瑟菈紛",
+   "梅爾",
+   "亞盧妮"
+  ]
+ },
+ {
+  "rank": 8,
+  "name": "刺藤胸甲",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.92,
+  "top4": 61.5,
+  "winRate": 15.6,
+  "games": 1252510,
+  "holders": [
+   "約瑞科",
+   "雷歐娜",
+   "斯溫"
+  ]
+ },
+ {
+  "rank": 9,
+  "name": "夜色緣界",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.93,
+  "top4": 60.9,
+  "winRate": 16.2,
+  "games": 2032294,
+  "holders": [
+   "姬亞娜",
+   "派克",
+   "洛克"
+  ]
+ },
+ {
+  "rank": 10,
+  "name": "堅定之心",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.93,
+  "top4": 61.2,
+  "winRate": 16.1,
+  "games": 1398973,
+  "holders": [
+   "雷歐娜",
+   "約瑞科",
+   "斯溫"
+  ]
+ },
+ {
+  "rank": 11,
+  "name": "紅Buff",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.94,
+  "top4": 60.5,
+  "winRate": 16.6,
+  "games": 1907765,
+  "holders": [
+   "梅爾",
+   "凱爾",
+   "亞盧妮"
+  ]
+ },
+ {
+  "rank": 12,
+  "name": "均等法衣",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.94,
+  "top4": 60.6,
+  "winRate": 16.5,
+  "games": 1455192,
+  "holders": [
+   "卡桑帝",
+   "約瑞科",
+   "雷歐娜"
+  ]
+ },
+ {
+  "rank": 13,
+  "name": "皇冠守衛",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.96,
+  "top4": 60.2,
+  "winRate": 17.1,
+  "games": 2733947,
+  "holders": [
+   "瑟雷西",
+   "札克",
+   "納瑟斯"
+  ]
+ },
+ {
+  "rank": 14,
+  "name": "死亡之帽",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.97,
+  "top4": 60.3,
+  "winRate": 16.1,
+  "games": 2246199,
+  "holders": [
+   "伊芙琳",
+   "阿璃",
+   "梅爾"
+  ]
+ },
+ {
+  "rank": 15,
+  "name": "泰坦的決意",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.98,
+  "top4": 59.6,
+  "winRate": 17,
+  "games": 2348952,
+  "holders": [
+   "賈克斯",
+   "斯米奇",
+   "菲艾"
+  ]
+ },
+ {
+  "rank": 16,
+  "name": "打手連枷",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.99,
+  "top4": 59.8,
+  "winRate": 16.7,
+  "games": 2516326,
+  "holders": [
+   "凱爾",
+   "希格斯",
+   "阿璃"
+  ]
+ },
+ {
+  "rank": 17,
+  "name": "藍Buff",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.99,
+  "top4": 59.5,
+  "winRate": 16.6,
+  "games": 2469499,
+  "holders": [
+   "弗拉迪米爾",
+   "梅爾",
+   "瑟菈紛"
+  ]
+ },
+ {
+  "rank": 18,
+  "name": "死神之刃",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 3.99,
+  "top4": 59.8,
+  "winRate": 15.8,
+  "games": 2086369,
+  "holders": [
+   "燼",
+   "艾希",
+   "汎"
+  ]
+ },
+ {
+  "rank": 19,
+  "name": "嗜血者",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.01,
+  "top4": 59.1,
+  "winRate": 16.1,
+  "games": 2898731,
+  "holders": [
+   "賈克斯",
+   "葛雷夫",
+   "魔鬥凱薩"
+  ]
+ },
+ {
+  "rank": 20,
+  "name": "水銀兜帽",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.01,
+  "top4": 59.2,
+  "winRate": 15.6,
+  "games": 811713,
+  "holders": [
+   "葛雷夫",
+   "斯米奇",
+   "派克"
+  ]
+ },
+ {
+  "rank": 21,
+  "name": "正義手套",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.02,
+  "top4": 59.5,
+  "winRate": 14.8,
+  "games": 2996617,
+  "holders": [
+   "葛雷夫",
+   "姬亞娜",
+   "維爾戈"
+  ]
+ },
+ {
+  "rank": 22,
+  "name": "離子星火",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.02,
+  "top4": 58.6,
+  "winRate": 16.6,
+  "games": 1337452,
+  "holders": [
+   "斯溫",
+   "雷歐娜",
+   "納瑟斯"
+  ]
+ },
+ {
+  "rank": 23,
+  "name": "大天使之杖",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.03,
+  "top4": 59,
+  "winRate": 15.1,
+  "games": 1841003,
+  "holders": [
+   "露璐",
+   "梅爾",
+   "亞盧妮"
+  ]
+ },
+ {
+  "rank": 24,
+  "name": "納什之牙",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.03,
+  "top4": 58.9,
+  "winRate": 15.7,
+  "games": 1331775,
+  "holders": [
+   "伊芙琳",
+   "梅爾",
+   "阿璃"
+  ]
+ },
+ {
+  "rank": 25,
+  "name": "聯盟棋手披風",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.03,
+  "top4": 59,
+  "winRate": 16.2,
+  "games": 98664,
+  "holders": [
+   "巴德",
+   "路西恩",
+   "吶兒"
+  ]
+ },
+ {
+  "rank": 26,
+  "name": "龍之爪",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.04,
+  "top4": 58.9,
+  "winRate": 15,
+  "games": 1685488,
+  "holders": [
+   "雷歐娜",
+   "約瑞科",
+   "斯溫"
+  ]
+ },
+ {
+  "rank": 27,
+  "name": "日炎斗篷",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.06,
+  "top4": 58.4,
+  "winRate": 14.5,
+  "games": 2577278,
+  "holders": [
+   "約瑞科",
+   "雷歐娜",
+   "札克"
+  ]
+ },
+ {
+  "rank": 28,
+  "name": "海克斯科技槍刃",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.06,
+  "top4": 58.3,
+  "winRate": 15.5,
+  "games": 1725735,
+  "holders": [
+   "梅爾",
+   "瑟菈紛",
+   "馬爾札哈"
+  ]
+ },
+ {
+  "rank": 29,
+  "name": "好戰者鎧甲",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.07,
+  "top4": 58.2,
+  "winRate": 15.2,
+  "games": 4943455,
+  "holders": [
+   "約瑞科",
+   "雷歐娜",
+   "札克"
+  ]
+ },
+ {
+  "rank": 30,
+  "name": "巨人殺手",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.07,
+  "top4": 58.3,
+  "winRate": 14.8,
+  "games": 2444018,
+  "holders": [
+   "燼",
+   "汎",
+   "葛雷夫"
+  ]
+ },
+ {
+  "rank": 31,
+  "name": "保衛者之誓",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.08,
+  "top4": 58.2,
+  "winRate": 15.3,
+  "games": 2173522,
+  "holders": [
+   "亞歷斯塔",
+   "約瑞科",
+   "札克"
+  ]
+ },
+ {
+  "rank": 32,
+  "name": "振奮盔甲",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.1,
+  "top4": 57.6,
+  "winRate": 15.2,
+  "games": 4936256,
+  "holders": [
+   "瑟雷西",
+   "約瑞科",
+   "札克"
+  ]
+ },
+ {
+  "rank": 33,
+  "name": "海妖之怒",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.11,
+  "top4": 57.9,
+  "winRate": 13.4,
+  "games": 1553726,
+  "holders": [
+   "汎",
+   "吉茵珂絲",
+   "凱莎"
+  ]
+ },
+ {
+  "rank": 34,
+  "name": "寶石手套",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.13,
+  "top4": 57,
+  "winRate": 15.2,
+  "games": 5078976,
+  "holders": [
+   "凱爾",
+   "阿璃",
+   "希格斯"
+  ]
+ },
+ {
+  "rank": 35,
+  "name": "最後耳語",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.13,
+  "top4": 56.8,
+  "winRate": 15.2,
+  "games": 2948498,
+  "holders": [
+   "燼",
+   "汎",
+   "艾希"
+  ]
+ },
+ {
+  "rank": 36,
+  "name": "精進之矛",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.14,
+  "top4": 56.5,
+  "winRate": 16.8,
+  "games": 5214340,
+  "holders": [
+   "瑟菈紛",
+   "賈克斯",
+   "梅爾"
+  ]
+ },
+ {
+  "rank": 37,
+  "name": "石像鬼磐核",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.19,
+  "top4": 55.9,
+  "winRate": 14.7,
+  "games": 9027637,
+  "holders": [
+   "約瑞科",
+   "瑟雷西",
+   "柯布柯"
+  ]
+ },
+ {
+  "rank": 38,
+  "name": "無盡之刃",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.19,
+  "top4": 55.8,
+  "winRate": 14.7,
+  "games": 4463134,
+  "holders": [
+   "燼",
+   "吉茵珂絲",
+   "婕莉"
+  ]
+ },
+ {
+  "rank": 39,
+  "name": "鬼索的狂暴之刃",
+  "type": "完整道具",
+  "section": "完整道具平均排名",
+  "avgPlace": 4.23,
+  "top4": 55.4,
+  "winRate": 12.9,
+  "games": 5691382,
+  "holders": [
+   "汎",
+   "凱爾",
+   "吉茵珂絲"
+  ]
+ },
+ {
+  "rank": 1,
+  "name": "天祈之卷",
+  "type": "synergy",
+  "section": "其他道具",
+  "avgPlace": 3.24,
+  "top4": 73.8,
+  "winRate": 23,
+  "games": 75382,
+  "holders": [
+   "李星",
+   "珍娜",
+   "剎雅"
+  ]
+ },
+ {
+  "rank": 2,
+  "name": "殺戮者徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 3.41,
+  "top4": 69.4,
+  "winRate": 26,
+  "games": 366245,
+  "holders": [
+   "弗拉迪米爾",
+   "燼",
+   "梅爾"
+  ]
+ },
+ {
+  "rank": 3,
+  "name": "金曲製造機徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 3.42,
+  "top4": 69.3,
+  "winRate": 26,
+  "games": 285950,
+  "holders": [
+   "斯米奇",
+   "燼",
+   "梅爾"
+  ]
+ },
+ {
+  "rank": 4,
+  "name": "饕餮之卷",
+  "type": "synergy",
+  "section": "其他道具",
+  "avgPlace": 3.5,
+  "top4": 66.5,
+  "winRate": 28.6,
+  "games": 138064,
+  "holders": [
+   "李星",
+   "珍娜",
+   "剎雅"
+  ]
+ },
+ {
+  "rank": 5,
+  "name": "編舞者徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 3.59,
+  "top4": 66.1,
+  "winRate": 24.1,
+  "games": 177675,
+  "holders": [
+   "雷歐娜",
+   "斯溫",
+   "亞盧妮"
+  ]
+ },
+ {
+  "rank": 6,
+  "name": "超流行徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 3.75,
+  "top4": 63.1,
+  "winRate": 22.8,
+  "games": 1212,
+  "holders": [
+   "瑟菈紛",
+   "斯溫",
+   "巴德"
+  ]
+ },
+ {
+  "rank": 7,
+  "name": "迅捷先鋒徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 3.81,
+  "top4": 62.4,
+  "winRate": 20.3,
+  "games": 290021,
+  "holders": [
+   "梅爾",
+   "斯米奇",
+   "菲艾"
+  ]
+ },
+ {
+  "rank": 8,
+  "name": "重裝戰士徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 3.84,
+  "top4": 61.9,
+  "winRate": 19.9,
+  "games": 158286,
+  "holders": [
+   "斯溫",
+   "雷歐娜",
+   "葛雷夫"
+  ]
+ },
+ {
+  "rank": 9,
+  "name": "聖光史特拉克手套",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 3.84,
+  "top4": 61.9,
+  "winRate": 19.9,
+  "games": 28664,
+  "holders": [
+   "葛雷夫",
+   "犽宿",
+   "蓋倫"
+  ]
+ },
+ {
+  "rank": 10,
+  "name": "主唱徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 3.87,
+  "top4": 61,
+  "winRate": 19.7,
+  "games": 206709,
+  "holders": [
+   "蒙多醫生",
+   "蓋倫",
+   "卡桑帝"
+  ]
+ },
+ {
+  "rank": 11,
+  "name": "保鑣徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 3.88,
+  "top4": 61.1,
+  "winRate": 19.4,
+  "games": 222217,
+  "holders": [
+   "菲艾",
+   "蒙多醫生",
+   "加里歐"
+  ]
+ },
+ {
+  "rank": 12,
+  "name": "枯萎寶石",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 3.91,
+  "top4": 60.1,
+  "winRate": 21.2,
+  "games": 70817,
+  "holders": [
+   "瑟菈紛",
+   "梅爾",
+   "阿璃"
+  ]
+ },
+ {
+  "rank": 13,
+  "name": "聖光無盡之刃",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 3.95,
+  "top4": 59.8,
+  "winRate": 18.8,
+  "games": 80043,
+  "holders": [
+   "燼",
+   "婕莉",
+   "吉茵珂絲"
+  ]
+ },
+ {
+  "rank": 14,
+  "name": "殺五社徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 3.98,
+  "top4": 60.3,
+  "winRate": 14.9,
+  "games": 262948,
+  "holders": [
+   "洛克",
+   "斯溫",
+   "梅爾"
+  ]
+ },
+ {
+  "rank": 15,
+  "name": "聖光打手連枷",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 3.98,
+  "top4": 59.9,
+  "winRate": 17.2,
+  "games": 49184,
+  "holders": [
+   "燼",
+   "凱爾",
+   "達瑞文"
+  ]
+ },
+ {
+  "rank": 16,
+  "name": "聖光夜色緣界",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 3.98,
+  "top4": 59.8,
+  "winRate": 17.3,
+  "games": 28049,
+  "holders": [
+   "姬亞娜",
+   "維爾戈",
+   "魔鬥凱薩"
+  ]
+ },
+ {
+  "rank": 17,
+  "name": "聖光正義手套",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 3.99,
+  "top4": 59.5,
+  "winRate": 17,
+  "games": 63336,
+  "holders": [
+   "姬亞娜",
+   "葛雷夫",
+   "維爾戈"
+  ]
+ },
+ {
+  "rank": 18,
+  "name": "聖光巨人殺手",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 3.99,
+  "top4": 60,
+  "winRate": 15.6,
+  "games": 49310,
+  "holders": [
+   "燼",
+   "汎",
+   "凱爾"
+  ]
+ },
+ {
+  "rank": 19,
+  "name": "聖光竊賊手套",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.01,
+  "top4": 59.4,
+  "winRate": 15.5,
+  "games": 122856,
+  "holders": [
+   "派克",
+   "洛克",
+   "斯米奇"
+  ]
+ },
+ {
+  "rank": 20,
+  "name": "聖光泰坦的決意",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.01,
+  "top4": 58.8,
+  "winRate": 18,
+  "games": 33582,
+  "holders": [
+   "賈克斯",
+   "犽凝",
+   "葛雷夫"
+  ]
+ },
+ {
+  "rank": 21,
+  "name": "海灘流行樂徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.04,
+  "top4": 59.2,
+  "winRate": 14.8,
+  "games": 235722,
+  "holders": [
+   "悠咪",
+   "露璐",
+   "斯溫"
+  ]
+ },
+ {
+  "rank": 22,
+  "name": "不世之才徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.04,
+  "top4": 58.1,
+  "winRate": 17.2,
+  "games": 230190,
+  "holders": [
+   "阿姆姆",
+   "阿璃",
+   "梅爾"
+  ]
+ },
+ {
+  "rank": 23,
+  "name": "聖光鬼索的狂暴之刃",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.05,
+  "top4": 58.9,
+  "winRate": 14.5,
+  "games": 88950,
+  "holders": [
+   "汎",
+   "凱爾",
+   "吉茵珂絲"
+  ]
+ },
+ {
+  "rank": 24,
+  "name": "聖光寶石手套",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.05,
+  "top4": 58.5,
+  "winRate": 16.4,
+  "games": 78850,
+  "holders": [
+   "凱爾",
+   "阿璃",
+   "希格斯"
+  ]
+ },
+ {
+  "rank": 25,
+  "name": "聖光嗜血者",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.05,
+  "top4": 57.9,
+  "winRate": 17.2,
+  "games": 41555,
+  "holders": [
+   "賈克斯",
+   "魔鬥凱薩",
+   "葛雷夫"
+  ]
+ },
+ {
+  "rank": 26,
+  "name": "聖光海克斯科技槍刃",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.06,
+  "top4": 58.4,
+  "winRate": 16,
+  "games": 23387,
+  "holders": [
+   "凱爾",
+   "瑟菈紛",
+   "希格斯"
+  ]
+ },
+ {
+  "rank": 27,
+  "name": "ILLBEATS徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.07,
+  "top4": 57.7,
+  "winRate": 17.1,
+  "games": 189379,
+  "holders": [
+   "凱莎",
+   "斯溫",
+   "加里歐"
+  ]
+ },
+ {
+  "rank": 28,
+  "name": "聖光振奮盔甲",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.07,
+  "top4": 58.3,
+  "winRate": 15.6,
+  "games": 63408,
+  "holders": [
+   "瑟雷西",
+   "柯布柯",
+   "約瑞科"
+  ]
+ },
+ {
+  "rank": 29,
+  "name": "聖光離子星火",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.07,
+  "top4": 58.1,
+  "winRate": 16,
+  "games": 14982,
+  "holders": [
+   "斯溫",
+   "納瑟斯",
+   "雷歐娜"
+  ]
+ },
+ {
+  "rank": 30,
+  "name": "聖光藍Buff",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.08,
+  "top4": 57.5,
+  "winRate": 17.5,
+  "games": 51382,
+  "holders": [
+   "阿璃",
+   "弗拉迪米爾",
+   "瑟菈紛"
+  ]
+ },
+ {
+  "rank": 31,
+  "name": "聖光最後耳語",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.08,
+  "top4": 58.6,
+  "winRate": 14.7,
+  "games": 32638,
+  "holders": [
+   "燼",
+   "汎",
+   "吉茵珂絲"
+  ]
+ },
+ {
+  "rank": 32,
+  "name": "聖光紅Buff",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.08,
+  "top4": 57.9,
+  "winRate": 15.1,
+  "games": 22518,
+  "holders": [
+   "凱爾",
+   "汎",
+   "凱莎"
+  ]
+ },
+ {
+  "rank": 33,
+  "name": "金幣蒐集者",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.09,
+  "top4": 57.5,
+  "winRate": 16.3,
+  "games": 254690,
+  "holders": [
+   "燼",
+   "汎",
+   "吉茵珂絲"
+  ]
+ },
+ {
+  "rank": 34,
+  "name": "叛徒徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.09,
+  "top4": 57.9,
+  "winRate": 15.7,
+  "games": 235419,
+  "holders": [
+   "汎",
+   "艾克",
+   "洛克"
+  ]
+ },
+ {
+  "rank": 35,
+  "name": "搖滾徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.1,
+  "top4": 58,
+  "winRate": 13.2,
+  "games": 225177,
+  "holders": [
+   "逆命",
+   "吶兒",
+   "約瑞科"
+  ]
+ },
+ {
+  "rank": 36,
+  "name": "聖光黑魔禁書",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.1,
+  "top4": 57.2,
+  "winRate": 17.6,
+  "games": 24027,
+  "holders": [
+   "瑟菈紛",
+   "梅爾",
+   "亞盧妮"
+  ]
+ },
+ {
+  "rank": 37,
+  "name": "賭徒之刀",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.11,
+  "top4": 57.5,
+  "winRate": 15.5,
+  "games": 181957,
+  "holders": [
+   "汎",
+   "凱爾",
+   "希格斯"
+  ]
+ },
+ {
+  "rank": 38,
+  "name": "True Damage徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.12,
+  "top4": 57.1,
+  "winRate": 16.6,
+  "games": 140747,
+  "holders": [
+   "犽凝",
+   "卡桑帝",
+   "好運姐"
+  ]
+ },
+ {
+  "rank": 39,
+  "name": "聖光精進之矛",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.12,
+  "top4": 56.4,
+  "winRate": 18,
+  "games": 59099,
+  "holders": [
+   "賈克斯",
+   "婕莉",
+   "剎雅"
+  ]
+ },
+ {
+  "rank": 40,
+  "name": "聖光死亡之帽",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.12,
+  "top4": 57.3,
+  "winRate": 15.1,
+  "games": 57311,
+  "holders": [
+   "阿璃",
+   "馬爾札哈",
+   "凱爾"
+  ]
+ },
+ {
+  "rank": 41,
+  "name": "聖光海妖之怒",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.12,
+  "top4": 58.1,
+  "winRate": 12.9,
+  "games": 27389,
+  "holders": [
+   "汎",
+   "吉茵珂絲",
+   "艾希"
+  ]
+ },
+ {
+  "rank": 42,
+  "name": "巫妖之禍",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.13,
+  "top4": 56.8,
+  "winRate": 15.9,
+  "games": 58037,
+  "holders": [
+   "賈克斯",
+   "希格斯",
+   "伊芙琳"
+  ]
+ },
+ {
+  "rank": 43,
+  "name": "光盾之紋",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.14,
+  "top4": 56.9,
+  "winRate": 15.1,
+  "games": 70652,
+  "holders": [
+   "約瑞科",
+   "札克",
+   "雷歐娜"
+  ]
+ },
+ {
+  "rank": 44,
+  "name": "聖光死神之刃",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.14,
+  "top4": 57,
+  "winRate": 14.9,
+  "games": 54083,
+  "holders": [
+   "燼",
+   "艾希",
+   "汎"
+  ]
+ },
+ {
+  "rank": 45,
+  "name": "泰坦九頭蛇",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.15,
+  "top4": 56.9,
+  "winRate": 15.1,
+  "games": 44223,
+  "holders": [
+   "葛雷夫",
+   "凱莎",
+   "布蕾爾"
+  ]
+ },
+ {
+  "rank": 46,
+  "name": "聖光日炎斗篷",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.15,
+  "top4": 56.8,
+  "winRate": 14,
+  "games": 19993,
+  "holders": [
+   "札克",
+   "約瑞科",
+   "瑟雷西"
+  ]
+ },
+ {
+  "rank": 47,
+  "name": "奧術大師徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.16,
+  "top4": 55.8,
+  "winRate": 16.6,
+  "games": 169699,
+  "holders": [
+   "露璐",
+   "瑟菈紛",
+   "提摩"
+  ]
+ },
+ {
+  "rank": 48,
+  "name": "聖光石像鬼磐核",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.16,
+  "top4": 56.5,
+  "winRate": 14.8,
+  "games": 80815,
+  "holders": [
+   "瑟雷西",
+   "柯布柯",
+   "約瑞科"
+  ]
+ },
+ {
+  "rank": 49,
+  "name": "聖光均等法衣",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.16,
+  "top4": 56.1,
+  "winRate": 15.5,
+  "games": 13760,
+  "holders": [
+   "派克",
+   "斯溫",
+   "卡桑帝"
+  ]
+ },
+ {
+  "rank": 50,
+  "name": "智慧末刃",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.17,
+  "top4": 56.4,
+  "winRate": 14.1,
+  "games": 47273,
+  "holders": [
+   "賈克斯",
+   "凱爾",
+   "葛雷夫"
+  ]
+ },
+ {
+  "rank": 51,
+  "name": "中婭悖論之鐘",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.17,
+  "top4": 55.9,
+  "winRate": 15.7,
+  "games": 36747,
+  "holders": [
+   "弗拉迪米爾",
+   "洛克",
+   "伊芙琳"
+  ]
+ },
+ {
+  "rank": 52,
+  "name": "聖光好戰者鎧甲",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.18,
+  "top4": 56.3,
+  "winRate": 13.9,
+  "games": 68310,
+  "holders": [
+   "瑟雷西",
+   "柯布柯",
+   "約瑞科"
+  ]
+ },
+ {
+  "rank": 53,
+  "name": "聖光虛空之杖",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.18,
+  "top4": 55.9,
+  "winRate": 15.3,
+  "games": 29158,
+  "holders": [
+   "瑟菈紛",
+   "梅爾",
+   "凱爾"
+  ]
+ },
+ {
+  "rank": 54,
+  "name": "經紀人徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.19,
+  "top4": 54.7,
+  "winRate": 18.3,
+  "games": 253483,
+  "holders": [
+   "卡桑帝",
+   "加里歐",
+   "蓋倫"
+  ]
+ },
+ {
+  "rank": 55,
+  "name": "史提克彈簧刀",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.19,
+  "top4": 56.4,
+  "winRate": 13.5,
+  "games": 53235,
+  "holders": [
+   "凱爾",
+   "希格斯",
+   "汎"
+  ]
+ },
+ {
+  "rank": 56,
+  "name": "聖光刺藤胸甲",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.19,
+  "top4": 55.8,
+  "winRate": 13.9,
+  "games": 17526,
+  "holders": [
+   "約瑞科",
+   "瑟雷西",
+   "札克"
+  ]
+ },
+ {
+  "rank": 57,
+  "name": "永恆契約",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.2,
+  "top4": 55.7,
+  "winRate": 14.6,
+  "games": 43087,
+  "holders": [
+   "瑟菈紛",
+   "阿璃",
+   "梅爾"
+  ]
+ },
+ {
+  "rank": 58,
+  "name": "聖光大天使之杖",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.2,
+  "top4": 55.9,
+  "winRate": 13.8,
+  "games": 25495,
+  "holders": [
+   "馬爾札哈",
+   "凱爾",
+   "希格斯"
+  ]
+ },
+ {
+  "rank": 59,
+  "name": "古典樂徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.21,
+  "top4": 54.9,
+  "winRate": 16.5,
+  "games": 215515,
+  "holders": [
+   "梅爾",
+   "斯米奇",
+   "加里歐"
+  ]
+ },
+ {
+  "rank": 60,
+  "name": "不屈鬥魂",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.21,
+  "top4": 55.4,
+  "winRate": 14.3,
+  "games": 73877,
+  "holders": [
+   "瑟雷西",
+   "約瑞科",
+   "札克"
+  ]
+ },
+ {
+  "rank": 61,
+  "name": "聖光水銀兜帽",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.21,
+  "top4": 55.3,
+  "winRate": 13.8,
+  "games": 13677,
+  "holders": [
+   "葛雷夫",
+   "派克",
+   "魔鬥凱薩"
+  ]
+ },
+ {
+  "rank": 62,
+  "name": "聖光龍之爪",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.22,
+  "top4": 55,
+  "winRate": 14.3,
+  "games": 22756,
+  "holders": [
+   "瑟雷西",
+   "柯布柯",
+   "約瑞科"
+  ]
+ },
+ {
+  "rank": 63,
+  "name": "心鋼之聲徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.23,
+  "top4": 54.6,
+  "winRate": 14.5,
+  "games": 215377,
+  "holders": [
+   "雷歐娜",
+   "蒙多醫生",
+   "加里歐"
+  ]
+ },
+ {
+  "rank": 64,
+  "name": "聖光適性神盔",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.23,
+  "top4": 54.8,
+  "winRate": 15.4,
+  "games": 25862,
+  "holders": [
+   "弗拉迪米爾",
+   "阿璃",
+   "瑟菈紛"
+  ]
+ },
+ {
+  "rank": 65,
+  "name": "聖光納什之牙",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.25,
+  "top4": 54.7,
+  "winRate": 13.6,
+  "games": 20222,
+  "holders": [
+   "阿璃",
+   "歐羅拉",
+   "瑟菈紛"
+  ]
+ },
+ {
+  "rank": 66,
+  "name": "無盡之力",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.26,
+  "top4": 54.6,
+  "winRate": 13.4,
+  "games": 98151,
+  "holders": [
+   "葛雷夫",
+   "賈克斯",
+   "維爾戈"
+  ]
+ },
+ {
+  "rank": 67,
+  "name": "閃刃",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.26,
+  "top4": 54.8,
+  "winRate": 12.5,
+  "games": 92007,
+  "holders": [
+   "汎",
+   "凱爾",
+   "吉茵珂絲"
+  ]
+ },
+ {
+  "rank": 68,
+  "name": "聖光堅定之心",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.26,
+  "top4": 54.6,
+  "winRate": 13.8,
+  "games": 15826,
+  "holders": [
+   "瑟雷西",
+   "約瑞科",
+   "札克"
+  ]
+ },
+ {
+  "rank": 69,
+  "name": "Ionic Spark徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.27,
+  "top4": 53.9,
+  "winRate": 13.9,
+  "games": 202252,
+  "holders": [
+   "雷歐娜",
+   "好運姐",
+   "斯溫"
+  ]
+ },
+ {
+  "rank": 70,
+  "name": "獄火手斧",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.27,
+  "top4": 54.8,
+  "winRate": 12.7,
+  "games": 44016,
+  "holders": [
+   "葛雷夫",
+   "賈克斯",
+   "布蕾爾"
+  ]
+ },
+ {
+  "rank": 71,
+  "name": "破曉之核",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.28,
+  "top4": 54,
+  "winRate": 14.9,
+  "games": 90042,
+  "holders": [
+   "阿璃",
+   "賈克斯",
+   "瑟菈紛"
+  ]
+ },
+ {
+  "rank": 72,
+  "name": "昇華護符",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.28,
+  "top4": 54.5,
+  "winRate": 12,
+  "games": 51355,
+  "holders": [
+   "賈克斯",
+   "瑟雷西",
+   "斯溫"
+  ]
+ },
+ {
+  "rank": 73,
+  "name": "聖光保衛者之誓",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.3,
+  "top4": 53.7,
+  "winRate": 14.4,
+  "games": 24068,
+  "holders": [
+   "亞歷斯塔",
+   "札克",
+   "約瑞科"
+  ]
+ },
+ {
+  "rank": 74,
+  "name": "黎明聖盾",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.31,
+  "top4": 53.9,
+  "winRate": 12.4,
+  "games": 63355,
+  "holders": [
+   "瑟雷西",
+   "約瑞科",
+   "札克"
+  ]
+ },
+ {
+  "rank": 75,
+  "name": "權貴之甲",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.33,
+  "top4": 53.1,
+  "winRate": 14.2,
+  "games": 235263,
+  "holders": [
+   "約瑞科",
+   "札克",
+   "柯布柯"
+  ]
+ },
+ {
+  "rank": 76,
+  "name": "碎船戰斧",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.33,
+  "top4": 53.2,
+  "winRate": 12.9,
+  "games": 45607,
+  "holders": [
+   "瑟雷西",
+   "約瑞科",
+   "阿姆姆"
+  ]
+ },
+ {
+  "rank": 77,
+  "name": "視界專注",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.33,
+  "top4": 52.7,
+  "winRate": 15.1,
+  "games": 27095,
+  "holders": [
+   "亞歷斯塔",
+   "阿姆姆",
+   "札克"
+  ]
+ },
+ {
+  "rank": 78,
+  "name": "爵士樂徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.34,
+  "top4": 52.6,
+  "winRate": 15.2,
+  "games": 133709,
+  "holders": [
+   "梅爾",
+   "卡桑帝",
+   "斯溫"
+  ]
+ },
+ {
+  "rank": 79,
+  "name": "惡鯊火箭",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.34,
+  "top4": 53.4,
+  "winRate": 12.2,
+  "games": 56711,
+  "holders": [
+   "燼",
+   "吉茵珂絲",
+   "汎"
+  ]
+ },
+ {
+  "rank": 80,
+  "name": "小手套",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.34,
+  "top4": 52.9,
+  "winRate": 13.4,
+  "games": 41898,
+  "holders": [
+   "葛雷夫",
+   "賈克斯",
+   "汎"
+  ]
+ },
+ {
+  "rank": 81,
+  "name": "K/DA徽章",
+  "type": "徽章",
+  "section": "其他道具",
+  "avgPlace": 4.36,
+  "top4": 52.3,
+  "winRate": 15.5,
+  "games": 316189,
+  "holders": [
+   "瑟菈紛",
+   "艾克",
+   "蓋倫"
+  ]
+ },
+ {
+  "rank": 82,
+  "name": "魔力之蘊",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.36,
+  "top4": 52.4,
+  "winRate": 13.6,
+  "games": 72375,
+  "holders": [
+   "阿璃",
+   "瑟菈紛",
+   "梅爾"
+  ]
+ },
+ {
+  "rank": 83,
+  "name": "黃昏聖盾",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.4,
+  "top4": 51.8,
+  "winRate": 12.3,
+  "games": 50256,
+  "holders": [
+   "約瑞科",
+   "瑟雷西",
+   "雷歐娜"
+  ]
+ },
+ {
+  "rank": 84,
+  "name": "死亡之蔑",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.4,
+  "top4": 51.9,
+  "winRate": 12.1,
+  "games": 46860,
+  "holders": [
+   "葛雷夫",
+   "賈克斯",
+   "犽凝"
+  ]
+ },
+ {
+  "rank": 85,
+  "name": "虛空武鬥場",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.4,
+  "top4": 51.7,
+  "winRate": 12.7,
+  "games": 40911,
+  "holders": [
+   "瑟雷西",
+   "約瑞科",
+   "柯布柯"
+  ]
+ },
+ {
+  "rank": 86,
+  "name": "帽帽果汁",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.4,
+  "top4": 52,
+  "winRate": 13.2,
+  "games": 22923,
+  "holders": [
+   "凱爾",
+   "燼",
+   "汎"
+  ]
+ },
+ {
+  "rank": 87,
+  "name": "盧登驟雨",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.42,
+  "top4": 51.8,
+  "winRate": 11.7,
+  "games": 51607,
+  "holders": [
+   "阿璃",
+   "瑟菈紛",
+   "梅爾"
+  ]
+ },
+ {
+  "rank": 88,
+  "name": "探索者護腕",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.43,
+  "top4": 51,
+  "winRate": 13.2,
+  "games": 49478,
+  "holders": [
+   "賈克斯",
+   "弗拉迪米爾",
+   "伊芙琳"
+  ]
+ },
+ {
+  "rank": 89,
+  "name": "銀織黎明",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.48,
+  "top4": 50.1,
+  "winRate": 13,
+  "games": 29867,
+  "holders": [
+   "姍娜",
+   "葛雷夫",
+   "姬亞娜"
+  ]
+ },
+ {
+  "rank": 90,
+  "name": "稜鏡皇冠守衛",
+  "type": "聖光道具",
+  "section": "其他道具",
+  "avgPlace": 4.48,
+  "top4": 50.4,
+  "winRate": 11.9,
+  "games": 23384,
+  "holders": [
+   "瑟雷西",
+   "安妮",
+   "札克"
+  ]
+ },
+ {
+  "rank": 91,
+  "name": "力量聖杯",
+  "type": "輔助道具",
+  "section": "其他道具",
+  "avgPlace": 4.52,
+  "top4": 48.9,
+  "winRate": 13.3,
+  "games": 109717,
+  "holders": [
+   "露璐",
+   "瑟菈紛",
+   "馬爾札哈"
+  ]
+ },
+ {
+  "rank": 92,
+  "name": "虛空之門",
+  "type": "輔助道具",
+  "section": "其他道具",
+  "avgPlace": 4.58,
+  "top4": 48.1,
+  "winRate": 9.6,
+  "games": 117164,
+  "holders": [
+   "斯溫",
+   "卡桑帝",
+   "加里歐"
+  ]
+ },
+ {
+  "rank": 93,
+  "name": "錫柯的號角",
+  "type": "輔助道具",
+  "section": "其他道具",
+  "avgPlace": 4.59,
+  "top4": 47.9,
+  "winRate": 10.9,
+  "games": 101908,
+  "holders": [
+   "吶兒",
+   "露璐",
+   "巴德"
+  ]
+ },
+ {
+  "rank": 94,
+  "name": "衝擊火炮",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.59,
+  "top4": 48.1,
+  "winRate": 10.2,
+  "games": 48248,
+  "holders": [
+   "魔鬥凱薩",
+   "賈克斯",
+   "汎"
+  ]
+ },
+ {
+  "rank": 95,
+  "name": "禁忌之像",
+  "type": "神器",
+  "section": "其他道具",
+  "avgPlace": 4.77,
+  "top4": 44.6,
+  "winRate": 9,
+  "games": 29114,
+  "holders": [
+   "雷歐娜",
+   "希瓦娜",
+   "安妮"
+  ]
+ },
+ {
+  "rank": 96,
+  "name": "蘭頓之兆",
+  "type": "輔助道具",
+  "section": "其他道具",
+  "avgPlace": 4.81,
+  "top4": 43.8,
+  "winRate": 8.9,
+  "games": 120380,
+  "holders": [
+   "斯溫",
+   "卡桑帝",
+   "雷歐娜"
+  ]
+ },
+ {
+  "rank": 97,
+  "name": "平底鍋",
+  "type": "component",
+  "section": "其他道具",
+  "avgPlace": 4.85,
+  "top4": 44.6,
+  "winRate": 9.7,
+  "games": 27653,
+  "holders": [
+   "卡桑帝",
+   "斯溫",
+   "莉莉亞"
+  ]
+ },
+ {
+  "rank": 98,
+  "name": "鍋鏟",
+  "type": "component",
+  "section": "其他道具",
+  "avgPlace": 4.91,
+  "top4": 43.1,
+  "winRate": 8.5,
+  "games": 38673,
+  "holders": [
+   "瑟菈紛",
+   "斯溫",
+   "梅爾"
+  ]
+ },
+ {
+  "rank": 99,
+  "name": "鎖子甲",
+  "type": "component",
+  "section": "其他道具",
+  "avgPlace": 4.93,
+  "top4": 42.1,
+  "winRate": 9.1,
+  "games": 634263,
+  "holders": [
+   "斯溫",
+   "卡桑帝",
+   "雷歐娜"
+  ]
+ },
+ {
+  "rank": 100,
+  "name": "巨人腰帶",
+  "type": "component",
+  "section": "其他道具",
+  "avgPlace": 5,
+  "top4": 40.8,
+  "winRate": 8.9,
+  "games": 881386,
+  "holders": [
+   "斯溫",
+   "雷歐娜",
+   "卡桑帝"
+  ]
+ },
+ {
+  "rank": 101,
+  "name": "負極斗篷",
+  "type": "component",
+  "section": "其他道具",
+  "avgPlace": 5,
+  "top4": 40.7,
+  "winRate": 8.7,
+  "games": 617289,
+  "holders": [
+   "斯溫",
+   "卡桑帝",
+   "雷歐娜"
+  ]
+ },
+ {
+  "rank": 102,
+  "name": "反曲弓",
+  "type": "component",
+  "section": "其他道具",
+  "avgPlace": 5.01,
+  "top4": 40.7,
+  "winRate": 8.7,
+  "games": 716920,
+  "holders": [
+   "梅爾",
+   "巴德",
+   "瑟菈紛"
+  ]
+ },
+ {
+  "rank": 103,
+  "name": "女神之淚",
+  "type": "component",
+  "section": "其他道具",
+  "avgPlace": 5.02,
+  "top4": 40.2,
+  "winRate": 8.6,
+  "games": 676334,
+  "holders": [
+   "梅爾",
+   "瑟菈紛",
+   "亞盧妮"
+  ]
+ },
+ {
+  "rank": 104,
+  "name": "巨型魔棒",
+  "type": "component",
+  "section": "其他道具",
+  "avgPlace": 5.05,
+  "top4": 39.6,
+  "winRate": 8.4,
+  "games": 737369,
+  "holders": [
+   "梅爾",
+   "瑟菈紛",
+   "亞盧妮"
+  ]
+ },
+ {
+  "rank": 105,
+  "name": "格鬥手套",
+  "type": "component",
+  "section": "其他道具",
+  "avgPlace": 5.09,
+  "top4": 38.9,
+  "winRate": 8.1,
+  "games": 588229,
+  "holders": [
+   "梅爾",
+   "洛克",
+   "派克"
+  ]
+ },
+ {
+  "rank": 106,
+  "name": "暴風之劍",
+  "type": "component",
+  "section": "其他道具",
+  "avgPlace": 5.11,
+  "top4": 38.7,
+  "winRate": 8.1,
+  "games": 688466,
+  "holders": [
+   "葛雷夫",
+   "路西恩",
+   "派克"
+  ]
+ }
+]
