@@ -56,6 +56,8 @@ const check = (name, ok, extra = '') => { results.push({ name, ok }); console.lo
   }
 
   // 新功能：過渡陣容
+  await win.click('[data-tab=comps]');
+  await win.waitForTimeout(800);
   const evoBtn = win.locator('[data-evo]').first();
   if (await evoBtn.count()) {
     await evoBtn.click();
