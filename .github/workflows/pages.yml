@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false # 排隊而不是互相取消，避免網頁沒部署到
 
 jobs:
   deploy:
