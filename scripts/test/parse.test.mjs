@@ -85,3 +85,14 @@ test('更新判斷：版本變更與三天排程', () => {
   const old = { ...meta, updatedAt: '2026-12-09T00:00:00Z' };
   assert.equal(decideUpdate(old, { patch: '19.1b' }, now).needs, true);
 });
+
+test('英雄圖示挑選最吻合的賽季', async () => {
+  const { pickChampionIcons } = await import('../fetch-data.mjs');
+  const sets = [
+    [{ name: '艾希', squareIcon: 'ASSETS/A_new.tex' }],
+    [{ name: '艾希', squareIcon: 'ASSETS/A_old.tex' }, { name: '安妮', squareIcon: 'ASSETS/B.tex' }],
+  ];
+  const r = pickChampionIcons(sets, ['艾希', '安妮']);
+  assert.match(r['艾希'], /a_old\.png$/);
+  assert.ok(r['安妮']);
+});

@@ -198,21 +198,33 @@ async function fetchIcons() {
     const res = await fetch(`https://raw.communitydragon.org/latest/cdragon/tft/${lang}.json`, { headers: { 'User-Agent': UA } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
-    const champions = {};
     const items = {};
-    const setKeys = Object.keys(json.sets || {}).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
-    const cur = json.sets?.[String(setKeys.at(-1))];
-    for (const c of cur?.champions || []) {
-      if (c.name && (c.squareIcon || c.icon)) champions[c.name] = cdragonAsset(c.squareIcon || c.icon);
-    }
+    // 依版本由新到舊排列每個賽季的英雄，之後挑出與目前陣容最吻合的賽季
+    const sets = Object.entries(json.sets || {})
+      .map(([k, v]) => [Number(k) || 0, (v.champions || []).filter((c) => c.name && (c.squareIcon || c.icon))])
+      .sort((a, b) => b[0] - a[0])
+      .map(([, champs]) => champs);
     for (const it of json.items || []) {
       if (it.name && it.icon && !items[it.name]) items[it.name] = cdragonAsset(it.icon);
     }
-    return { champions, items };
+    return { sets, items };
   } catch (e) {
     console.warn(`⚠ 無法取得 Community Dragon 圖示：${e.message}`);
-    return { champions: {}, items: {} };
+    return { sets: [], items: {} };
   }
+}
+
+/** 先用與陣容棋子重疊最多的賽季，再用其他賽季補缺 */
+export function pickChampionIcons(sets, unitNames) {
+  const want = new Set(unitNames);
+  const ranked = [...sets].sort((a, b) => b.filter((c) => want.has(c.name)).length - a.filter((c) => want.has(c.name)).length);
+  const champions = {};
+  for (const champs of ranked) {
+    for (const c of champs) {
+      if (!champions[c.name]) champions[c.name] = cdragonAsset(c.squareIcon || c.icon);
+    }
+  }
+  return champions;
 }
 
 async function fetchRiotVersion() {
@@ -267,7 +279,7 @@ async function run({ dry }) {
   const comps$ = fetchOpgg(PAGES.comps);
   const augments$ = comps$.then(() => sleep(800)).then(() => fetchOpgg(PAGES.augments));
   const items$ = augments$.then(() => sleep(800)).then(() => fetchOpgg(PAGES.items));
-  const [compsPage, augPage, itemPage, icons, riotVersion] = await Promise.all([
+  const [compsPage, augPage, itemPage, rawIcons, riotVersion] = await Promise.all([
     comps$, augments$, items$, fetchIcons(), fetchRiotVersion(),
   ]);
 
@@ -275,6 +287,12 @@ async function run({ dry }) {
   const augments = buildAugments(augPage.md);
   const items = buildItems(itemPage.md);
   const builds = buildChampionBuilds(comps);
+  const allUnits = [...new Set(comps.flatMap((c) => c.units))];
+  const icons = { champions: pickChampionIcons(rawIcons.sets, allUnits), items: rawIcons.items };
+  // 只保留用得到的圖示，讓 icons.json 保持輕量
+  const used = new Set([...items.map((i) => i.name), ...augments.map((a) => a.name), ...comps.flatMap((c) => c.carries.flatMap((x) => x.items))]);
+  icons.items = Object.fromEntries(Object.entries(icons.items).filter(([k]) => used.has(k)));
+  icons.champions = Object.fromEntries(Object.entries(icons.champions).filter(([k]) => allUnits.includes(k) || builds.some((b) => b.unit === k)));
   const patch = parsePatch(compsPage.md) || parsePatch(itemPage.md) || parsePatch(augPage.md);
 
   if (comps.length < 3 || augments.length < 10 || items.length < 5) {
