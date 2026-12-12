@@ -191,18 +191,16 @@ export function buildChampionBuilds(comps) {
 
 async function fetchOpggAssets() {
   const list = [];
-  let tables = null;
+  const tablesList = []; // 每一頁的 tables 各自獨立（羈絆編號只在同一頁內有效）
   for (const page of Object.values(PAGES)) {
     const url = `https://op.gg/${LOCALE}/${page.replace(/\.md$/, '')}`;
     try {
       const html = await fetchText(url, { retries: 2, accept: 'text/html,application/xhtml+xml' });
       list.push(extractAssets(html));
-      if (!tables?.traits?.length) {
-        const t = extractTables(html);
-        if (t?.traits?.length && t?.champions?.length) {
-          tables = t;
-          console.log('羈絆原始資料範例：', JSON.stringify({ ...t.traits[0], champions: undefined, description: undefined }).slice(0, 400));
-        }
+      const t = extractTables(html);
+      if (t?.champions?.length) {
+        tablesList.push(t);
+        console.log(`${page}：tables 英雄 ${t.champions.length}、羈絆 ${t.traits?.length || 0}、裝備 ${t.items?.length || 0}`);
       }
     } catch (e) {
       console.warn(`⚠ 無法取得 OP.GG 圖片資料：${e.message}`);
@@ -210,7 +208,7 @@ async function fetchOpggAssets() {
     await sleep(800);
   }
   const assets = mergeAssets(...list);
-  assets.tables = tables;
+  assets.tables = tablesList;
   return assets;
 }
 
@@ -384,7 +382,14 @@ async function run({ dry }) {
   const builds = buildChampionBuilds(comps);
   const allUnits = [...new Set(comps.flatMap((c) => c.units))];
   const { icons, details } = buildAssets(opggAssets, rawIcons.items, pickChampionIcons(rawIcons.sets, allUnits));
-  enrichFromTables(opggAssets.tables, icons, details);
+  // 有羈絆資料最多的頁面先處理，其他頁補上缺的英雄
+  const tablesList = [...(opggAssets.tables || [])].sort((a, b) => (b.traits?.length || 0) - (a.traits?.length || 0));
+  for (const t of tablesList) enrichFromTables(t, icons, details);
+  const noTraits = Object.entries(details.champions).filter(([, c]) => !c.traits?.length).map(([n]) => n);
+  if (noTraits.length) {
+    console.warn(`⚠ 沒有羈絆資料的英雄：${noTraits.join('、')}`);
+    for (const t of tablesList) for (const c of t.champions || []) if (noTraits.includes(c.name)) console.log('  原始資料：', JSON.stringify({ ...c, imageUrl: undefined }).slice(0, 300));
+  }
   // 只保留用得到的圖示，讓 icons.json 保持輕量
   const used = new Set([...items.map((i) => i.name), ...augments.map((a) => a.name), ...comps.flatMap((c) => c.carries.flatMap((x) => x.items))]);
   for (const k of Object.keys(details.items)) for (const c of details.items[k].from || []) used.add(c); // 合成用的散件

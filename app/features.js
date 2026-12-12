@@ -76,6 +76,8 @@ export function heroIndex(comps, builds, details) {
     }
   }
   for (const b of builds) get(b.unit).builds = b.builds;
+  // 沒出現在熱門陣容的英雄也要列出來（例如 7 費英雄）
+  for (const name of Object.keys(details?.champions || {})) get(name);
   return [...map.values()].sort((a, b) => a.cost - b.cost || b.comps.length - a.comps.length || a.name.localeCompare(b.name, 'zh-Hant'));
 }
 

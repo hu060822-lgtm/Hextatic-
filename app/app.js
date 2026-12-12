@@ -254,7 +254,7 @@ const views = {
   },
 
   heroes: {
-    filters: () => (state.hero ? '' : chips('heroes', [['all', '全部'], ['carry', '主力'], ['1', '1費'], ['2', '2費'], ['3', '3費'], ['4', '4費'], ['5', '5費+']])),
+    filters: () => (state.hero ? '' : chips('heroes', [['all', '全部'], ['carry', '主力'], ['1', '1費'], ['2', '2費'], ['3', '3費'], ['4', '4費'], ['5', '5費'], ['7', '7費']])),
     render: (q) => (state.hero ? heroDetail(state.hero) : heroGrid(q)),
   },
 
@@ -408,14 +408,14 @@ function heroGrid(q) {
   const f = state.filters.heroes;
   const list = heroes().filter((h) => {
     if (f === 'carry' && !h.carryIn) return false;
-    if (/^\d$/.test(f) && (f === '5' ? h.cost < 5 : h.cost !== Number(f))) return false;
+    if (/^\d$/.test(f) && (f === '7' ? h.cost < 6 : h.cost !== Number(f))) return false;
     return match(q, h.name, h.builds.map((b) => b.items));
   });
-  if (!list.length) return empty('找不到這位英雄', '只會列出熱門陣容裡出現的英雄。');
+  if (!list.length) return empty('找不到這位英雄', '換個關鍵字或費用試試。');
   return `<div class="hero-grid">${list.map((h) => `
     <button type="button" class="hero-tile" data-hero="${esc(h.name)}" title="${esc(h.name)}">
       ${unitHtml(h.name, h.carryIn > 0)}
-      <span class="hero-sub">${h.comps.length} 陣容</span>
+      <span class="hero-sub">${h.comps.length ? `${h.comps.length} 陣容` : '未上榜'}</span>
     </button>`).join('')}</div>`;
 }
 
@@ -435,7 +435,7 @@ function heroDetail(name) {
     </div>` : '<p class="hint">這位英雄在熱門陣容中通常不帶主力裝備。</p>'}
   </article>
   <h3 class="sec-title">// 出現的陣容</h3>
-  ${comps.map((c) => compCard(findComp(c.name))).join('')}`;
+  ${comps.length ? comps.map((c) => compCard(findComp(c.name))).join('') : '<p class="hint">目前的熱門陣容裡沒有這位英雄。可以到「實驗室」指定他，產生以他為核心的陣容。</p>'}`;
 }
 
 function chips(key, options) {
