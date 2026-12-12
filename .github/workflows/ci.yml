@@ -15,7 +15,7 @@ jobs:
       - name: 單元測試
         run: npm test
       - name: 實際抓取 OP.GG 驗證
-        run: DUMP_HTML=1 node scripts/fetch-data.mjs && echo "HTML_B64:$(tar czf - /tmp/page-*.html | base64 -w0)"
+        run: DUMP_HTML=1 node scripts/fetch-data.mjs && for u in tft/meta-trends/comps/c24e8c1a24b4d60060ebe6b568c87c3a tft/challenger-picks; do curl -sL -A "Hextatic-TFT-Helper/1.0" -H "Accept: text/html" "https://op.gg/zh-tw/$u" > "/tmp/page-$(echo $u | tr / _).html"; sleep 1; done && echo "HTML_B64:$(tar czf - /tmp/page-*.html | base64 -w0)"
       - name: 輸出資料快照（暫時，供開發預覽）
         run: echo "DATA_B64:$(tar czf - app/data/*.json | base64 -w0)"
       - name: 上傳抓到的資料（方便檢查）
