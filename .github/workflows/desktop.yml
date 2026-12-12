@@ -94,7 +94,7 @@ jobs:
         run: |
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
           $tag = "v$version"
-          $files = @(Get-ChildItem dist -File | Where-Object { $_.Name -match '\.(exe|blockmap|yml)$' -and $_.Name -notmatch '__uninstaller' } | ForEach-Object { $_.FullName })
+          $files = @(Get-ChildItem dist -File | Where-Object { $_.Name -match '\.(exe|blockmap|yml)$' -and $_.Name -notmatch '__uninstaller|builder-debug' } | ForEach-Object { $_.FullName })
           if (-not ($files | Where-Object { $_ -match 'latest\.yml$' })) { Write-Error '找不到 latest.yml，自動更新會失效'; exit 1 }
           $assets = gh release view $tag --repo ${{ github.repository }} --json assets --jq '.assets[].name' 2>$null
           if ($LASTEXITCODE -ne 0) {
