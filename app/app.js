@@ -398,6 +398,8 @@ function forgeView() {
           <button class="pin-btn" type="button" data-pin="${esc(r.comp.name)}" aria-pressed="${r.comp.name === state.pinned}" title="釘選這個陣容">
             <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 9V4h1V2H7v2h1v5l-2 2v2h5.2v7h1.6v-7H18v-2l-2-2z"/></svg></button></div>
         <div class="items">${r.made.map((w) => itemHtml(w.item)).join('')}${r.half.map((w) => itemHtml(w.item).replace('class="item', 'class="item dim')).join('')}</div>
+        <button type="button" class="evo-btn" data-forge-open="${esc(r.comp.name)}" aria-expanded="${state.open.has(`forge:${r.comp.name}`)}">${state.open.has(`forge:${r.comp.name}`) ? '▾ 收起陣容' : '▸ 打開陣容看細節'}</button>
+        ${state.open.has(`forge:${r.comp.name}`) ? `<div class="rec-detail">${compCard(r.comp)}</div>` : ''}
       </div>`).join('') : '<p class="hint">還找不到適合的陣容。</p>'}
   </section>` : '<p class="hint center">選幾個散件，就會列出能合的裝備和適合的陣容。</p>'}`;
 }
@@ -530,6 +532,9 @@ $('#view').addEventListener('click', (e) => {
   } else if (t.hasAttribute('data-forge-clear')) {
     state.forge = [];
     store.set('forge', state.forge);
+  } else if (t.dataset.forgeOpen != null) {
+    const k = `forge:${t.dataset.forgeOpen}`;
+    if (state.open.has(k)) state.open.delete(k); else state.open.add(k);
   } else if (t.dataset.evo != null) {
     const k = t.dataset.evo;
     if (state.open.has(k)) state.open.delete(k);
