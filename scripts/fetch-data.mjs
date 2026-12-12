@@ -29,6 +29,9 @@ const PAGES = {
   items: 'tft/meta-trends/item.md',
 };
 
+// 只用來補圖片、羈絆的額外 HTML 頁面（有就用，404 就略過）
+const EXTRA_PAGES = ['tft/champions', 'tft/meta-trends/champions', 'tft/meta-trends/traits'];
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function fetchText(url, { retries = 3, accept = 'text/markdown, text/plain, */*' } = {}) {
@@ -192,7 +195,7 @@ export function buildChampionBuilds(comps) {
 async function fetchOpggAssets() {
   const list = [];
   const tablesList = []; // 每一頁的 tables 各自獨立（羈絆編號只在同一頁內有效）
-  for (const page of Object.values(PAGES)) {
+  for (const page of [...Object.values(PAGES), ...EXTRA_PAGES]) {
     const url = `https://op.gg/${LOCALE}/${page.replace(/\.md$/, '')}`;
     try {
       const html = await fetchText(url, { retries: 2, accept: 'text/html,application/xhtml+xml' });
