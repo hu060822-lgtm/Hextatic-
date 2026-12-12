@@ -30,7 +30,7 @@ const PAGES = {
 };
 
 // 只用來補圖片、羈絆的額外 HTML 頁面（有就用，404 就略過）
-const EXTRA_PAGES = ['tft/champions', 'tft/meta-trends/champions', 'tft/meta-trends/traits'];
+const EXTRA_PAGES = ['tft/game-guide/champions', 'tft/meta-trends/champion', 'tft/game-guide/traits'];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
