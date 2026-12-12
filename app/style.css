@@ -322,3 +322,15 @@ body.ghost .ghost-hint {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* 細節修正 */
+th { white-space: nowrap; }
+body.desktop h1 { font-size: 14px; letter-spacing: .08em; }
+body.desktop h1 .zh, body.desktop h1 .slash { display: none; }
+.opacity input {
+  -webkit-appearance: none; appearance: none; height: 4px; background: var(--line); outline: none;
+}
+.opacity input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 10px; height: 14px; background: var(--neon-y);
+  box-shadow: 0 0 6px var(--neon-y); cursor: pointer; border: 0;
+}
