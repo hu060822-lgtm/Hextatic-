@@ -302,6 +302,27 @@
     "迅捷先鋒"
    ]
   },
+  "凱能": {
+   "cost": 1,
+   "traits": [
+    "True Damage",
+    "保鑣"
+   ]
+  },
+  "莉莉亞": {
+   "cost": 1,
+   "traits": [
+    "K/DA",
+    "保鑣"
+   ]
+  },
+  "菲艾": {
+   "cost": 5,
+   "traits": [
+    "電子舞曲",
+    "重裝戰士"
+   ]
+  },
   "維爾戈": {
    "cost": 3,
    "traits": [
@@ -374,27 +395,6 @@
    "traits": [
     "殺五社",
     "炫技射手"
-   ]
-  },
-  "凱能": {
-   "cost": 1,
-   "traits": [
-    "True Damage",
-    "保鑣"
-   ]
-  },
-  "莉莉亞": {
-   "cost": 1,
-   "traits": [
-    "K/DA",
-    "保鑣"
-   ]
-  },
-  "菲艾": {
-   "cost": 5,
-   "traits": [
-    "電子舞曲",
-    "重裝戰士"
    ]
   },
   "姬亞娜": {
@@ -2856,11 +2856,6 @@
    "desc": "",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/edm.svg"
   },
-  "情緒搖滾": {
-   "levels": [],
-   "desc": "戰鬥開始時，若阿姆姆沒有相鄰的友軍，獲得25/40/55雙防。",
-   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/emo.svg"
-  },
   "True Damage": {
    "levels": [
     {
@@ -2874,6 +2869,11 @@
    ],
    "desc": "在A面，贏得玩家戰鬥可獲得閃光。在B面，輸了也能獲得閃光。\n\n每 4 回合，你可以選擇將閃光兌換成獎勵，或是繼續累積。",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/true-damage.svg"
+  },
+  "情緒搖滾": {
+   "levels": [],
+   "desc": "戰鬥開始時，若阿姆姆沒有相鄰的友軍，獲得25/40/55雙防。",
+   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/emo.svg"
   },
   "IllBeats": {
    "levels": [

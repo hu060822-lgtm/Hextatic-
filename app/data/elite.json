@@ -1,0 +1,602 @@
+[
+ {
+  "id": 20,
+  "title": "海灘流行樂悠咪",
+  "tier": "S",
+  "opMark": false,
+  "reroll": false,
+  "damage": "Mixed",
+  "carry": {
+   "name": "悠咪",
+   "cost": 4,
+   "traits": [
+    "IllBeats",
+    "要不要來首安可曲"
+   ]
+  },
+  "coreItems": [
+   "精進之矛",
+   "史特拉克手套",
+   "水銀兜帽",
+   "保衛者之誓",
+   "寶石手套"
+  ]
+ },
+ {
+  "id": 55,
+  "title": "洛克歐羅拉",
+  "tier": "A",
+  "opMark": false,
+  "reroll": false,
+  "damage": "Mixed",
+  "carry": {
+   "name": "洛克",
+   "cost": 4,
+   "traits": [
+    "搖滾樂",
+    "迅捷先鋒"
+   ]
+  },
+  "coreItems": [
+   "正義手套",
+   "無盡之刃",
+   "寶石手套",
+   "黑魔禁書",
+   "保衛者之誓"
+  ]
+ },
+ {
+  "id": 39,
+  "title": "索娜高費陣容",
+  "tier": "A",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AP",
+  "carry": {
+   "name": "索娜",
+   "cost": 7,
+   "traits": [
+    "製作人",
+    "合作"
+   ]
+  },
+  "coreItems": [
+   "寶石手套",
+   "好戰者鎧甲",
+   "石像鬼磐核",
+   "皇冠守衛"
+  ]
+ },
+ {
+  "id": 31,
+  "title": "心鋼之聲",
+  "tier": "A",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AD",
+  "carry": {
+   "name": "犽凝",
+   "cost": 4,
+   "traits": [
+    "心鋼之聲",
+    "殺戮者"
+   ]
+  },
+  "coreItems": [
+   "無盡之刃",
+   "正義手套",
+   "黑魔禁書",
+   "好戰者鎧甲",
+   "石像鬼磐核"
+  ]
+ },
+ {
+  "id": 35,
+  "title": "英雄強化雷尼克頓",
+  "tier": "A",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AD",
+  "carry": {
+   "name": "雷尼克頓",
+   "cost": 2,
+   "traits": [
+    "海灘流行樂",
+    "主唱"
+   ]
+  },
+  "coreItems": [
+   "嗜血者",
+   "泰坦的決意",
+   "鬼索的狂暴之刃",
+   "最後耳語",
+   "保衛者之誓"
+  ]
+ },
+ {
+  "id": 25,
+  "title": "4重裝戰士葛雷夫",
+  "tier": "A",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AD",
+  "carry": {
+   "name": "葛雷夫",
+   "cost": 4,
+   "traits": [
+    "海灘流行樂",
+    "叛徒"
+   ]
+  },
+  "coreItems": [
+   "正義手套",
+   "水銀兜帽",
+   "保衛者之誓",
+   "好戰者鎧甲"
+  ]
+ },
+ {
+  "id": 26,
+  "title": "達瑞文凱莎",
+  "tier": "B",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AD",
+  "carry": {
+   "name": "達瑞文",
+   "cost": 3,
+   "traits": [
+    "IllBeats",
+    "炫技射手"
+   ]
+  },
+  "coreItems": [
+   "鬼索的狂暴之刃",
+   "海妖之怒",
+   "最後耳語",
+   "保衛者之誓"
+  ]
+ },
+ {
+  "id": 16,
+  "title": "7殺五社凱爾",
+  "tier": "B",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AP",
+  "carry": {
+   "name": "約瑞科",
+   "cost": 4,
+   "traits": [
+    "殺五社",
+    "重裝戰士"
+   ]
+  },
+  "coreItems": [
+   "鬼索的狂暴之刃",
+   "虛空之杖",
+   "寶石手套",
+   "石像鬼磐核"
+  ]
+ },
+ {
+  "id": 24,
+  "title": "要不要來首安可曲重抽",
+  "tier": "B",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AD",
+  "carry": {
+   "name": "伊澤瑞爾",
+   "cost": 2,
+   "traits": [
+    "心鋼之聲",
+    "要不要來首安可曲"
+   ]
+  },
+  "coreItems": [
+   "無盡之刃",
+   "精進之矛",
+   "最後耳語"
+  ]
+ },
+ {
+  "id": 37,
+  "title": "英雄強化賽特",
+  "tier": "B",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AD",
+  "carry": {
+   "name": "賽特",
+   "cost": 1,
+   "traits": [
+    "心鋼之聲",
+    "主唱"
+   ]
+  },
+  "coreItems": [
+   "無盡之刃",
+   "正義手套",
+   "打手連枷",
+   "保衛者之誓",
+   "振奮盔甲"
+  ]
+ },
+ {
+  "id": 29,
+  "title": "6重裝戰士",
+  "tier": "B",
+  "opMark": false,
+  "reroll": false,
+  "damage": "Mixed",
+  "carry": {
+   "name": "札克",
+   "cost": 4,
+   "traits": [
+    "海灘流行樂",
+    "重裝戰士"
+   ]
+  },
+  "coreItems": [
+   "寶石手套",
+   "藍Buff",
+   "大天使之杖",
+   "保衛者之誓",
+   "皇冠守衛"
+  ]
+ },
+ {
+  "id": 14,
+  "title": "睿娜妲．格萊斯克重抽",
+  "tier": "B",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AP",
+  "carry": {
+   "name": "睿娜妲．格萊斯克",
+   "cost": 2,
+   "traits": [
+    "古典樂",
+    "編舞者"
+   ]
+  },
+  "coreItems": [
+   "精進之矛",
+   "大天使之杖",
+   "海克斯科技槍刃",
+   "好戰者鎧甲",
+   "日炎斗篷"
+  ]
+ },
+ {
+  "id": 7,
+  "title": "英雄強化凱能",
+  "tier": "C",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AP",
+  "carry": {
+   "name": "凱能",
+   "cost": 1,
+   "traits": [
+    "True Damage",
+    "保鑣"
+   ]
+  },
+  "coreItems": [
+   "寶石手套",
+   "納什之牙",
+   "正義手套",
+   "離子星火",
+   "日炎斗篷"
+  ]
+ },
+ {
+  "id": 49,
+  "title": "卡爾瑟斯重抽",
+  "tier": "C",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AP",
+  "carry": {
+   "name": "卡爾瑟斯",
+   "cost": 2,
+   "traits": [
+    "殺五社",
+    "奧術大師"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 32,
+  "title": "慨影卡特蓮娜重抽",
+  "tier": "C",
+  "opMark": false,
+  "reroll": true,
+  "damage": "Mixed",
+  "carry": {
+   "name": "慨影",
+   "cost": 1,
+   "traits": [
+    "心鋼之聲",
+    "殺戮者"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 33,
+  "title": "姍娜重抽",
+  "tier": "C",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AD",
+  "carry": {
+   "name": "姍娜",
+   "cost": 3,
+   "traits": [
+    "True Damage",
+    "金曲製造機"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 34,
+  "title": "英雄強化莉莉亞",
+  "tier": "C",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AP",
+  "carry": {
+   "name": "莉莉亞",
+   "cost": 1,
+   "traits": [
+    "K/DA",
+    "保鑣"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 43,
+  "title": "尤娜拉重抽",
+  "tier": "C",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AD",
+  "carry": {
+   "name": "尤娜拉",
+   "cost": 1,
+   "traits": [
+    "Ionic Spark",
+    "迅捷先鋒"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 44,
+  "title": "5 True Damage犽宿",
+  "tier": "C",
+  "opMark": false,
+  "reroll": false,
+  "damage": "Mixed",
+  "carry": {
+   "name": "犽宿",
+   "cost": 4,
+   "traits": [
+    "True Damage",
+    "殺戮者"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 36,
+  "title": "英雄強化伊莉絲",
+  "tier": "C",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AP",
+  "carry": {
+   "name": "伊莉絲",
+   "cost": 1,
+   "traits": [
+    "Ionic Spark",
+    "主唱"
+   ]
+  },
+  "coreItems": [
+   "寶石手套",
+   "正義手套",
+   "打手連枷",
+   "虛空之杖",
+   "黑魔禁書"
+  ]
+ },
+ {
+  "id": 38,
+  "title": "英雄強化歐拉夫",
+  "tier": "C",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AD",
+  "carry": {
+   "name": "歐拉夫",
+   "cost": 1,
+   "traits": [
+    "殺五社",
+    "搖滾樂",
+    "重裝戰士"
+   ]
+  },
+  "coreItems": [
+   "鬼索的狂暴之刃",
+   "海妖之怒",
+   "無盡之刃",
+   "均等法衣",
+   "保衛者之誓"
+  ]
+ },
+ {
+  "id": 18,
+  "title": "英雄強化安妮",
+  "tier": "C",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AP",
+  "carry": {
+   "name": "安妮",
+   "cost": 2,
+   "traits": [
+    "Ionic Spark",
+    "奧術大師",
+    "重裝戰士"
+   ]
+  },
+  "coreItems": [
+   "寶石手套",
+   "打手連枷",
+   "精進之矛",
+   "振奮盔甲"
+  ]
+ },
+ {
+  "id": 21,
+  "title": "4金曲製造機 4主唱",
+  "tier": "+",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AD",
+  "carry": {
+   "name": "吉茵珂絲",
+   "cost": 4,
+   "traits": [
+    "Ionic Spark",
+    "金曲製造機"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 11,
+  "title": "電子舞曲好運姐",
+  "tier": "+",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AD",
+  "carry": {
+   "name": "好運姐",
+   "cost": 5,
+   "traits": [
+    "8位元",
+    "金曲製造機"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 30,
+  "title": "R&B梅爾",
+  "tier": "+",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AP",
+  "carry": {
+   "name": "銳兒",
+   "cost": 5,
+   "traits": [
+    "R&B",
+    "節奏大師"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 51,
+  "title": "悠咪IllBeats",
+  "tier": "+",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AP",
+  "carry": {
+   "name": "悠咪",
+   "cost": 4,
+   "traits": [
+    "IllBeats",
+    "要不要來首安可曲"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 40,
+  "title": "編舞者高費陣容",
+  "tier": "+",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AP",
+  "carry": {
+   "name": "銳空",
+   "cost": 7,
+   "traits": [
+    "男團",
+    "編舞者"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 12,
+  "title": "古風亞菲利歐",
+  "tier": "+",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AD",
+  "carry": {
+   "name": "亞菲利歐",
+   "cost": 5,
+   "traits": [
+    "心鋼之聲"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 48,
+  "title": "炫技射手逆命",
+  "tier": "+",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AP",
+  "carry": {
+   "name": "逆命",
+   "cost": 5,
+   "traits": [
+    "探戈",
+    "炫技射手"
+   ]
+  },
+  "coreItems": []
+ },
+ {
+  "id": 50,
+  "title": "菲艾爵士樂高費陣容",
+  "tier": "+",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AD",
+  "carry": {
+   "name": "菲艾",
+   "cost": 5,
+   "traits": [
+    "電子舞曲",
+    "重裝戰士"
+   ]
+  },
+  "coreItems": []
+ }
+]
