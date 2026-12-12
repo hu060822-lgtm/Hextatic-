@@ -9,10 +9,10 @@ export function unescapePayload(html) {
 }
 
 /** 從 start（必須是 '{'）往後找出對應的 '}'，會略過字串內容 */
-function sliceObject(text, start) {
+export function sliceObject(text, start, max = 20000) {
   let depth = 0;
   let inStr = false;
-  for (let i = start; i < text.length && i - start < 20000; i++) {
+  for (let i = start; i < text.length && i - start < max; i++) {
     const ch = text[i];
     if (inStr) {
       if (ch === '\\') i++;
@@ -89,4 +89,18 @@ export function mergeAssets(...list) {
     }
   }
   return out;
+}
+
+/** 取出頁面 payload 裡的 tables（champions、traits…），找不到回傳 null */
+export function extractTables(html) {
+  const text = unescapePayload(html);
+  let i = text.indexOf('"tables":{');
+  while (i !== -1) {
+    const raw = sliceObject(text, i + '"tables":'.length, 5_000_000);
+    if (raw) {
+      try { return JSON.parse(raw); } catch { /* 換下一個 */ }
+    }
+    i = text.indexOf('"tables":{', i + 1);
+  }
+  return null;
 }
