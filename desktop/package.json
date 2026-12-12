@@ -9,8 +9,7 @@
   "scripts": {
     "copy-web": "node copy-web.js",
     "start": "npm run copy-web && electron .",
-    "dist": "npm run copy-web && electron-builder --win --publish never",
-    "release": "npm run copy-web && electron-builder --win --publish always"
+    "dist": "npm run copy-web && electron-builder --win --publish never"
   },
   "build": {
     "appId": "io.github.hextatic.tft",
