@@ -7,8 +7,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: 單元測試
@@ -18,7 +18,7 @@ jobs:
       - name: 輸出資料快照（暫時，供開發預覽）
         run: echo "DATA_B64:$(tar czf - app/data/*.json | base64 -w0)"
       - name: 上傳抓到的資料（方便檢查）
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: data-preview
           path: app/data/*.json
