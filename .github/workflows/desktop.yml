@@ -1,0 +1,53 @@
+name: 打包桌面版 (.exe)
+
+on:
+  pull_request:
+    paths: ['desktop/**', 'app/**', '.github/workflows/desktop.yml']
+  push:
+    branches: [main]
+    paths: ['desktop/**', 'app/*.*', 'app/icons/**', '.github/workflows/desktop.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - name: 打包 Windows 安裝檔與免安裝版
+        run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hextatic-windows
+          path: |
+            desktop/dist/*.exe
+          if-no-files-found: error
+
+      # main 分支更新時，發佈到固定的「desktop-latest」Release，下載連結永遠不變
+      - name: 發佈到 Releases
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop-latest
+          name: Hextatic 戰棋攻略（Windows 最新版）
+          make_latest: true
+          body: |
+            - **Hextatic-*-x64-nsis.exe**：安裝版（建議）
+            - **Hextatic-*-x64-portable.exe**：免安裝版，下載後直接執行
+
+            攻略資料會自動從網路更新，不需要重新下載程式。
+            程式沒有數位簽章，第一次執行時 Windows 可能跳出「Windows 已保護您的電腦」，請點「其他資訊」→「仍要執行」。
+          files: desktop/dist/*.exe

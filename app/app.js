@@ -2,10 +2,14 @@
 
 const REMOTE = 'https://raw.githubusercontent.com/hu060822-lgtm/Hextatic-/main/app/data/';
 const isExtension = location.protocol === 'chrome-extension:' || location.protocol === 'moz-extension:';
+const desktop = window.hextatic?.desktop ? window.hextatic : null;
 if (isExtension) document.body.classList.add('popup');
+if (desktop) document.body.classList.add('desktop');
 
-// 擴充功能優先讀 GitHub 上最新的資料（自動更新後不必重裝），讀不到就用內建資料
-const BASES = isExtension ? [REMOTE, './data/'] : ['./data/', REMOTE];
+// 擴充功能與桌面版優先讀 GitHub 上最新的資料（自動更新後不必重裝），讀不到就用內建資料
+const BASES = isExtension || desktop ? [REMOTE, './data/'] : ['./data/', REMOTE];
+const CACHE_KEY = 'hextatic-data';
+const AUTO_RELOAD_MS = 60 * 60 * 1000; // 開著的時候每小時重新檢查一次
 const FILES = ['meta', 'comps', 'builds', 'items', 'augments', 'icons'];
 
 const state = {
@@ -35,11 +39,16 @@ async function load(bust = false) {
   let lastErr;
   for (const base of BASES) {
     try {
-      return await loadFrom(base, bust);
+      const data = await loadFrom(base, bust);
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch { /* 空間不足就略過 */ }
+      return data;
     } catch (e) {
       lastErr = e;
     }
   }
+  // 離線時用上次成功讀到的資料
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached) return JSON.parse(cached);
   throw lastErr;
 }
 
@@ -187,15 +196,18 @@ function renderMeta() {
   if (m.sources?.comps) $('#source').href = m.sources.comps.replace(/\.md$/, '');
 }
 
-async function init(bust = false) {
+async function init(bust = false, quiet = false) {
   const btn = $('#refresh');
   btn.classList.add('spin');
   try {
-    state.data = await load(bust);
+    const data = await load(bust);
+    if (quiet && state.data && data.meta?.updatedAt === state.data.meta?.updatedAt) return;
+    state.data = data;
     renderMeta();
     render();
   } catch (e) {
     console.error(e);
+    if (quiet && state.data) return;
     $('#meta').textContent = '尚未取得資料';
     $('#view').innerHTML = empty('目前讀不到攻略資料', '資料會由 GitHub Actions 自動抓取，第一次更新完成後即可使用。請稍後按右上角重新載入。');
   } finally {
@@ -234,4 +246,36 @@ document.addEventListener('error', (e) => {
   }
 }, true);
 
+// ---------- 桌面版視窗控制 ----------
+
+function setupDesktop() {
+  if (!desktop) return;
+  const box = $('#desk');
+  box.hidden = false;
+  box.innerHTML = `
+    <label class="opacity" title="透明度（Ctrl+Shift+↑/↓）"><span class="sr-only">透明度</span>
+      <input id="op" type="range" min="30" max="100" step="5"></label>
+    <button class="icon-btn" id="pin" type="button" title="永遠置頂" aria-label="永遠置頂" aria-pressed="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 9V4h1V2H7v2h1v5l-2 2v2h5.2v7h1.6v-7H18v-2l-2-2z"/></svg></button>
+    <button class="icon-btn" id="ghost" type="button" title="滑鼠穿透（Ctrl+Shift+X 解除）" aria-label="滑鼠穿透" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.64 21.97a.99.99 0 0 1-1.33-.47l-2.18-4.74-2.51 2.02A.99.99 0 0 1 6 18V3a1 1 0 0 1 1.64-.77l11.32 9.48a1 1 0 0 1-.56 1.77l-3.66.37 2.17 4.73a1 1 0 0 1-.47 1.33l-2.8 1.06z"/></svg></button>
+    <button class="icon-btn" id="mini" type="button" title="隱藏（Ctrl+Shift+T 叫回）" aria-label="隱藏">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 11h14v2H5z"/></svg></button>
+    <button class="icon-btn" id="quit" type="button" title="結束" aria-label="結束">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>`;
+  $('#op').addEventListener('input', (e) => desktop.control('opacity', Number(e.target.value) / 100));
+  $('#pin').addEventListener('click', (e) => desktop.control('alwaysOnTop', e.currentTarget.getAttribute('aria-pressed') !== 'true'));
+  $('#ghost').addEventListener('click', () => desktop.control('clickThrough', true));
+  $('#mini').addEventListener('click', () => desktop.control('hide'));
+  $('#quit').addEventListener('click', () => desktop.control('close'));
+  desktop.onState((s) => {
+    $('#op').value = Math.round(s.opacity * 100);
+    $('#pin').setAttribute('aria-pressed', String(s.alwaysOnTop));
+    $('#ghost').setAttribute('aria-pressed', String(s.clickThrough));
+    document.body.classList.toggle('ghost', s.clickThrough);
+  });
+}
+
+setupDesktop();
 init();
+setInterval(() => init(true, true), AUTO_RELOAD_MS);

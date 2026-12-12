@@ -11,8 +11,23 @@
 
 | 用法 | 說明 |
 | --- | --- |
+| **Windows 桌面版 (.exe)** | 置頂小視窗，可蓋在遊戲上面看攻略。到 [Releases](https://github.com/hu060822-lgtm/Hextatic-/releases/tag/desktop-latest) 下載 |
 | 網頁 | 部署在 GitHub Pages：`https://hu060822-lgtm.github.io/Hextatic-/` |
 | Chrome / Edge 擴充功能 | 點瀏覽器工具列圖示就能開啟的小視窗；每次開啟都會讀 GitHub 上最新的資料，資料更新後不必重裝 |
+
+## 桌面版 (.exe)
+
+到 [Releases → desktop-latest](https://github.com/hu060822-lgtm/Hextatic-/releases/tag/desktop-latest) 下載安裝版（`nsis.exe`）或免安裝版（`portable.exe`）。程式沒有數位簽章，第一次執行時若出現「Windows 已保護您的電腦」，請點「其他資訊」→「仍要執行」。
+
+| 快捷鍵 | 功能 |
+| --- | --- |
+| `Ctrl+Shift+T` | 顯示／隱藏視窗 |
+| `Ctrl+Shift+X` | 切換滑鼠穿透（開啟後滑鼠可以直接點到後面的遊戲） |
+| `Ctrl+Shift+↑ / ↓` | 調整透明度 |
+
+系統匣圖示的右鍵選單也能切換這些功能、重設視窗位置或結束程式。遊戲請設定為 **無邊框視窗** 模式，置頂視窗才蓋得上去（獨佔全螢幕會蓋不住）。
+
+**與 Vanguard / Riot 規範的關係**：桌面版只是一個顯示攻略資料的視窗，**不讀取或修改遊戲記憶體、不注入遊戲、不擷取遊戲畫面、不模擬滑鼠鍵盤、不自動操作**，跟開著瀏覽器看攻略是一樣的。Riot 已預設封鎖未經核准的程式存取遊戲記憶體，本工具也完全不需要這類權限。不過 Riot 政策可能變動，使用前請自行留意官方公告。
 
 ## 安裝擴充功能
 
@@ -46,6 +61,10 @@ node scripts/fetch-data.mjs      # 抓取並寫入 app/data/
 node scripts/fetch-data.mjs --dry    # 只抓取驗證，不寫檔
 node scripts/fetch-data.mjs --check  # 只判斷是否需要更新
 npm run serve                    # 本機預覽 http://localhost:8080
+
+cd desktop && npm install
+npm start                        # 本機執行桌面版
+npm run dist                     # 在 Windows 上打包 .exe（GitHub Actions 會自動做）
 ```
 
 可用環境變數：`OPGG_LOCALE`（預設 `zh-tw`）、`REFRESH_DAYS`（預設 `3`）。

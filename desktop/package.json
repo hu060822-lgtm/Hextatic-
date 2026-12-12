@@ -1,0 +1,36 @@
+{
+  "name": "hextatic-desktop",
+  "productName": "Hextatic 戰棋攻略",
+  "version": "1.0.0",
+  "description": "聯盟戰棋攻略置頂小視窗（不讀取、不修改遊戲）",
+  "main": "main.js",
+  "private": true,
+  "author": "Hextatic",
+  "scripts": {
+    "copy-web": "node copy-web.js",
+    "start": "npm run copy-web && electron .",
+    "dist": "npm run copy-web && electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "io.github.hextatic.tft",
+    "productName": "Hextatic 戰棋攻略",
+    "artifactName": "Hextatic-${version}-${arch}-${target}.${ext}",
+    "files": ["main.js", "preload.js", "web/**/*", "!web/manifest.json"],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Hextatic 戰棋攻略"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.0"
+  }
+}
