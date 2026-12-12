@@ -200,6 +200,7 @@ async function fetchOpggAssets() {
     const url = `https://op.gg/${LOCALE}/${page.replace(/\.md$/, '')}`;
     try {
       const html = await fetchText(url, { retries: 2, accept: 'text/html,application/xhtml+xml' });
+      if (process.env.DUMP_HTML) await writeFile(`/tmp/page-${page.replace(/\W+/g, '_')}.html`, html);
       list.push(extractAssets(html));
       const t = extractTables(html);
       const champList = extractChampionList(html);
