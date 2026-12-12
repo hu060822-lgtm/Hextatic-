@@ -4,10 +4,10 @@
   "name": "重裝戰士 艾希",
   "tier": "S",
   "avgPlace": 4.13,
-  "top4": 58.83,
+  "top4": 58.78,
   "winRate": 9.76,
   "pickRate": 0.19,
-  "games": 68897,
+  "games": 68129,
   "units": [
    "艾希",
    "安妮",
@@ -58,10 +58,10 @@
   "name": "古典樂 燼",
   "tier": "A",
   "avgPlace": 4.25,
-  "top4": 54.39,
+  "top4": 54.42,
   "winRate": 14.64,
   "pickRate": 0.81,
-  "games": 289611,
+  "games": 284804,
   "units": [
    "燼",
    "瑟雷西",
@@ -105,10 +105,10 @@
   "name": "迅捷先鋒 凱爾",
   "tier": "A",
   "avgPlace": 4.26,
-  "top4": 55.6,
-  "winRate": 9.29,
+  "top4": 55.61,
+  "winRate": 9.3,
   "pickRate": 0.48,
-  "games": 170211,
+  "games": 167941,
   "units": [
    "凱爾",
    "約瑞科",
@@ -152,10 +152,10 @@
   "name": "超流行 希格斯",
   "tier": "A",
   "avgPlace": 4.33,
-  "top4": 52.07,
-  "winRate": 18.57,
+  "top4": 52.05,
+  "winRate": 18.54,
   "pickRate": 0.36,
-  "games": 130289,
+  "games": 128309,
   "units": [
    "希格斯",
    "柯布柯",
@@ -198,10 +198,10 @@
   "name": "重裝戰士 達瑞文/凱莎",
   "tier": "A",
   "avgPlace": 4.36,
-  "top4": 52.04,
-  "winRate": 13.96,
+  "top4": 52.11,
+  "winRate": 13.92,
   "pickRate": 0.05,
-  "games": 16181,
+  "games": 16005,
   "units": [
    "達瑞文",
    "凱莎",
@@ -242,11 +242,11 @@
   "rank": 6,
   "name": "殺戮者 維爾戈",
   "tier": "A",
-  "avgPlace": 4.37,
-  "top4": 51.95,
-  "winRate": 11.66,
+  "avgPlace": 4.36,
+  "top4": 51.97,
+  "winRate": 11.68,
   "pickRate": 0.14,
-  "games": 51216,
+  "games": 50467,
   "units": [
    "維爾戈",
    "布蕾爾",
@@ -289,9 +289,9 @@
   "tier": "A",
   "avgPlace": 4.37,
   "top4": 51.31,
-  "winRate": 18.04,
+  "winRate": 18.07,
   "pickRate": 0.44,
-  "games": 156954,
+  "games": 155745,
   "units": [
    "賈克斯",
    "瑟菈紛",
@@ -334,10 +334,10 @@
   "name": "叛徒 姬亞娜",
   "tier": "A",
   "avgPlace": 4.38,
-  "top4": 52.56,
-  "winRate": 11.75,
+  "top4": 52.53,
+  "winRate": 11.76,
   "pickRate": 0.29,
-  "games": 103897,
+  "games": 102332,
   "units": [
    "姬亞娜",
    "古拉格斯",
@@ -379,10 +379,10 @@
   "name": "殺五社 凱爾 (殺五社徽章)",
   "tier": "B",
   "avgPlace": 4.42,
-  "top4": 51.34,
+  "top4": 51.33,
   "winRate": 10.89,
   "pickRate": 0.21,
-  "games": 74172,
+  "games": 73062,
   "units": [
    "凱爾",
    "約瑞科",
@@ -426,10 +426,10 @@
   "name": "重裝戰士 汎",
   "tier": "B",
   "avgPlace": 4.43,
-  "top4": 52.8,
-  "winRate": 8.92,
+  "top4": 52.78,
+  "winRate": 8.91,
   "pickRate": 0.71,
-  "games": 254703,
+  "games": 250960,
   "units": [
    "汎",
    "葛雷夫",
@@ -473,10 +473,10 @@
   "name": "爵士樂 吉茵珂絲",
   "tier": "B",
   "avgPlace": 4.44,
-  "top4": 51.53,
-  "winRate": 8.83,
+  "top4": 51.55,
+  "winRate": 8.85,
   "pickRate": 0.23,
-  "games": 81662,
+  "games": 80117,
   "units": [
    "吉茵珂絲",
    "希瓦娜",
@@ -512,10 +512,10 @@
   "name": "不世之才 馬爾札哈",
   "tier": "B",
   "avgPlace": 4.47,
-  "top4": 49.81,
+  "top4": 49.87,
   "winRate": 12.4,
   "pickRate": 0.13,
-  "games": 46863,
+  "games": 46175,
   "units": [
    "馬爾札哈",
    "阿姆姆",
@@ -549,10 +549,10 @@
   "name": "奧術大師 歐羅拉",
   "tier": "B",
   "avgPlace": 4.49,
-  "top4": 51.81,
+  "top4": 51.78,
   "winRate": 10.79,
   "pickRate": 0.31,
-  "games": 109886,
+  "games": 108496,
   "units": [
    "歐羅拉",
    "亞歷斯塔",
@@ -587,10 +587,10 @@
   "name": "心鋼之聲 阿璃",
   "tier": "B",
   "avgPlace": 4.49,
-  "top4": 50.6,
+  "top4": 50.62,
   "winRate": 11.17,
   "pickRate": 0.62,
-  "games": 220751,
+  "games": 216813,
   "units": [
    "阿璃",
    "蓋倫",
@@ -633,10 +633,10 @@
   "name": "奧術大師 巴德",
   "tier": "B",
   "avgPlace": 4.5,
-  "top4": 50.27,
-  "winRate": 10.01,
+  "top4": 50.33,
+  "winRate": 10.08,
   "pickRate": 0.03,
-  "games": 10317,
+  "games": 10105,
   "units": [
    "巴德",
    "阿姆姆",
@@ -670,10 +670,10 @@
   "name": "Ionic Spark 吉茵珂絲",
   "tier": "B",
   "avgPlace": 4.51,
-  "top4": 48.31,
-  "winRate": 12.65,
+  "top4": 48.29,
+  "winRate": 12.66,
   "pickRate": 0.24,
-  "games": 85833,
+  "games": 84412,
   "units": [
    "吉茵珂絲",
    "希瓦娜",
@@ -716,11 +716,11 @@
   "rank": 17,
   "name": "IllBeats 達瑞文",
   "tier": "B",
-  "avgPlace": 4.55,
-  "top4": 48.56,
-  "winRate": 14.53,
+  "avgPlace": 4.54,
+  "top4": 48.58,
+  "winRate": 14.55,
   "pickRate": 0.14,
-  "games": 50581,
+  "games": 50053,
   "units": [
    "達瑞文",
    "凱莎",
@@ -762,10 +762,10 @@
   "name": "海灘流行樂 塔莉雅/葛雷夫 (海灘流行樂徽章)",
   "tier": "B",
   "avgPlace": 4.58,
-  "top4": 48.93,
-  "winRate": 9.47,
+  "top4": 48.99,
+  "winRate": 9.49,
   "pickRate": 0.13,
-  "games": 45155,
+  "games": 44453,
   "units": [
    "塔莉雅",
    "葛雷夫",
@@ -809,10 +809,10 @@
   "name": "海灘流行樂 葛雷夫 (海灘流行樂徽章)",
   "tier": "C",
   "avgPlace": 4.61,
-  "top4": 48.79,
-  "winRate": 8.56,
+  "top4": 48.74,
+  "winRate": 8.59,
   "pickRate": 0.02,
-  "games": 5419,
+  "games": 5297,
   "units": [
    "葛雷夫",
    "札克",
@@ -853,13 +853,58 @@
  },
  {
   "rank": 20,
-  "name": "重裝戰士 葛雷夫/凱爾 (迅捷先鋒徽章)",
+  "name": "炫技射手 達瑞文",
   "tier": "C",
   "avgPlace": 4.64,
-  "top4": 48.33,
-  "winRate": 8.33,
+  "top4": 46.21,
+  "winRate": 13.3,
   "pickRate": 0.02,
-  "games": 7586,
+  "games": 8123,
+  "units": [
+   "達瑞文",
+   "維爾戈",
+   "布郎姆",
+   "凱莎",
+   "犽凝",
+   "約瑞科",
+   "吶兒"
+  ],
+  "carries": [
+   {
+    "unit": "達瑞文",
+    "items": [
+     "無盡之刃",
+     "最後耳語",
+     "藍Buff"
+    ]
+   },
+   {
+    "unit": "維爾戈",
+    "items": [
+     "無盡之刃",
+     "夜色緣界",
+     "史特拉克手套"
+    ]
+   },
+   {
+    "unit": "布郎姆",
+    "items": [
+     "石像鬼磐核",
+     "皇冠守衛",
+     "好戰者鎧甲"
+    ]
+   }
+  ]
+ },
+ {
+  "rank": 21,
+  "name": "重裝戰士 葛雷夫/凱爾 (迅捷先鋒徽章)",
+  "tier": "C",
+  "avgPlace": 4.65,
+  "top4": 48.03,
+  "winRate": 8.27,
+  "pickRate": 0.02,
+  "games": 7439,
   "units": [
    "葛雷夫",
    "凱爾",
@@ -898,59 +943,14 @@
   ]
  },
  {
-  "rank": 21,
-  "name": "炫技射手 達瑞文",
-  "tier": "C",
-  "avgPlace": 4.64,
-  "top4": 46.3,
-  "winRate": 13.29,
-  "pickRate": 0.02,
-  "games": 8261,
-  "units": [
-   "達瑞文",
-   "維爾戈",
-   "布郎姆",
-   "凱莎",
-   "犽凝",
-   "約瑞科",
-   "吶兒"
-  ],
-  "carries": [
-   {
-    "unit": "達瑞文",
-    "items": [
-     "無盡之刃",
-     "最後耳語",
-     "藍Buff"
-    ]
-   },
-   {
-    "unit": "維爾戈",
-    "items": [
-     "無盡之刃",
-     "夜色緣界",
-     "史特拉克手套"
-    ]
-   },
-   {
-    "unit": "布郎姆",
-    "items": [
-     "石像鬼磐核",
-     "皇冠守衛",
-     "好戰者鎧甲"
-    ]
-   }
-  ]
- },
- {
   "rank": 22,
   "name": "叛徒 葛雷夫",
   "tier": "C",
   "avgPlace": 4.66,
-  "top4": 47.34,
-  "winRate": 12.16,
+  "top4": 47.14,
+  "winRate": 12.06,
   "pickRate": 0.03,
-  "games": 12331,
+  "games": 12140,
   "units": [
    "葛雷夫",
    "歐羅拉",
@@ -985,10 +985,10 @@
   "name": "K/DA 妮可",
   "tier": "C",
   "avgPlace": 4.69,
-  "top4": 46.2,
-  "winRate": 15.62,
+  "top4": 46.19,
+  "winRate": 15.63,
   "pickRate": 0.29,
-  "games": 103110,
+  "games": 101149,
   "units": [
    "妮可",
    "古拉格斯",
@@ -1032,9 +1032,9 @@
   "tier": "C",
   "avgPlace": 4.73,
   "top4": 44.06,
-  "winRate": 14.09,
+  "winRate": 14.07,
   "pickRate": 0.21,
-  "games": 76421,
+  "games": 75357,
   "units": [
    "剎雅",
    "悟空",
@@ -1069,11 +1069,11 @@
   "rank": 25,
   "name": "重裝戰士 悠咪",
   "tier": "C",
-  "avgPlace": 4.74,
-  "top4": 45.32,
+  "avgPlace": 4.73,
+  "top4": 45.37,
   "winRate": 9.31,
   "pickRate": 0.01,
-  "games": 4362,
+  "games": 4309,
   "units": [
    "悠咪",
    "札克",
@@ -1116,11 +1116,11 @@
   "rank": 26,
   "name": "不世之才 馬爾札哈",
   "tier": "C",
-  "avgPlace": 4.75,
-  "top4": 44.51,
-  "winRate": 12.13,
-  "pickRate": 0.02,
-  "games": 5367,
+  "avgPlace": 4.74,
+  "top4": 44.66,
+  "winRate": 12.29,
+  "pickRate": 0.01,
+  "games": 5264,
   "units": [
    "馬爾札哈",
    "馬爾札哈",
@@ -1154,12 +1154,12 @@
  {
   "rank": 27,
   "name": "K/DA 達瑞文/凱莎",
-  "tier": "C",
-  "avgPlace": 4.8,
-  "top4": 43.76,
-  "winRate": 11.38,
+  "tier": "D",
+  "avgPlace": 4.81,
+  "top4": 43.66,
+  "winRate": 11.28,
   "pickRate": 0.02,
-  "games": 7823,
+  "games": 7701,
   "units": [
    "達瑞文",
    "凱莎",
@@ -1201,10 +1201,10 @@
   "name": "迅捷先鋒 婕莉",
   "tier": "D",
   "avgPlace": 4.87,
-  "top4": 41.39,
-  "winRate": 15.24,
+  "top4": 41.43,
+  "winRate": 15.23,
   "pickRate": 0.32,
-  "games": 113990,
+  "games": 111921,
   "units": [
    "婕莉",
    "蒙多醫生",
@@ -1239,11 +1239,11 @@
   "rank": 29,
   "name": "True Damage 姍娜",
   "tier": "D",
-  "avgPlace": 4.88,
-  "top4": 42.3,
+  "avgPlace": 4.89,
+  "top4": 42.27,
   "winRate": 10.67,
   "pickRate": 0.08,
-  "games": 29998,
+  "games": 29587,
   "units": [
    "姍娜",
    "阿姆姆",
@@ -1278,10 +1278,10 @@
   "name": "奧術大師 汎",
   "tier": "D",
   "avgPlace": 4.9,
-  "top4": 40.84,
-  "winRate": 10.88,
+  "top4": 41.02,
+  "winRate": 10.91,
   "pickRate": 0.02,
-  "games": 8071,
+  "games": 7871,
   "units": [
    "汎",
    "銳兒",
@@ -1317,10 +1317,10 @@
   "name": "重裝戰士 卡爾瑟斯",
   "tier": "D",
   "avgPlace": 4.9,
-  "top4": 42.92,
-  "winRate": 7.25,
+  "top4": 42.88,
+  "winRate": 7.21,
   "pickRate": 0.02,
-  "games": 8371,
+  "games": 8215,
   "units": [
    "卡爾瑟斯",
    "瑟菈紛",
@@ -1363,10 +1363,10 @@
   "name": "True Damage 犽宿",
   "tier": "D",
   "avgPlace": 4.94,
-  "top4": 40.82,
-  "winRate": 10.25,
+  "top4": 40.83,
+  "winRate": 10.23,
   "pickRate": 0.03,
-  "games": 12258,
+  "games": 12047,
   "units": [
    "犽宿",
    "艾克",
@@ -1402,10 +1402,10 @@
   "name": "要不要來首安可曲 伊澤瑞爾",
   "tier": "D",
   "avgPlace": 4.97,
-  "top4": 40.69,
+  "top4": 40.7,
   "winRate": 3.68,
   "pickRate": 0.02,
-  "games": 8223,
+  "games": 8123,
   "units": [
    "伊澤瑞爾",
    "路西恩",
@@ -1448,10 +1448,10 @@
   "name": "心鋼之聲 亞菲利歐/亞盧妮",
   "tier": "D",
   "avgPlace": 5.05,
-  "top4": 38.96,
-  "winRate": 6.62,
+  "top4": 38.91,
+  "winRate": 6.57,
   "pickRate": 0.11,
-  "games": 38328,
+  "games": 37681,
   "units": [
    "亞菲利歐",
    "亞盧妮",
@@ -1502,11 +1502,11 @@
   "rank": 35,
   "name": "爵士樂 婕莉",
   "tier": "D",
-  "avgPlace": 5.1,
-  "top4": 37.12,
-  "winRate": 11.7,
+  "avgPlace": 5.09,
+  "top4": 37.2,
+  "winRate": 11.77,
   "pickRate": 0.02,
-  "games": 7668,
+  "games": 7494,
   "units": [
    "婕莉",
    "銳兒",
@@ -1547,60 +1547,13 @@
  },
  {
   "rank": 36,
-  "name": "要不要來首安可曲 剎雅",
-  "tier": "D",
-  "avgPlace": 5.13,
-  "top4": 37.99,
-  "winRate": 8.3,
-  "pickRate": 0.01,
-  "games": 4567,
-  "units": [
-   "剎雅",
-   "悠咪",
-   "悟空",
-   "銳兒",
-   "犽凝",
-   "加里歐",
-   "路西恩",
-   "伊羅旖",
-   "斯米奇"
-  ],
-  "carries": [
-   {
-    "unit": "剎雅",
-    "items": [
-     "無盡之刃",
-     "精進之矛",
-     "最後耳語"
-    ]
-   },
-   {
-    "unit": "悠咪",
-    "items": [
-     "黑魔禁書",
-     "虛空之杖",
-     "精進之矛"
-    ]
-   },
-   {
-    "unit": "悟空",
-    "items": [
-     "石像鬼磐核",
-     "好戰者鎧甲",
-     "振奮盔甲"
-    ]
-   }
-  ]
- },
- {
-  "rank": 37,
   "name": "炫技射手 煞蜜拉",
   "tier": "D",
-  "avgPlace": 5.13,
-  "top4": 38.43,
-  "winRate": 7.72,
-  "pickRate": 0.02,
-  "games": 5412,
+  "avgPlace": 5.11,
+  "top4": 38.74,
+  "winRate": 7.8,
+  "pickRate": 0.01,
+  "games": 5268,
   "units": [
    "煞蜜拉",
    "伊羅旖",
@@ -1638,14 +1591,14 @@
   ]
  },
  {
-  "rank": 38,
+  "rank": 37,
   "name": "R&B 索娜",
   "tier": "D",
-  "avgPlace": 5.15,
-  "top4": 35.44,
-  "winRate": 15.19,
+  "avgPlace": 5.13,
+  "top4": 35.53,
+  "winRate": 15.3,
   "pickRate": 0.01,
-  "games": 4306,
+  "games": 4236,
   "units": [
    "索娜",
    "銳兒",
@@ -1685,14 +1638,61 @@
   ]
  },
  {
+  "rank": 38,
+  "name": "要不要來首安可曲 剎雅",
+  "tier": "D",
+  "avgPlace": 5.13,
+  "top4": 37.91,
+  "winRate": 8.23,
+  "pickRate": 0.01,
+  "games": 4508,
+  "units": [
+   "剎雅",
+   "悠咪",
+   "悟空",
+   "銳兒",
+   "犽凝",
+   "加里歐",
+   "路西恩",
+   "伊羅旖",
+   "斯米奇"
+  ],
+  "carries": [
+   {
+    "unit": "剎雅",
+    "items": [
+     "無盡之刃",
+     "精進之矛",
+     "最後耳語"
+    ]
+   },
+   {
+    "unit": "悠咪",
+    "items": [
+     "黑魔禁書",
+     "虛空之杖",
+     "精進之矛"
+    ]
+   },
+   {
+    "unit": "悟空",
+    "items": [
+     "石像鬼磐核",
+     "好戰者鎧甲",
+     "振奮盔甲"
+    ]
+   }
+  ]
+ },
+ {
   "rank": 39,
   "name": "金曲製造機 剎雅",
   "tier": "D",
-  "avgPlace": 5.26,
+  "avgPlace": 5.27,
   "top4": 34.51,
   "winRate": 7.8,
   "pickRate": 0.02,
-  "games": 6618,
+  "games": 6485,
   "units": [
    "剎雅",
    "悟空",
@@ -1726,11 +1726,11 @@
   "rank": 40,
   "name": "K/DA 阿璃",
   "tier": "D",
-  "avgPlace": 5.56,
-  "top4": 28.76,
-  "winRate": 4.49,
+  "avgPlace": 5.57,
+  "top4": 28.69,
+  "winRate": 4.5,
   "pickRate": 0.03,
-  "games": 9117,
+  "games": 8974,
   "units": [
    "阿璃",
    "雷歐娜",
@@ -1758,9 +1758,9 @@
   "tier": "D",
   "avgPlace": 5.97,
   "top4": 22.49,
-  "winRate": 7.91,
+  "winRate": 7.9,
   "pickRate": 0.02,
-  "games": 7109,
+  "games": 6985,
   "units": [
    "好運姐",
    "蒙多醫生",

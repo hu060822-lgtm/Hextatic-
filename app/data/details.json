@@ -184,6 +184,52 @@
     "重裝戰士"
    ]
   },
+  "柯布柯": {
+   "cost": 1,
+   "traits": [
+    "超流行",
+    "主唱"
+   ],
+   "unlock": [
+    "裝備1件道具的2星希格斯"
+   ]
+  },
+  "瑟菈紛": {
+   "cost": 2,
+   "traits": [
+    "獨立音樂"
+   ],
+   "unlock": [
+    "在階段2聯合徵召前重抽4次。"
+   ]
+  },
+  "提摩": {
+   "cost": 5,
+   "traits": [
+    "超流行",
+    "熱潮製造者"
+   ],
+   "unlock": [
+    "收集900超流行熱度。"
+   ]
+  },
+  "崔絲塔娜": {
+   "cost": 2,
+   "traits": [
+    "超流行",
+    "金曲製造機"
+   ],
+   "unlock": [
+    "啟動超流行特性並取得5次擊殺。"
+   ]
+  },
+  "蓋倫": {
+   "cost": 4,
+   "traits": [
+    "合成波",
+    "編舞者"
+   ]
+  },
   "賽特": {
    "cost": 1,
    "traits": [
@@ -241,52 +287,6 @@
     "殺戮者"
    ]
   },
-  "柯布柯": {
-   "cost": 1,
-   "traits": [
-    "超流行",
-    "主唱"
-   ],
-   "unlock": [
-    "裝備1件道具的2星希格斯"
-   ]
-  },
-  "瑟菈紛": {
-   "cost": 2,
-   "traits": [
-    "獨立音樂"
-   ],
-   "unlock": [
-    "在階段2聯合徵召前重抽4次。"
-   ]
-  },
-  "提摩": {
-   "cost": 5,
-   "traits": [
-    "超流行",
-    "熱潮製造者"
-   ],
-   "unlock": [
-    "收集900超流行熱度。"
-   ]
-  },
-  "崔絲塔娜": {
-   "cost": 2,
-   "traits": [
-    "超流行",
-    "金曲製造機"
-   ],
-   "unlock": [
-    "啟動超流行特性並取得5次擊殺。"
-   ]
-  },
-  "蓋倫": {
-   "cost": 4,
-   "traits": [
-    "合成波",
-    "編舞者"
-   ]
-  },
   "雷尼克頓": {
    "cost": 2,
    "traits": [
@@ -300,6 +300,45 @@
     "電子舞曲",
     "保鑣",
     "迅捷先鋒"
+   ]
+  },
+  "維爾戈": {
+   "cost": 3,
+   "traits": [
+    "殺五社",
+    "編舞者",
+    "殺戮者"
+   ]
+  },
+  "布蕾爾": {
+   "cost": 3,
+   "traits": [
+    "Ionic Spark",
+    "殺戮者"
+   ]
+  },
+  "阿姆姆": {
+   "cost": 3,
+   "traits": [
+    "情緒搖滾"
+   ]
+  },
+  "犽宿": {
+   "cost": 4,
+   "traits": [
+    "True Damage",
+    "殺戮者"
+   ],
+   "unlock": [
+    "解鎖等級：7",
+    "6位不重複星等的True Damage或殺戮者英雄。"
+   ]
+  },
+  "卡蜜兒": {
+   "cost": 2,
+   "traits": [
+    "搖滾樂",
+    "殺戮者"
    ]
   },
   "達瑞文": {
@@ -356,45 +395,6 @@
    "traits": [
     "電子舞曲",
     "重裝戰士"
-   ]
-  },
-  "維爾戈": {
-   "cost": 3,
-   "traits": [
-    "殺五社",
-    "編舞者",
-    "殺戮者"
-   ]
-  },
-  "布蕾爾": {
-   "cost": 3,
-   "traits": [
-    "Ionic Spark",
-    "殺戮者"
-   ]
-  },
-  "阿姆姆": {
-   "cost": 3,
-   "traits": [
-    "情緒搖滾"
-   ]
-  },
-  "犽宿": {
-   "cost": 4,
-   "traits": [
-    "True Damage",
-    "殺戮者"
-   ],
-   "unlock": [
-    "解鎖等級：7",
-    "6位不重複星等的True Damage或殺戮者英雄。"
-   ]
-  },
-  "卡蜜兒": {
-   "cost": 2,
-   "traits": [
-    "搖滾樂",
-    "殺戮者"
    ]
   },
   "姬亞娜": {
@@ -2757,6 +2757,21 @@
    "desc": "煉獄偶像的強度取決於我方搖滾樂英雄的星等。",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/rock.svg"
   },
+  "獨立音樂": {
+   "levels": [],
+   "desc": "戰鬥結束後，瑟菈紛會吸引新粉絲，讓你獲得一名隨機英雄。\n\n將一名英雄升至3星時，她會成為閃耀新星，技能也會升級，並提供特殊訂閱獎勵。\n\n將4名英雄升至3星後，她將成為超級巨星！",
+   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/indie.svg"
+  },
+  "熱潮製造者": {
+   "levels": [],
+   "desc": "超流行英雄每造成2500傷害或受到2500傷害，額外儲存一層超流行熱度。\n\n此戰鬥已儲存熱度：?",
+   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/hype-man.svg"
+  },
+  "合成波": {
+   "levels": [],
+   "desc": "生命低於35%時，獲得持續4秒的護盾，護盾量等同於本場戰鬥所受治療與護盾量的40%。",
+   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/synthwave.svg"
+  },
   "K/DA": {
    "levels": [
     {
@@ -2831,21 +2846,6 @@
    "desc": "我方隊伍獲得1魔力回復。不世之才獲得更多。",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/prodigy.svg"
   },
-  "獨立音樂": {
-   "levels": [],
-   "desc": "戰鬥結束後，瑟菈紛會吸引新粉絲，讓你獲得一名隨機英雄。\n\n將一名英雄升至3星時，她會成為閃耀新星，技能也會升級，並提供特殊訂閱獎勵。\n\n將4名英雄升至3星後，她將成為超級巨星！",
-   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/indie.svg"
-  },
-  "熱潮製造者": {
-   "levels": [],
-   "desc": "超流行英雄每造成2500傷害或受到2500傷害，額外儲存一層超流行熱度。\n\n此戰鬥已儲存熱度：?",
-   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/hype-man.svg"
-  },
-  "合成波": {
-   "levels": [],
-   "desc": "生命低於35%時，獲得持續4秒的護盾，護盾量等同於本場戰鬥所受治療與護盾量的40%。",
-   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/synthwave.svg"
-  },
   "電子舞曲": {
    "levels": [
     {
@@ -2855,6 +2855,25 @@
    ],
    "desc": "",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/edm.svg"
+  },
+  "情緒搖滾": {
+   "levels": [],
+   "desc": "戰鬥開始時，若阿姆姆沒有相鄰的友軍，獲得25/40/55雙防。",
+   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/emo.svg"
+  },
+  "True Damage": {
+   "levels": [
+    {
+     "count": 3,
+     "style": 2
+    },
+    {
+     "count": 5,
+     "style": 5
+    }
+   ],
+   "desc": "在A面，贏得玩家戰鬥可獲得閃光。在B面，輸了也能獲得閃光。\n\n每 4 回合，你可以選擇將閃光兌換成獎勵，或是繼續累積。",
+   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/true-damage.svg"
   },
   "IllBeats": {
    "levels": [
@@ -2891,25 +2910,6 @@
    ],
    "desc": "炫技射手的普攻和技能可彈射。每次彈射會造成相當於上次彈射一定比例的傷害。",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/trickshot.svg"
-  },
-  "True Damage": {
-   "levels": [
-    {
-     "count": 3,
-     "style": 2
-    },
-    {
-     "count": 5,
-     "style": 5
-    }
-   ],
-   "desc": "在A面，贏得玩家戰鬥可獲得閃光。在B面，輸了也能獲得閃光。\n\n每 4 回合，你可以選擇將閃光兌換成獎勵，或是繼續累積。",
-   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/true-damage.svg"
-  },
-  "情緒搖滾": {
-   "levels": [],
-   "desc": "戰鬥開始時，若阿姆姆沒有相鄰的友軍，獲得25/40/55雙防。",
-   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/emo.svg"
   },
   "叛徒": {
    "levels": [
