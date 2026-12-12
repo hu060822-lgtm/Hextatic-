@@ -12,7 +12,7 @@ const BASES = isExtension || desktop ? [REMOTE, './data/'] : ['./data/', REMOTE]
 const CACHE_KEY = 'hextatic-data';
 const AUTO_RELOAD_MS = 60 * 60 * 1000; // 開著的時候每小時重新檢查一次
 const FILES = ['meta', 'comps', 'builds', 'items', 'augments', 'icons'];
-const OPTIONAL = ['details']; // 舊資料沒有這個檔案時不影響使用
+const OPTIONAL = ['details', 'elite']; // 舊資料沒有這個檔案時不影響使用
 const TYPE_LABEL = { component: '散件', synergy: '羈絆道具' };
 
 const store = {
@@ -302,8 +302,9 @@ const views = {
       const list = state.data.comps.filter((c) => (f === 'all' || c.tier === f)
         && match(q, c.name, c.units, c.carries.map((x) => x.items)))
         .sort((a, b) => (b.name === state.pinned) - (a.name === state.pinned));
-      if (!list.length) return empty('找不到符合的陣容', '試試其他關鍵字或評級。');
-      return list.map((c) => compCard(c)).join('');
+      const elite = eliteSection(q);
+      if (!list.length && !elite) return empty('找不到符合的陣容', '試試其他關鍵字或評級。');
+      return list.map((c) => compCard(c)).join('') + elite;
     },
   },
 
@@ -331,7 +332,9 @@ const views = {
             <button class="pin-btn" type="button" data-pin="${esc(c.name)}" aria-pressed="${pinned}" title="${pinned ? '取消釘選' : '釘選這個陣容（精簡模式會顯示它）'}" aria-label="釘選陣容">
               <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M16 9V4h1V2H7v2h1v5l-2 2v2h5.2v7h1.6v-7H18v-2l-2-2z"/></svg>${pinned ? '已釘選' : ''}</button>
             <span class="rank">${esc(String(c.rank ?? '').padStart(2, '0'))}</span></div>
-          <div class="stats">
+          ${c.elite ? `<div class="elite-tag" title="菁英推薦也收錄了這個陣容：${esc(c.elite.title)}">★ 菁英推薦 ${esc(c.elite.tier || '')}${c.elite.opMark ? '・OP' : ''}</div>` : ''}
+          <div class="stats${c.opTier || c.score != null ? ' stats5' : ''}">
+            ${c.opTier || c.score != null ? `<span title="OP.GG 綜合評級與分數（綜合平均名次、前四率、吃雞率與選擇率）">OP 評級<b>${c.opTier ? `<i class="op-tier tier-${esc(c.opTier)}">${esc(c.opTier)}</i>` : ''}${c.score != null ? esc(c.score.toFixed(2)) : ''}</b></span>` : ''}
             <span>AVG 平均名次<b>${esc(c.avgPlace ?? '–')}</b></span>
             <span>TOP4 前四<b>${pct(c.top4)}</b></span>
             <span>WIN 吃雞<b>${pct(c.winRate)}</b></span>
@@ -342,6 +345,8 @@ const views = {
           ${c.carries.length ? `<div class="carries">${c.carries.map((x) => `
             <div class="carry-row"><span class="who">${esc(x.unit)}</span><div class="items">${x.items.map(itemHtml).join('')}</div></div>`).join('')}
           </div>` : ''}
+          ${c.board || c.lineup ? `<button type="button" class="evo-btn" data-setup="${esc(c.name)}" aria-expanded="${state.open.has(`setup:${c.name}`)}">${state.open.has(`setup:${c.name}`) ? '▾ 收起站位與出裝' : '▸ 推薦站位與完整出裝'}</button>
+          ${state.open.has(`setup:${c.name}`) ? setupHtml(c) : ''}` : ''}
           ${unlockNotes(c.units)}
           ${hasTraitData() ? `<button type="button" class="evo-btn" data-evo="${esc(c.name)}" aria-expanded="${state.open.has(c.name)}">${state.open.has(c.name) ? '▾ 收起過渡陣容' : '▸ 過渡陣容與解鎖路線'}</button>
           ${state.open.has(c.name) ? evolutionHtml(c.units) : ''}` : ''}
@@ -400,6 +405,65 @@ const views = {
 };
 
 const compCard = (c) => views._compRender.render(c);
+
+// ---------- 推薦站位與完整出裝 ----------
+
+const STARS = (n) => (n > 1 ? `<span class="stars s${n}">${'★'.repeat(Math.min(n, 4))}</span>` : '');
+const ROLE = { carry: '主力', tank: '坦克' };
+
+/** 六角棋盤：y=4 最前排（畫在最上面），y=1 最後排；偶數排往右錯開半格 */
+function hexBoard(board, lineup = []) {
+  const byPos = new Map(board.units.map((u) => [`${u.x},${u.y}`, u]));
+  const info = new Map(lineup.map((u) => [u.name, u]));
+  const rows = [4, 3, 2, 1].map((y, r) => `<div class="hex-row${r % 2 ? ' shift' : ''}">${[1, 2, 3, 4, 5, 6, 7].map((x) => {
+    const u = byPos.get(`${x},${y}`);
+    if (!u) return '<div class="hex blank"></div>';
+    const d = info.get(u.name);
+    const src = champIcon(u.name);
+    const cost = champCost(u.name);
+    return `<div class="hex${cost ? ` c${Math.min(cost, 6)}` : ''}${d?.role === 'carry' ? ' carry' : ''}" title="${esc(u.name)}${d?.items?.length ? `：${esc(d.items.join('、'))}` : ''}">
+      ${src ? `<img src="${esc(src)}" alt="" loading="lazy" data-ph="${esc(u.name[0])}">` : `<div class="ph">${esc(u.name[0])}</div>`}
+      ${d ? STARS(d.star) : ''}
+      ${d?.items?.length ? `<span class="hex-items">${d.items.map((i) => (itemIcon(i) ? `<img src="${esc(itemIcon(i))}" alt="${esc(i)}" loading="lazy">` : '')).join('')}</span>` : ''}
+    </div>`;
+  }).join('')}</div>`).join('');
+  return `<div class="board" aria-label="推薦站位"><div class="board-front">▲ 前排（面對敵人）</div>${rows}</div>`;
+}
+
+function setupHtml(c) {
+  const lineup = c.lineup || [];
+  const withItems = lineup.filter((u) => u.items.length);
+  const others = lineup.filter((u) => !u.items.length);
+  return `<div class="setup">
+    ${c.board ? `<h4 class="setup-title">// 推薦站位（${esc(c.board.level)} 人口）</h4>${hexBoard(c.board, lineup)}` : ''}
+    ${lineup.length ? `<h4 class="setup-title">// 完整出裝${c.level ? `・${esc(c.level)} 級成形` : ''}${c.reroll ? '・重抽陣容' : ''}</h4>
+    <div class="lineup">${withItems.map((u) => `
+      <div class="lineup-row">${unitHtml(u.name, u.role === 'carry')}
+        <div class="lineup-info"><div class="lineup-name">${esc(u.name)} ${STARS(u.star)}${ROLE[u.role] ? `<span class="tag">${ROLE[u.role]}</span>` : ''}</div>
+        <div class="items">${u.items.map(itemHtml).join('')}</div></div>
+      </div>`).join('')}
+    </div>
+    ${others.length ? `<p class="hint lineup-others">不需裝備：${others.map((u) => `${esc(u.name)}${u.star > 1 ? ` ${'★'.repeat(u.star)}` : ''}`).join('、')}</p>` : ''}` : ''}
+  </div>`;
+}
+
+// ---------- 菁英推薦（OP.GG 統計以外的陣容） ----------
+
+function eliteSection(q) {
+  const f = state.filters.comps;
+  const list = (Array.isArray(state.data.elite) ? state.data.elite : [])
+    .filter((e) => (f === 'all' || e.tier === f) && match(q, e.title, e.carry?.name, e.coreItems));
+  if (!list.length) return '';
+  return `<h3 class="sec-title">// 菁英推薦：高牌階玩家整理的其他陣容（已濾掉和上面重複的）</h3>
+  ${list.map((e) => `<article class="card t-${esc(e.tier || 'C')} elite-card">
+    <div class="card-head">${tierBadge(e.tier || '–')}<h2>${esc(e.title)}</h2>${e.opMark ? '<span class="tag hot">OP</span>' : ''}</div>
+    <div class="elite-body">${e.carry?.name ? unitHtml(e.carry.name, true) : ''}
+      <div><div class="lineup-name">主力 ${esc(e.carry?.name || '')}${e.reroll ? '<span class="tag">重抽</span>' : ''}${e.damage ? `<span class="tag">${esc(e.damage)}</span>` : ''}</div>
+      ${e.coreItems.length ? `<div class="items">${e.coreItems.map(itemHtml).join('')}</div>` : ''}</div>
+    </div>
+    ${e.carry?.name && state.data.details?.champions?.[e.carry.name]?.traits?.length ? `<button type="button" class="evo-btn" data-elite-lab="${esc(e.carry.name)}">▶ 用實驗室排出以 ${esc(e.carry.name)} 為核心的完整陣容</button>` : ''}
+  </article>`).join('')}`;
+}
 const findComp = (name) => state.data.comps.find((c) => c.name === name);
 
 // ---------- 精簡模式：只顯示釘選的陣容 ----------
@@ -620,6 +684,19 @@ $('#view').addEventListener('click', (e) => {
   } else if (t.hasAttribute('data-forge-clear')) {
     state.forge = [];
     store.set('forge', state.forge);
+  } else if (t.dataset.setup != null) {
+    const k = `setup:${t.dataset.setup}`;
+    if (state.open.has(k)) state.open.delete(k); else state.open.add(k);
+  } else if (t.dataset.eliteLab != null) {
+    state.lab.anchors = [t.dataset.eliteLab];
+    store.set('lab', state.lab);
+    state.tab = 'lab';
+    store.set('tab', state.tab);
+    state.labResults = null;
+    window.scrollTo(0, 0);
+    render();
+    runLab().then(render);
+    return;
   } else if (t.dataset.forgeOpen != null) {
     const k = `forge:${t.dataset.forgeOpen}`;
     if (state.open.has(k)) state.open.delete(k); else state.open.add(k);

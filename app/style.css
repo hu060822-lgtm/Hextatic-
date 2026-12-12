@@ -529,3 +529,40 @@ body.compact .meta { display: none; }
   font: 600 13px var(--mono, monospace); padding: 8px 14px; z-index: 50; transition: opacity .2s, transform .2s; max-width: calc(100% - 32px); }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+
+/* OP 評級 */
+.stats.stats5 { grid-template-columns: repeat(5, 1fr); }
+.stats .op-tier { font-style: normal; display: inline-block; min-width: 1.4em; margin-right: 4px; padding: 0 3px; color: #07060d; text-align: center; font-size: 12px; line-height: 1.4; }
+.elite-tag { display: inline-block; margin: 6px 0 0; padding: 1px 8px; font: 700 11px var(--mono); color: var(--neon-y); border: 1px solid var(--neon-y); }
+.tag.hot { color: #07060d; background: var(--neon-m); border-color: var(--neon-m); }
+
+/* 推薦站位：六角棋盤 */
+.setup { margin: 8px 0 4px; }
+.setup-title { margin: 10px 0 6px; font: 700 12px var(--mono); color: var(--neon-c); letter-spacing: .06em; }
+.board { box-sizing: border-box; overflow: hidden; padding: 6px 4px 8px; background: rgba(0, 240, 255, .04); border: 1px solid var(--line); }
+.board-front { font: 10px var(--mono); color: var(--muted); text-align: center; margin-bottom: 4px; }
+.hex-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; width: calc(100% * 7 / 7.5); margin-bottom: -3.2%; }
+.hex-row:last-child { margin-bottom: 0; }
+.hex-row.shift { margin-left: calc(100% * .5 / 7.5); }
+.hex { position: relative; aspect-ratio: 1 / 1.12; min-height: 0; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--line); display: grid; place-items: center; }
+.hex.blank { background: rgba(138, 134, 179, .14); }
+.hex > img, .hex > .ph { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: cover; clip-path: inherit; }
+.hex .ph { display: grid; place-items: center; background: #1a1830; color: var(--text); font-weight: 700; }
+.hex.c1 { background: #8a8a8a; } .hex.c2 { background: #2fbf71; } .hex.c3 { background: #2f86ff; } .hex.c4 { background: #b84dff; } .hex.c5 { background: #ffb400; } .hex.c6 { background: #ff2a6d; }
+.hex.carry { filter: drop-shadow(0 0 4px var(--neon-y)); }
+.hex .stars { position: absolute; top: 6%; left: 0; right: 0; text-align: center; font-size: 8px; line-height: 1; color: var(--neon-y); text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.hex .stars.s3 { color: #ffd23f; }
+.hex-items { position: absolute; bottom: 10%; left: 0; right: 0; display: flex; justify-content: center; gap: 1px; }
+.hex-items img { width: 26%; height: auto; aspect-ratio: 1; clip-path: none; border: 1px solid #000; }
+
+/* 完整出裝 */
+.lineup { display: grid; gap: 6px; }
+.lineup-row { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; }
+.lineup-row .unit span { display: none; }
+.lineup-name { font-weight: 700; font-size: 13px; margin-bottom: 2px; }
+.lineup-name .stars { color: var(--neon-y); font-size: 11px; margin-left: 2px; }
+.lineup-name .tag { margin-left: 6px; }
+.lineup-others { margin-top: 6px; }
+
+/* 菁英推薦 */
+.elite-body { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; margin: 8px 0; }

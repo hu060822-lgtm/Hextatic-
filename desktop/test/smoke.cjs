@@ -78,6 +78,23 @@ const check = (name, ok, extra = '') => { results.push({ name, ok }); console.lo
     }
   } else check('過渡陣容按鈕', false, '沒有羈絆資料');
 
+  // 推薦站位與完整出裝、菁英推薦
+  await win.click('[data-tab=comps]');
+  await win.waitForTimeout(500);
+  const setupBtn = win.locator('[data-setup]').first();
+  if (await setupBtn.count()) {
+    await setupBtn.click();
+    await win.waitForTimeout(400);
+    const hexes = await win.locator('.board .hex:not(.blank)').count();
+    const rows = await win.locator('.lineup-row').count();
+    check('推薦站位與完整出裝', hexes >= 4 || rows >= 2, `站位 ${hexes} 隻、出裝 ${rows} 位`);
+    await win.locator('article.card:has(.setup)').first().screenshot({ path: path.join(outDir, '15-setup.png') });
+    await win.locator('[data-setup]').first().click();
+  } else check('推薦站位與完整出裝', false, '資料裡沒有站位／出裝');
+  check('OP 評級', (await win.locator('.op-tier').count()) > 0, `${await win.locator('.op-tier').count()} 個陣容`);
+  const eliteN = await win.locator('.elite-card').count();
+  check('菁英推薦', eliteN > 0, `${eliteN} 個（已去重）`);
+
   // 新功能：陣容實驗室
   await win.click('[data-tab=lab]');
   await win.waitForTimeout(500);

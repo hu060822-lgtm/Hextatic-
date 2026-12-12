@@ -164,3 +164,30 @@ test('英雄頁英雄清單：補上 7 費英雄的羈絆', async () => {
   assert.deepEqual(details.traits.男團.levels, []);
   assert.equal(details.traits.編舞者.levels.length, 1);
 });
+
+test('陣容頁 payload：OP 評級、完整出裝；詳細頁站位；菁英推薦去重', async () => {
+  const H = await import('../lib/opgg-html.mjs');
+  const { dedupeElite } = await import('../fetch-data.mjs');
+  const wrap = (o) => `<script>self.__next_f.push([1,"${JSON.stringify(o).replace(/"/g, '\\"')}"])</script>`;
+  const tables = { champions: [{ name: '艾希' }, { name: '安妮' }], items: [{ name: '無盡之刃' }, { name: '皇冠守衛' }], traits: [] };
+  const list = wrap({ tables, value: { comps: [{ id: 'abc', name: '重裝戰士 艾希', integratedTier: { tier: 'A', rank: 4 }, stats: { score: 3.87, top2Rate: 0.2773 }, level: 8, isReroll: true, units: [{ champion: 0, items: [0], star: 3, role: 'carry', isCore: true }, { champion: 1, items: [1], star: 2, role: 'tank' }] }] } });
+  const ex = H.compExtras(H.extractPayload(list, (v) => Array.isArray(v.comps)));
+  assert.equal(ex['重裝戰士 艾希'].opTier, 'A');
+  assert.equal(ex['重裝戰士 艾希'].top2, 27.7);
+  assert.deepEqual(ex['重裝戰士 艾希'].units[1], { name: '安妮', star: 2, role: 'tank', core: false, items: ['皇冠守衛'] });
+  const cell = (champion, x, y) => ({ champion, items: [], cell: { x, y } });
+  const detail = wrap({ tables, value: { comp: { level: 2, units: [{ champion: 0 }, { champion: 1 }] }, buildUp: [
+    { level: 2, play: 10, units: [cell(0, 1, 1), cell(1, 4, 4)] },
+    { level: 2, play: 99, units: [cell(0, 2, 2)] },
+  ] } });
+  const b = H.extractBoard(detail);
+  assert.deepEqual(b.units, [{ name: '艾希', x: 1, y: 1 }, { name: '安妮', x: 4, y: 4 }]);
+  const comps = [{ name: '重裝戰士 艾希', carries: [{ unit: '艾希', items: ['無盡之刃', '最後耳語', '死神之刃'] }] }];
+  const elite = dedupeElite([
+    { id: 1, title: '艾希主C', carry: { name: '艾希' }, coreItems: ['無盡之刃', '死神之刃'] },
+    { id: 2, title: '汎', carry: { name: '汎' }, coreItems: [] },
+    { id: 2, title: '汎', carry: { name: '汎' }, coreItems: [] },
+  ], comps);
+  assert.deepEqual(elite.map((e) => e.id), [2]);
+  assert.equal(comps[0].elite.title, '艾希主C');
+});
