@@ -219,12 +219,15 @@ export function enrichFromTables(tables, icons, details) {
   const traits = Array.isArray(tables.traits) ? tables.traits : [];
   for (const t of traits) {
     if (!t?.name) continue;
+    const levels = (Array.isArray(t.levels) ? t.levels : Object.values(t.levels || {}))
+      .filter((l) => l && Number.isFinite(l.count) && l.count > 0)
+      .map((l) => ({ count: l.count, style: Number(l.style) || 0 }));
+    const prev = details.traits[t.name];
+    // 同一個羈絆可能出現不只一次，保留有門檻資料的那筆
     details.traits[t.name] = {
-      levels: (Array.isArray(t.levels) ? t.levels : Object.values(t.levels || {}))
-        .filter((l) => l && Number.isFinite(l.count) && l.count > 0)
-        .map((l) => ({ count: l.count, style: Number(l.style) || 0 })),
-      desc: cleanDescription(t.description),
-      image: t.imageUrl || null,
+      levels: levels.length ? levels : prev?.levels || [],
+      desc: prev?.desc || cleanDescription(t.description),
+      image: prev?.image || t.imageUrl || null,
     };
   }
   for (const c of tables.champions || []) {
@@ -409,7 +412,7 @@ async function run({ dry }) {
   const units = new Set(comps.flatMap((c) => c.units));
   const itemNames = new Set([...items.map((i) => i.name), ...comps.flatMap((c) => c.carries.flatMap((x) => x.items))]);
   const hit = (set, map) => `${[...set].filter((n) => map[n]).length}/${set.size}`;
-  console.log(`羈絆 ${Object.keys(details.traits).length}、有羈絆資料的英雄 ${Object.values(details.champions).filter((c) => c.traits).length}、需解鎖英雄 ${Object.values(details.champions).filter((c) => c.unlock).length}、合成配方 ${Object.values(details.items).filter((i) => i.from).length}`);
+  console.log(`羈絆 ${Object.keys(details.traits).length}（有門檻 ${Object.values(details.traits).filter((t) => t.levels.length).length}）、有羈絆資料的英雄 ${Object.values(details.champions).filter((c) => c.traits).length}、需解鎖英雄 ${Object.values(details.champions).filter((c) => c.unlock).length}、合成配方 ${Object.values(details.items).filter((i) => i.from).length}`);
   console.log(`OP.GG 圖片：英雄 ${Object.keys(opggAssets.champions).length}、裝備 ${Object.keys(opggAssets.items).length}、海克斯 ${Object.keys(opggAssets.augments).length}`);
   console.log(`圖示對應：英雄 ${hit(units, icons.champions)}、裝備 ${hit(itemNames, icons.items)}、海克斯 ${hit(new Set(augments.map((a) => a.name)), icons.items)}`);
   console.log('範例：', JSON.stringify({ comp: comps[0], augment: augments[0], item: items[0] }).slice(0, 900));
