@@ -15,7 +15,7 @@ import {
   parseTables, parseTitle, parsePatch, parseSet, num, columnIndex,
   parseCarryItems, splitList,
 } from './lib/markdown.mjs';
-import { extractAssets, mergeAssets, extractTables, cleanDescription, unescapePayload } from './lib/opgg-html.mjs';
+import { extractAssets, mergeAssets, extractTables, cleanDescription, extractChampionList } from './lib/opgg-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.join(ROOT, 'app', 'data');
@@ -194,6 +194,7 @@ export function buildChampionBuilds(comps) {
 
 async function fetchOpggAssets() {
   const list = [];
+  let assetsChampList = null; // 英雄頁的英雄清單（含羈絆名稱）
   const tablesList = []; // 每一頁的 tables 各自獨立（羈絆編號只在同一頁內有效）
   for (const page of [...Object.values(PAGES), ...EXTRA_PAGES]) {
     const url = `https://op.gg/${LOCALE}/${page.replace(/\.md$/, '')}`;
@@ -201,14 +202,8 @@ async function fetchOpggAssets() {
       const html = await fetchText(url, { retries: 2, accept: 'text/html,application/xhtml+xml' });
       list.push(extractAssets(html));
       const t = extractTables(html);
-      if (process.env.DEBUG_PAGES && EXTRA_PAGES.includes(page)) {
-        const u = unescapePayload(html);
-        for (const name of ['銳空', '巴龍納什']) {
-          const i = u.indexOf(`"${name}"`);
-          console.log(`DEBUG ${page} ${name} @${i}: ${i >= 0 ? u.slice(Math.max(0, i - 300), i + 500).replace(/\s+/g, ' ') : '-'}`);
-        }
-        console.log(`DEBUG ${page} keys: ${[...new Set([...u.matchAll(/"([a-zA-Z]+)":\[\{/g)].map((m) => m[1]))].slice(0, 40).join(',')}`);
-      }
+      const champList = extractChampionList(html);
+      if (champList.length > (assetsChampList?.length || 0)) assetsChampList = champList;
       if (t?.champions?.length) {
         tablesList.push(t);
         console.log(`${page}：tables 英雄 ${t.champions.length}、羈絆 ${t.traits?.length || 0}、裝備 ${t.items?.length || 0}`);
@@ -220,6 +215,8 @@ async function fetchOpggAssets() {
   }
   const assets = mergeAssets(...list);
   assets.tables = tablesList;
+  assets.champList = assetsChampList || [];
+  if (assetsChampList) console.log(`英雄頁：${assetsChampList.length} 位英雄`);
   return assets;
 }
 
@@ -315,6 +312,27 @@ async function fetchIcons() {
     console.warn(`⚠ 無法取得 Community Dragon 圖示：${e.message}`);
     return { sets: [], full: [], items: {} };
   }
+}
+
+/**
+ * 用 OP.GG 英雄頁的英雄清單補上羈絆（tables 裡沒有的英雄，例如 7 費英雄）。
+ * 專屬羈絆（UniqueTrait）不在羈絆清單時新增為「上場就啟動」的羈絆。
+ */
+export function fillFromChampList(list, details) {
+  const filled = [];
+  for (const c of list || []) {
+    const d = details.champions[c.name];
+    if (!d || d.traits?.length) continue;
+    const names = c.traits.map((t) => t.name);
+    for (const t of c.traits) {
+      if (!details.traits[t.name]) details.traits[t.name] = { levels: [], desc: '', image: t.image || null };
+    }
+    d.traits = names;
+    if (!d.cost && c.cost) d.cost = c.cost;
+    if (!d.unlock && c.unlock) d.unlock = c.unlock.map(cleanDescription);
+    filled.push(`${c.name}（${names.join('/')}）`);
+  }
+  if (filled.length) console.log(`從 OP.GG 英雄頁補上羈絆：${filled.join('、')}`);
 }
 
 /**
@@ -426,6 +444,7 @@ async function run({ dry }) {
   // 有羈絆資料最多的頁面先處理，其他頁補上缺的英雄
   const tablesList = [...(opggAssets.tables || [])].sort((a, b) => (b.traits?.length || 0) - (a.traits?.length || 0));
   for (const t of tablesList) enrichFromTables(t, icons, details);
+  fillFromChampList(opggAssets.champList, details);
   fillFromCdragon(rawIcons.full, details);
   const noTraits = Object.entries(details.champions).filter(([, c]) => !c.traits?.length).map(([n]) => n);
   if (noTraits.length) {
