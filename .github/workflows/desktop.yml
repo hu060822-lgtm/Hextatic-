@@ -1,0 +1,83 @@
+name: 打包桌面版 (.exe)
+
+on:
+  pull_request:
+    paths: ['desktop/**', 'app/**', 'scripts/**', '.github/workflows/desktop.yml']
+  push:
+    branches: [main]
+    paths: ['desktop/**', 'app/*.*', 'app/icons/**', '.github/workflows/desktop.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: 抓取最新攻略資料（內建一份，離線也能用）
+        run: node scripts/fetch-data.mjs
+        continue-on-error: true
+
+      - name: 打包 Windows 安裝檔與免安裝版
+        working-directory: desktop
+        run: |
+          npm ci
+          npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: 靜默安裝並確認安裝結果
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem desktop/dist/Hextatic-Setup-*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Hextatic*.exe' | Where-Object { $_.Name -notmatch 'Uninstall' } | Select-Object -First 1
+          if (-not $exe) { Write-Error '找不到安裝後的程式'; exit 1 }
+          Write-Host "✅ 已安裝：$($exe.FullName)"
+          "HEXTATIC_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Windows 實機測試（啟動安裝好的 .exe）
+        working-directory: desktop
+        run: |
+          npm install --no-save playwright-core@1
+          node test/smoke.cjs "$env:HEXTATIC_EXE" shots
+        shell: pwsh
+
+      - name: 輸出測試截圖（文字格式，供預覽）
+        if: always()
+        shell: pwsh
+        working-directory: desktop
+        run: |
+          Get-ChildItem shots/*.png -ErrorAction SilentlyContinue | ForEach-Object {
+            Write-Host ("SHOT:" + $_.Name + ":" + [Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName)))
+          }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Hextatic-windows
+          path: |
+            desktop/dist/*.exe
+            desktop/shots/*.png
+
+      # main 分支更新時：如果 desktop/package.json 的版本號還沒發佈過，就發佈新版到 Releases，
+      # 已安裝的使用者會透過自動更新收到（只有安裝版會自動更新）
+      - name: 發佈新版本到 Releases
+        if: github.event_name != 'pull_request'
+        shell: pwsh
+        working-directory: desktop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $exists = gh api "repos/${{ github.repository }}/releases/tags/v$version" 2>$null
+          if ($LASTEXITCODE -eq 0) { Write-Host "v$version 已經發佈過，略過（要發新版請改 desktop/package.json 的 version）"; exit 0 }
+          npm run release

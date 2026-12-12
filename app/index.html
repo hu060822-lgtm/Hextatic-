@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hextatic 聯盟戰棋攻略</title>
+  <link rel="icon" href="icons/icon-48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon-48.png" alt="" width="28" height="28">
+      <div>
+        <h1>Hextatic<span class="slash">//</span><span class="zh">戰棋攻略</span></h1>
+        <p class="meta" id="meta">載入中…</p>
+      </div>
+    </div>
+    <div class="actions">
+    <div class="desk" id="desk" hidden></div>
+    <button class="icon-btn" id="compact" type="button" title="精簡模式：只顯示釘選的陣容" aria-label="精簡模式" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M4 4h16v4H4zm0 6h10v4H4zm0 6h7v4H4z"/></svg>
+    </button>
+    <button class="icon-btn" id="refresh" type="button" title="重新載入資料" aria-label="重新載入資料">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+    </button>
+    </div>
+  </header>
+  <div class="ghost-hint" role="status">滑鼠穿透中：按 Ctrl+Shift+X 解除</div>
+
+  <div class="update-bar" id="update" hidden role="status"></div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="comps" aria-selected="true">陣容</button>
+    <button role="tab" data-tab="lab" aria-selected="false">實驗室</button>
+    <button role="tab" data-tab="forge" aria-selected="false">散件</button>
+    <button role="tab" data-tab="heroes" aria-selected="false">英雄</button>
+    <button role="tab" data-tab="items" aria-selected="false">裝備</button>
+    <button role="tab" data-tab="augments" aria-selected="false">海克斯</button>
+  </nav>
+
+  <div class="toolbar">
+    <label class="search">
+      <span class="sr-only">搜尋</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      <input id="q" type="search" placeholder="搜尋英雄、裝備、海克斯_" autocomplete="off">
+    </label>
+    <div class="filters" id="filters"></div>
+  </div>
+
+  <main id="view" aria-live="polite"></main>
+
+  <footer class="foot">
+    DATA SRC <a id="source" href="https://op.gg/zh-tw/tft/meta-trends/comps" target="_blank" rel="noopener">OP.GG</a>
+    · 改版即更新／每 3 天同步 · 非 Riot Games 官方產品
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

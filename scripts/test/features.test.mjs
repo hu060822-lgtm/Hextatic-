@@ -1,0 +1,117 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { recipesOf, componentsOf, craftableNow, recommendComps, heroIndex } from '../../app/features.js';
+
+const details = {
+  champions: { 艾希: { cost: 2 }, 安妮: { cost: 1 } },
+  items: {
+    無盡之刃: { from: ['暴風大劍', '拳套'] },
+    死神之刃: { from: ['暴風大劍', '暴風大劍'] },
+    珠光護手: { from: ['無用大棒', '拳套'] },
+    暴風大劍: { desc: '散件' },
+  },
+};
+const comps = [
+  { name: 'A 陣容', tier: 'S', avgPlace: 4.2, rank: 1, units: ['艾希', '安妮'], carries: [{ unit: '艾希', items: ['無盡之刃', '死神之刃'] }] },
+  { name: 'B 陣容', tier: 'A', avgPlace: 4.5, rank: 2, units: ['安妮'], carries: [{ unit: '安妮', items: ['珠光護手'] }] },
+];
+
+test('合成表與散件', () => {
+  const r = recipesOf(details);
+  assert.equal(Object.keys(r).length, 3);
+  assert.deepEqual(componentsOf(r).slice(0, 2).sort(), ['拳套', '暴風大劍'].sort());
+});
+
+test('現在能合的裝備（同一散件需要兩個時要真的有兩個）', () => {
+  const r = recipesOf(details);
+  assert.deepEqual(craftableNow(['暴風大劍', '拳套'], r).map((x) => x.name), ['無盡之刃']);
+  assert.ok(craftableNow(['暴風大劍', '暴風大劍'], r).some((x) => x.name === '死神之刃'));
+  const sorted = craftableNow(['暴風大劍', '拳套', '無用大棒'], r, [{ name: '珠光護手', avgPlace: 3.9 }, { name: '無盡之刃', avgPlace: 4.1 }]);
+  assert.equal(sorted[0].name, '珠光護手');
+});
+
+test('推薦陣容依可合件數排序，散件不重複使用', () => {
+  const r = recipesOf(details);
+  const rec = recommendComps(['暴風大劍', '拳套', '暴風大劍'], comps, r);
+  assert.equal(rec[0].comp.name, 'A 陣容');
+  assert.equal(rec[0].made.length, 1); // 3 個散件只夠合一件（無盡之刃用掉 1 大劍 + 拳套，剩 1 大劍不夠死神之刃）
+  assert.equal(rec[0].half.length, 1);
+  assert.deepEqual(recommendComps([], comps, r), []);
+});
+
+test('英雄索引', () => {
+  const h = heroIndex(comps, [{ unit: '艾希', builds: [{ items: ['無盡之刃'] }] }], details);
+  assert.equal(h[0].name, '安妮'); // 1 費在前
+  const ashe = h.find((x) => x.name === '艾希');
+  assert.equal(ashe.cost, 2);
+  assert.equal(ashe.carryIn, 1);
+  assert.equal(ashe.builds.length, 1);
+  assert.equal(h.find((x) => x.name === '安妮').comps.length, 2);
+});
+
+import { activeTraits, searchBoards, transitions, unitStrength, closestComp } from '../../app/features.js';
+
+// 小型測試資料：A 羈絆 2/4、B 羈絆 2/4、C 羈絆 3
+const champs = {
+  a1: { cost: 1, traits: ['A'] }, a2: { cost: 1, traits: ['A', 'C'] }, a3: { cost: 2, traits: ['A'] }, a4: { cost: 4, traits: ['A', 'B'] },
+  b1: { cost: 1, traits: ['B'] }, b2: { cost: 2, traits: ['B', 'C'] }, b3: { cost: 3, traits: ['B'] },
+  c1: { cost: 3, traits: ['C'] }, x1: { cost: 5, traits: ['X'], unlock: ['條件'] }, solo: { cost: 1, traits: ['Z'] },
+};
+const traits = {
+  A: { levels: [{ count: 2, style: 1 }, { count: 4, style: 3 }] },
+  B: { levels: [{ count: 2, style: 1 }, { count: 4, style: 3 }] },
+  C: { levels: [{ count: 3, style: 2 }] },
+  X: { levels: [{ count: 1, style: 4 }] },
+  Z: { levels: [{ count: 3, style: 1 }] },
+};
+
+test('羈絆計算', () => {
+  const t = activeTraits(['a1', 'a2', 'a3', 'a4', 'b1'], champs, traits);
+  const A = t.find((x) => x.name === 'A');
+  assert.equal(A.count, 4);
+  assert.equal(A.active.count, 4);
+  assert.equal(t.find((x) => x.name === 'B').active.count, 2);
+  assert.equal(activeTraits(['a1', 'b1'], champs, traits).find((x) => x.name === 'A').active, null);
+});
+
+test('排列組合找出羈絆完整的陣容，且預設不用需解鎖英雄', () => {
+  const [best] = searchBoards({ size: 6, champs, traits, results: 3 });
+  const t = activeTraits(best.units, champs, traits);
+  assert.ok(t.filter((x) => x.active).length >= 2, best.units.join(','));
+  assert.ok(!best.units.includes('x1'));
+  assert.ok(!best.units.includes('solo'));
+  const withAnchor = searchBoards({ size: 5, champs, traits, anchors: ['x1'], allowUnlock: true });
+  assert.ok(withAnchor[0].units.includes('x1'));
+});
+
+test('過渡陣容遵守費用上限並保留大成英雄', () => {
+  const final = ['a1', 'a2', 'a3', 'a4', 'b2', 'c1', 'b3', 'b1'];
+  const tr = transitions(final, { champs, traits, steps: [4, 6] });
+  assert.equal(tr.length, 3);
+  assert.equal(tr[0].size, 4);
+  assert.ok(tr[0].units.every((u) => champs[u].cost <= 2));
+  assert.ok(tr[0].keep.length >= 3);
+  assert.deepEqual(tr.at(-1).units, final);
+});
+
+test('英雄強度與相似陣容', () => {
+  const comps = [{ units: ['a1', 'a2'], carries: [{ unit: 'a1', items: [] }], avgPlace: 4.0, games: 1000 }];
+  const s = unitStrength(comps);
+  assert.ok(s.a1 > s.a2);
+  assert.equal(closestComp(['a1', 'b1'], comps).overlap, 1);
+});
+
+test('沒有門檻的英雄專屬羈絆視為啟動', () => {
+  const t = activeTraits(['u'], { u: { traits: ['專屬'] } }, { 專屬: { levels: [] } });
+  assert.equal(t[0].unique, true);
+  assert.ok(t[0].active);
+});
+
+test('自創陣容：以不同羈絆為核心，結果彼此不同', async () => {
+  const { generateComps } = await import('../../app/features.js');
+  const r = generateComps({ size: 5, champs, traits, results: 4 });
+  assert.ok(r.length >= 1);
+  assert.ok(r.every((x) => x.core && x.units.length === 5));
+  for (let i = 1; i < r.length; i++) assert.ok(r[i].units.filter((u) => !r[0].units.includes(u)).length >= 3);
+  assert.ok(r.every((x) => !x.units.includes('x1'))); // 預設不用需解鎖英雄
+});
