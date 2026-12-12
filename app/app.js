@@ -435,7 +435,7 @@ function heroDetail(name) {
     </div>` : '<p class="hint">這位英雄在熱門陣容中通常不帶主力裝備。</p>'}
   </article>
   <h3 class="sec-title">// 出現的陣容</h3>
-  ${comps.length ? comps.map((c) => compCard(findComp(c.name))).join('') : '<p class="hint">目前的熱門陣容裡沒有這位英雄。可以到「實驗室」指定他，產生以他為核心的陣容。</p>'}`;
+  ${comps.length ? comps.map((c) => compCard(findComp(c.name))).join('') : '<p class="hint">目前的熱門陣容裡沒有這位英雄。可以到「實驗室」指定這位英雄，產生以這位英雄為核心的陣容。</p>'}`;
 }
 
 function chips(key, options) {
