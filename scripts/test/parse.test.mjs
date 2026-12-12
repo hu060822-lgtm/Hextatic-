@@ -1,0 +1,87 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { splitItems, parseCarryItems, parsePatch, parseSet } from '../lib/markdown.mjs';
+import { buildComps, buildAugments, buildItems, buildChampionBuilds, decideUpdate } from '../fetch-data.mjs';
+
+const fx = (n) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
+
+test('拆中文裝備清單', () => {
+  assert.deepEqual(splitItems('鬼索的狂暴之刃、海妖之怒和無盡之刃'), ['鬼索的狂暴之刃', '海妖之怒', '無盡之刃']);
+  assert.deepEqual(splitItems('寶石手套和藍霸符'), ['寶石手套', '藍霸符']);
+  assert.deepEqual(splitItems('無盡之刃'), ['無盡之刃']);
+});
+
+test('拆英文裝備清單', () => {
+  assert.deepEqual(splitItems('Infinity Edge, Last Whisper, and Deathblade'), ['Infinity Edge', 'Last Whisper', 'Deathblade']);
+  assert.deepEqual(splitItems('Jeweled Gauntlet and Blue Buff'), ['Jeweled Gauntlet', 'Blue Buff']);
+});
+
+test('主力道具欄位', () => {
+  const r = parseCarryItems('汎: 鬼索的狂暴之刃、海妖之怒和無盡之刃; 札克: 石像鬼磐核、振奮盔甲和好戰者鎧甲');
+  assert.equal(r.length, 2);
+  assert.equal(r[1].unit, '札克');
+  assert.equal(r[1].items.length, 3);
+});
+
+test('版本號與賽季', () => {
+  assert.equal(parsePatch(fx('comps.md')), '19.1b');
+  assert.equal(parsePatch(fx('comps.en.md')), '19.1c');
+  assert.equal(parsePatch(fx('augments.md')), '19.1c');
+  assert.equal(parseSet(fx('comps.md')), 19);
+  assert.equal(parseSet(fx('comps.en.md')), 19);
+});
+
+test('陣容（繁中）', () => {
+  const c = buildComps(fx('comps.md'));
+  assert.equal(c.length, 3);
+  assert.equal(c[0].name, '炫技射手 汎');
+  assert.equal(c[0].tier, 'S');
+  assert.equal(c[0].games, 59900);
+  assert.equal(c[0].top4, 59.95);
+  assert.equal(c[0].units.length, 9);
+  assert.deepEqual(c[0].carries[0].items, ['鬼索的狂暴之刃', '海妖之怒', '無盡之刃']);
+});
+
+test('陣容（英文備援）', () => {
+  const c = buildComps(fx('comps.en.md'));
+  assert.equal(c[0].carries[1].unit, 'Annie');
+  assert.deepEqual(c[0].carries[1].items, ['Jeweled Gauntlet', 'Blue Buff']);
+});
+
+test('海克斯評級', () => {
+  const a = buildAugments(fx('augments.md'));
+  assert.equal(a.length, 5);
+  assert.deepEqual(a[0], { name: "Pandora's Items II+", rarity: '金色', tier: 'OP' });
+  assert.equal(a[2].rarity, '稜彩');
+  assert.equal(a[3].tier, 'S');
+  assert.equal(a[4].tier, 'A');
+});
+
+test('裝備統計', () => {
+  const i = buildItems(fx('items.md'));
+  assert.equal(i.length, 3);
+  assert.equal(i[0].avgPlace, 3.59);
+  assert.deepEqual(i[0].holders, ["K'Sante", 'Swain', 'Olaf']);
+  assert.equal(i[2].section, 'Other items');
+});
+
+test('英雄出裝彙整', () => {
+  const b = buildChampionBuilds(buildComps(fx('comps.md')));
+  const yorick = b.find((x) => x.unit === '約瑞科');
+  assert.equal(yorick.builds.length, 1);
+  const mel = b.find((x) => x.unit === '梅爾');
+  assert.ok(mel);
+  assert.equal(b[0].unit, '汎');
+});
+
+test('更新判斷：版本變更與三天排程', () => {
+  const now = Date.parse('2026-12-12T00:00:00Z');
+  const meta = { patch: '19.1b', riotVersion: '16.24.1', updatedAt: '2026-12-11T00:00:00Z' };
+  assert.equal(decideUpdate(null, {}, now).needs, true);
+  assert.equal(decideUpdate(meta, { patch: '19.1c' }, now).needs, true);
+  assert.equal(decideUpdate(meta, { patch: '19.1b', riotVersion: '16.25.1' }, now).needs, true);
+  assert.equal(decideUpdate(meta, { patch: '19.1b', riotVersion: '16.24.1' }, now).needs, false);
+  const old = { ...meta, updatedAt: '2026-12-09T00:00:00Z' };
+  assert.equal(decideUpdate(old, { patch: '19.1b' }, now).needs, true);
+});

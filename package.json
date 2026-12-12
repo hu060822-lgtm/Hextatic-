@@ -1,0 +1,14 @@
+{
+  "name": "hextatic-tft-helper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "聯盟戰棋攻略小工具：陣容、裝備推薦、海克斯評級（資料來源 OP.GG）",
+  "scripts": {
+    "test": "node --test scripts/test/*.test.mjs",
+    "fetch": "node scripts/fetch-data.mjs",
+    "check": "node scripts/fetch-data.mjs --check",
+    "serve": "python3 -m http.server 8080 -d app"
+  },
+  "engines": { "node": ">=20" }
+}

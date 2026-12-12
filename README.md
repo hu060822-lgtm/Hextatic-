@@ -1,1 +1,51 @@
-# Hextatic-
+# Hextatic 聯盟戰棋攻略小工具
+
+一個繁體中文的聯盟戰棋（TFT）攻略小工具，提供：
+
+- **陣容**：OP.GG 陣容評級（S/A/B/C）、平均名次、前四率、吃雞率、場次、棋子與主力出裝
+- **英雄出裝**：從熱門陣容彙整每位主力英雄的推薦裝備與備選組合
+- **裝備**：成裝依平均名次排序，附前四率、場次與常見持有者
+- **海克斯**：海克斯強化 OP/S/A/B/C 評級，可依銀色／金色／稜彩篩選
+
+同一份程式有兩種用法：
+
+| 用法 | 說明 |
+| --- | --- |
+| 網頁 | 部署在 GitHub Pages：`https://hu060822-lgtm.github.io/Hextatic-/` |
+| Chrome / Edge 擴充功能 | 點瀏覽器工具列圖示就能開啟的小視窗；每次開啟都會讀 GitHub 上最新的資料，資料更新後不必重裝 |
+
+## 安裝擴充功能
+
+1. 下載此 repo（Code → Download ZIP）並解壓縮
+2. 開啟 `chrome://extensions`（Edge 為 `edge://extensions`），打開右上角「開發人員模式」
+3. 點「載入未封裝項目」，選擇 `app` 資料夾
+
+## 自動更新
+
+`.github/workflows/update-data.yml` 每 6 小時執行一次檢查：
+
+- **偵測到改版**（OP.GG 頁面上的版本號，例如 19.1b → 19.1c，或 Riot Data Dragon 版本號改變）→ 立即抓取新資料
+- **版本沒變** → 距上次更新滿 **3 天** 才重新抓取
+- 也可以到 Actions → 「更新攻略資料」→ Run workflow 手動強制更新
+
+抓到的資料寫進 `app/data/*.json` 並自動提交，接著重新部署網頁。若抓到的資料量異常（例如 OP.GG 改版導致解析失敗），會中止並保留舊資料。
+
+## 資料來源
+
+- 陣容、裝備、海克斯統計：OP.GG 為機器讀取提供的 Markdown 資料頁（`op.gg/zh-tw/tft/meta-trends/comps.md`、`augments.md`、`item.md`），優先抓繁中版，失敗時退回英文版。OP.GG 的 robots.txt 允許抓取這些頁面；本工具每次更新只發出 3 個請求，並在介面標示資料來源。
+- 英雄與裝備圖示：[Community Dragon](https://communitydragon.org)（取不到時以文字顯示）
+- 版本偵測：Riot Data Dragon `versions.json`
+
+本工具非 Riot Games 官方產品，與 OP.GG 亦無合作關係。
+
+## 開發
+
+```bash
+npm test                         # 解析程式單元測試
+node scripts/fetch-data.mjs      # 抓取並寫入 app/data/
+node scripts/fetch-data.mjs --dry    # 只抓取驗證，不寫檔
+node scripts/fetch-data.mjs --check  # 只判斷是否需要更新
+npm run serve                    # 本機預覽 http://localhost:8080
+```
+
+可用環境變數：`OPGG_LOCALE`（預設 `zh-tw`）、`REFRESH_DAYS`（預設 `3`）。

@@ -1,0 +1,318 @@
+#!/usr/bin/env node
+// 從 OP.GG 的 .md 資料頁抓取聯盟戰棋資料，寫進 app/data/
+//
+// 用法：
+//   node scripts/fetch-data.mjs            抓取並寫入資料
+//   node scripts/fetch-data.mjs --check    只檢查是否需要更新（版本變了或距上次更新 >= 3 天）
+//   node scripts/fetch-data.mjs --dry      抓取並驗證，但不寫檔
+//
+// 在 GitHub Actions 中會把 `needs_update`、`reason`、`patch` 寫到 $GITHUB_OUTPUT。
+
+import { readFile, writeFile, mkdir, appendFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import {
+  parseTables, parseTitle, parsePatch, parseSet, num, columnIndex,
+  parseCarryItems, splitList,
+} from './lib/markdown.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA_DIR = path.join(ROOT, 'app', 'data');
+const REFRESH_DAYS = Number(process.env.REFRESH_DAYS || 3);
+const LOCALE = process.env.OPGG_LOCALE || 'zh-tw';
+const UA = 'Hextatic-TFT-Helper/1.0 (open-source TFT guide widget)';
+
+const PAGES = {
+  comps: 'tft/meta-trends/comps.md',
+  augments: 'tft/meta-trends/augments.md',
+  items: 'tft/meta-trends/item.md',
+};
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function fetchText(url, { retries = 3 } = {}) {
+  let lastErr;
+  for (let i = 0; i < retries; i++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/markdown, text/plain, */*' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.text();
+    } catch (e) {
+      lastErr = e;
+      await sleep(1500 * (i + 1));
+    }
+  }
+  throw new Error(`抓取失敗 ${url}: ${lastErr?.message}`);
+}
+
+/** 先抓繁中版，失敗或內容不像表格就退回英文版 */
+async function fetchOpgg(page) {
+  const urls = [`https://op.gg/${LOCALE}/${page}`, `https://op.gg/${page}`];
+  let lastErr;
+  for (const url of urls) {
+    try {
+      const md = await fetchText(url);
+      if (!md.includes('|')) throw new Error('內容沒有表格');
+      return { url, md };
+    } catch (e) {
+      lastErr = e;
+      console.warn(`⚠ ${e.message}`);
+    }
+    await sleep(800);
+  }
+  throw lastErr;
+}
+
+// ---------- 解析 ----------
+
+export function buildComps(md) {
+  const table = parseTables(md).find((t) => t.rows.length && t.headers.length >= 8);
+  if (!table) throw new Error('找不到陣容表格');
+  const h = table.headers;
+  const ci = {
+    rank: columnIndex(h, ['排名', 'rank'], 0),
+    name: columnIndex(h, ['陣容', 'comp'], 1),
+    tier: columnIndex(h, ['評級', 'tier'], 2),
+    avg: columnIndex(h, ['平均', 'avg'], 3),
+    top4: columnIndex(h, ['前四', 'top 4', 'top4'], 4),
+    win: columnIndex(h, ['勝率', 'win'], 5),
+    pick: columnIndex(h, ['選擇', 'pick'], 6),
+    games: columnIndex(h, ['場', 'games'], 7),
+    units: columnIndex(h, ['單位', 'units'], 8),
+    items: columnIndex(h, ['道具', 'items'], 9),
+  };
+  return table.rows
+    .filter((r) => r.length >= 9)
+    .map((r) => ({
+      rank: num(r[ci.rank]),
+      name: r[ci.name],
+      tier: (r[ci.tier] || '').toUpperCase(),
+      avgPlace: num(r[ci.avg]),
+      top4: num(r[ci.top4]),
+      winRate: num(r[ci.win]),
+      pickRate: num(r[ci.pick]),
+      games: num(r[ci.games]),
+      units: splitList(r[ci.units]),
+      carries: parseCarryItems(r[ci.items]),
+    }));
+}
+
+const TIER_ORDER = ['OP', 'S', 'A', 'B', 'C', 'D'];
+
+export function buildAugments(md) {
+  const out = [];
+  for (const t of parseTables(md)) {
+    const headingTier = TIER_ORDER.find((x) => new RegExp(`(^|[^A-Z])${x}(?![A-Z])`).test(t.heading.toUpperCase()));
+    const tierIdx = columnIndex(t.headers, ['評級', 'tier'], -1);
+    if (!headingTier && tierIdx === -1) continue;
+    const nameIdx = columnIndex(t.headers, ['海克斯', '強化', 'augment', '名稱'], 0);
+    const rarIdx = columnIndex(t.headers, ['稀有', 'rarity'], 1);
+    for (const r of t.rows) {
+      if (!r[nameIdx]) continue;
+      const tier = tierIdx !== -1 ? (r[tierIdx] || '').toUpperCase() : headingTier;
+      out.push({ name: r[nameIdx], rarity: normalizeRarity(r[rarIdx]), tier });
+    }
+  }
+  if (!out.length) throw new Error('找不到海克斯表格');
+  return out;
+}
+
+export function normalizeRarity(s = '') {
+  const v = s.toLowerCase();
+  if (/prismatic|稜彩|稜鏡|彩色|三/.test(v)) return '稜彩';
+  if (/gold|金/.test(v)) return '金色';
+  if (/silver|銀/.test(v)) return '銀色';
+  return s || '';
+}
+
+export function buildItems(md) {
+  const out = [];
+  for (const t of parseTables(md)) {
+    const h = t.headers;
+    if (h.length < 6) continue;
+    const ci = {
+      rank: columnIndex(h, ['排名', 'rank'], 0),
+      name: columnIndex(h, ['道具', '裝備', 'item'], 1),
+      type: columnIndex(h, ['類型', '種類', 'type'], 2),
+      avg: columnIndex(h, ['平均', 'avg'], 3),
+      top4: columnIndex(h, ['前四', 'top 4', 'top4'], 4),
+      win: columnIndex(h, ['勝率', 'win'], 5),
+      games: columnIndex(h, ['場', 'games'], 6),
+      holders: columnIndex(h, ['持有', '使用', '常見', 'holder'], 7),
+    };
+    for (const r of t.rows) {
+      if (!r[ci.name]) continue;
+      out.push({
+        rank: num(r[ci.rank]),
+        name: r[ci.name],
+        type: r[ci.type] || '',
+        section: t.heading,
+        avgPlace: num(r[ci.avg]),
+        top4: num(r[ci.top4]),
+        winRate: num(r[ci.win]),
+        games: num(r[ci.games]),
+        holders: splitList(r[ci.holders]),
+      });
+    }
+  }
+  if (!out.length) throw new Error('找不到裝備表格');
+  return out;
+}
+
+/** 從陣容資料整理出「英雄 → 最常見的裝備組合」 */
+export function buildChampionBuilds(comps) {
+  const map = new Map();
+  for (const c of comps) {
+    for (const { unit, items } of c.carries) {
+      if (!items.length) continue;
+      const key = items.join(' / ');
+      const entry = map.get(unit) || { unit, builds: new Map() };
+      const b = entry.builds.get(key) || { items, comps: [], games: 0, bestAvg: Infinity };
+      b.comps.push(c.name);
+      b.games += c.games || 0;
+      b.bestAvg = Math.min(b.bestAvg, c.avgPlace ?? Infinity);
+      entry.builds.set(key, b);
+      map.set(unit, entry);
+    }
+  }
+  return [...map.values()]
+    .map((e) => ({
+      unit: e.unit,
+      builds: [...e.builds.values()]
+        .sort((a, b) => a.bestAvg - b.bestAvg || b.games - a.games)
+        .map((b) => ({ ...b, bestAvg: Number.isFinite(b.bestAvg) ? b.bestAvg : null })),
+    }))
+    .sort((a, b) => (a.builds[0].bestAvg ?? 9) - (b.builds[0].bestAvg ?? 9));
+}
+
+// ---------- 圖示（Community Dragon，取不到就略過） ----------
+
+function cdragonAsset(p) {
+  if (!p) return null;
+  return 'https://raw.communitydragon.org/latest/game/' + p.toLowerCase().replace(/\.(tex|dds)$/, '.png');
+}
+
+async function fetchIcons() {
+  try {
+    const lang = LOCALE.replace('-', '_').toLowerCase();
+    const res = await fetch(`https://raw.communitydragon.org/latest/cdragon/tft/${lang}.json`, { headers: { 'User-Agent': UA } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    const champions = {};
+    const items = {};
+    const setKeys = Object.keys(json.sets || {}).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+    const cur = json.sets?.[String(setKeys.at(-1))];
+    for (const c of cur?.champions || []) {
+      if (c.name && (c.squareIcon || c.icon)) champions[c.name] = cdragonAsset(c.squareIcon || c.icon);
+    }
+    for (const it of json.items || []) {
+      if (it.name && it.icon && !items[it.name]) items[it.name] = cdragonAsset(it.icon);
+    }
+    return { champions, items };
+  } catch (e) {
+    console.warn(`⚠ 無法取得 Community Dragon 圖示：${e.message}`);
+    return { champions: {}, items: {} };
+  }
+}
+
+async function fetchRiotVersion() {
+  try {
+    const res = await fetch('https://ddragon.leagueoflegends.com/api/versions.json', { headers: { 'User-Agent': UA } });
+    const list = await res.json();
+    return list[0] || null;
+  } catch {
+    return null;
+  }
+}
+
+// ---------- 主流程 ----------
+
+async function readMeta() {
+  try {
+    return JSON.parse(await readFile(path.join(DATA_DIR, 'meta.json'), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+async function setOutput(obj) {
+  if (!process.env.GITHUB_OUTPUT) return;
+  const lines = Object.entries(obj).map(([k, v]) => `${k}=${v}`).join('\n') + '\n';
+  await appendFile(process.env.GITHUB_OUTPUT, lines);
+}
+
+/** 判斷是否要更新：版本改變，或距離上次更新已滿 REFRESH_DAYS 天 */
+export function decideUpdate(meta, { patch, riotVersion }, now = Date.now()) {
+  if (!meta?.updatedAt) return { needs: true, reason: '尚無資料' };
+  if (patch && meta.patch !== patch) return { needs: true, reason: `OP.GG 版本 ${meta.patch} → ${patch}` };
+  if (riotVersion && meta.riotVersion && meta.riotVersion !== riotVersion) {
+    return { needs: true, reason: `Riot 版本 ${meta.riotVersion} → ${riotVersion}` };
+  }
+  const ageH = (now - Date.parse(meta.updatedAt)) / 36e5;
+  // 預留 1 小時緩衝，避免排程時間微小誤差讓更新延後一整輪
+  if (ageH >= REFRESH_DAYS * 24 - 1) return { needs: true, reason: `距上次更新已 ${(ageH / 24).toFixed(1)} 天` };
+  return { needs: false, reason: `版本未變（${meta.patch}），距上次更新 ${(ageH / 24).toFixed(1)} 天` };
+}
+
+async function check() {
+  const meta = await readMeta();
+  const [{ md }, riotVersion] = await Promise.all([fetchOpgg(PAGES.comps), fetchRiotVersion()]);
+  const patch = parsePatch(md);
+  const d = decideUpdate(meta, { patch, riotVersion });
+  console.log(`${d.needs ? '🔄 需要更新' : '✅ 不需更新'}：${d.reason}`);
+  await setOutput({ needs_update: d.needs, reason: d.reason, patch: patch || '' });
+}
+
+async function run({ dry }) {
+  const comps$ = fetchOpgg(PAGES.comps);
+  const augments$ = comps$.then(() => sleep(800)).then(() => fetchOpgg(PAGES.augments));
+  const items$ = augments$.then(() => sleep(800)).then(() => fetchOpgg(PAGES.items));
+  const [compsPage, augPage, itemPage, icons, riotVersion] = await Promise.all([
+    comps$, augments$, items$, fetchIcons(), fetchRiotVersion(),
+  ]);
+
+  const comps = buildComps(compsPage.md);
+  const augments = buildAugments(augPage.md);
+  const items = buildItems(itemPage.md);
+  const builds = buildChampionBuilds(comps);
+  const patch = parsePatch(compsPage.md) || parsePatch(itemPage.md) || parsePatch(augPage.md);
+
+  if (comps.length < 3 || augments.length < 10 || items.length < 5) {
+    throw new Error(`資料量異常（陣容 ${comps.length}、海克斯 ${augments.length}、裝備 ${items.length}），不覆蓋舊資料`);
+  }
+
+  const meta = {
+    patch,
+    set: parseSet(compsPage.md),
+    riotVersion,
+    updatedAt: new Date().toISOString(),
+    title: parseTitle(compsPage.md),
+    sources: { comps: compsPage.url, augments: augPage.url, items: itemPage.url },
+    counts: { comps: comps.length, augments: augments.length, items: items.length, champions: builds.length },
+  };
+
+  console.log(`版本 ${patch}｜陣容 ${comps.length}｜海克斯 ${augments.length}｜裝備 ${items.length}｜英雄出裝 ${builds.length}`);
+  console.log('前三陣容：', comps.slice(0, 3).map((c) => `${c.tier} ${c.name}`).join('、'));
+  if (dry) return;
+
+  await mkdir(DATA_DIR, { recursive: true });
+  const w = (name, data) => writeFile(path.join(DATA_DIR, name), JSON.stringify(data, null, 1) + '\n');
+  await Promise.all([
+    w('comps.json', comps),
+    w('augments.json', augments),
+    w('items.json', items),
+    w('builds.json', builds),
+    w('icons.json', icons),
+  ]);
+  await w('meta.json', meta); // 最後寫 meta，代表整組資料完成
+  console.log('✅ 已寫入 app/data/');
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const args = new Set(process.argv.slice(2));
+  (args.has('--check') ? check() : run({ dry: args.has('--dry') })).catch((e) => {
+    console.error('❌', e.message);
+    process.exit(1);
+  });
+}
