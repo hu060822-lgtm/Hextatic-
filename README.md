@@ -17,7 +17,7 @@
 
 ## 桌面版 (.exe)
 
-到 [Releases → desktop-latest](https://github.com/hu060822-lgtm/Hextatic-/releases/tag/desktop-latest) 下載安裝版（`nsis.exe`）或免安裝版（`portable.exe`）。程式沒有數位簽章，第一次執行時若出現「Windows 已保護您的電腦」，請點「其他資訊」→「仍要執行」。
+到 [Releases → desktop-latest](https://github.com/hu060822-lgtm/Hextatic-/releases/tag/desktop-latest) 下載安裝版（`Hextatic-Setup-*.exe`）或免安裝版（`Hextatic-Portable-*.exe`）。程式沒有數位簽章，第一次執行時若出現「Windows 已保護您的電腦」，請點「其他資訊」→「仍要執行」。
 
 | 快捷鍵 | 功能 |
 | --- | --- |

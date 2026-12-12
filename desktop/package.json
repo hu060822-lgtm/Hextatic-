@@ -14,19 +14,37 @@
   "build": {
     "appId": "io.github.hextatic.tft",
     "productName": "Hextatic 戰棋攻略",
-    "artifactName": "Hextatic-${version}-${arch}-${target}.${ext}",
-    "files": ["main.js", "preload.js", "web/**/*", "!web/manifest.json"],
+    "files": [
+      "main.js",
+      "preload.js",
+      "web/**/*",
+      "!web/manifest.json"
+    ],
     "win": {
       "target": [
-        { "target": "nsis", "arch": ["x64"] },
-        { "target": "portable", "arch": ["x64"] }
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
       "icon": "build/icon.png"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Hextatic 戰棋攻略"
+      "shortcutName": "Hextatic 戰棋攻略",
+      "artifactName": "Hextatic-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Hextatic-Portable-${version}.${ext}"
     }
   },
   "devDependencies": {
