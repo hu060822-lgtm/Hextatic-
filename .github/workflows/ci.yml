@@ -13,5 +13,12 @@ jobs:
           node-version: 22
       - name: 單元測試
         run: npm test
-      - name: 實際抓取 OP.GG 驗證（不寫檔）
-        run: node scripts/fetch-data.mjs --dry
+      - name: 實際抓取 OP.GG 驗證
+        run: node scripts/fetch-data.mjs
+      - name: OP.GG 圖片格式診斷
+        run: node scripts/dev/probe-images.mjs || true
+      - name: 上傳抓到的資料（方便檢查）
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-preview
+          path: app/data/*.json
