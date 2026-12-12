@@ -15,7 +15,7 @@ import {
   parseTables, parseTitle, parsePatch, parseSet, num, columnIndex,
   parseCarryItems, splitList,
 } from './lib/markdown.mjs';
-import { extractAssets, mergeAssets } from './lib/opgg-html.mjs';
+import { extractAssets, mergeAssets, extractTables, cleanDescription } from './lib/opgg-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.join(ROOT, 'app', 'data');
@@ -190,23 +190,64 @@ export function buildChampionBuilds(comps) {
 
 async function fetchOpggAssets() {
   const list = [];
+  let tables = null;
   for (const page of Object.values(PAGES)) {
     const url = `https://op.gg/${LOCALE}/${page.replace(/\.md$/, '')}`;
     try {
       const html = await fetchText(url, { retries: 2 });
       list.push(extractAssets(html));
+      if (!tables?.traits?.length) {
+        const t = extractTables(html);
+        if (t?.traits?.length && t?.champions?.length) tables = t;
+      }
     } catch (e) {
       console.warn(`⚠ 無法取得 OP.GG 圖片資料：${e.message}`);
     }
     await sleep(800);
   }
-  return mergeAssets(...list);
+  const assets = mergeAssets(...list);
+  assets.tables = tables;
+  return assets;
+}
+
+/** 從 tables 補上英雄羈絆、解鎖條件、羈絆門檻、裝備合成 */
+export function enrichFromTables(tables, icons, details) {
+  if (!tables) return;
+  const traits = tables.traits || [];
+  for (const t of traits) {
+    if (!t?.name) continue;
+    details.traits[t.name] = {
+      levels: (t.levels || []).map((l) => ({ count: l.count, style: l.style })).filter((l) => l.count > 0),
+      desc: cleanDescription(t.description),
+      image: t.imageUrl || null,
+    };
+  }
+  for (const c of tables.champions || []) {
+    if (!c?.name) continue;
+    const d = details.champions[c.name] || {};
+    if (Number.isFinite(c.cost)) d.cost = c.cost;
+    const names = (c.traits || []).map((x) => traits[x.trait]?.name).filter(Boolean);
+    if (names.length) d.traits = names;
+    if (Array.isArray(c.unlock) && c.unlock.length) d.unlock = c.unlock.map(cleanDescription);
+    details.champions[c.name] = d;
+    if (c.imageUrl && !icons.champions[c.name]) icons.champions[c.name] = c.imageUrl;
+  }
+  for (const it of tables.items || []) {
+    if (!it?.name) continue;
+    const parts = (it.componentItems || []).filter((x) => x?.name);
+    if (parts.length === 2) {
+      details.items[it.name] = { ...details.items[it.name], from: parts.map((x) => x.name) };
+      for (const p of parts) if (p.imageUrl) icons.items[p.name] = p.imageUrl;
+    }
+    if (it.description && !details.items[it.name]?.desc) details.items[it.name] = { ...details.items[it.name], desc: cleanDescription(it.description) };
+    if (it.imageUrl) icons.items[it.name] = it.imageUrl;
+  }
 }
 
 /** 整理成介面用的 icons.json（名稱 → 圖片）與 details.json（費用、說明、合成） */
 export function buildAssets(opgg, cdragonItems, cdragonChamps) {
   const icons = { champions: {}, items: {} };
-  const details = { champions: {}, items: {}, augments: {} };
+  const details = { champions: {}, items: {}, augments: {}, traits: {} };
   for (const [n, url] of Object.entries(cdragonChamps || {})) icons.champions[n] = url;
   for (const [n, url] of Object.entries(cdragonItems || {})) icons.items[n] = url;
   const keyToName = {};
@@ -334,11 +375,12 @@ async function run({ dry }) {
   const builds = buildChampionBuilds(comps);
   const allUnits = [...new Set(comps.flatMap((c) => c.units))];
   const { icons, details } = buildAssets(opggAssets, rawIcons.items, pickChampionIcons(rawIcons.sets, allUnits));
+  enrichFromTables(opggAssets.tables, icons, details);
   // 只保留用得到的圖示，讓 icons.json 保持輕量
   const used = new Set([...items.map((i) => i.name), ...augments.map((a) => a.name), ...comps.flatMap((c) => c.carries.flatMap((x) => x.items))]);
   for (const k of Object.keys(details.items)) for (const c of details.items[k].from || []) used.add(c); // 合成用的散件
   icons.items = Object.fromEntries(Object.entries(icons.items).filter(([k]) => used.has(k)));
-  icons.champions = Object.fromEntries(Object.entries(icons.champions).filter(([k]) => allUnits.includes(k) || builds.some((b) => b.unit === k)));
+  icons.champions = Object.fromEntries(Object.entries(icons.champions).filter(([k]) => allUnits.includes(k) || details.champions[k] || builds.some((b) => b.unit === k)));
   const patch = parsePatch(compsPage.md) || parsePatch(itemPage.md) || parsePatch(augPage.md);
 
   if (comps.length < 3 || augments.length < 10 || items.length < 5) {
@@ -362,6 +404,7 @@ async function run({ dry }) {
   const units = new Set(comps.flatMap((c) => c.units));
   const itemNames = new Set([...items.map((i) => i.name), ...comps.flatMap((c) => c.carries.flatMap((x) => x.items))]);
   const hit = (set, map) => `${[...set].filter((n) => map[n]).length}/${set.size}`;
+  console.log(`羈絆 ${Object.keys(details.traits).length}、有羈絆資料的英雄 ${Object.values(details.champions).filter((c) => c.traits).length}、需解鎖英雄 ${Object.values(details.champions).filter((c) => c.unlock).length}、合成配方 ${Object.values(details.items).filter((i) => i.from).length}`);
   console.log(`OP.GG 圖片：英雄 ${Object.keys(opggAssets.champions).length}、裝備 ${Object.keys(opggAssets.items).length}、海克斯 ${Object.keys(opggAssets.augments).length}`);
   console.log(`圖示對應：英雄 ${hit(units, icons.champions)}、裝備 ${hit(itemNames, icons.items)}、海克斯 ${hit(new Set(augments.map((a) => a.name)), icons.items)}`);
   console.log('範例：', JSON.stringify({ comp: comps[0], augment: augments[0], item: items[0] }).slice(0, 900));

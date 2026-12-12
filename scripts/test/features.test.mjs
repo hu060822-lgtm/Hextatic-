@@ -48,3 +48,55 @@ test('英雄索引', () => {
   assert.equal(ashe.builds.length, 1);
   assert.equal(h.find((x) => x.name === '安妮').comps.length, 2);
 });
+
+import { activeTraits, searchBoards, transitions, unitStrength, closestComp } from '../../app/features.js';
+
+// 小型測試資料：A 羈絆 2/4、B 羈絆 2/4、C 羈絆 3
+const champs = {
+  a1: { cost: 1, traits: ['A'] }, a2: { cost: 1, traits: ['A', 'C'] }, a3: { cost: 2, traits: ['A'] }, a4: { cost: 4, traits: ['A', 'B'] },
+  b1: { cost: 1, traits: ['B'] }, b2: { cost: 2, traits: ['B', 'C'] }, b3: { cost: 3, traits: ['B'] },
+  c1: { cost: 3, traits: ['C'] }, x1: { cost: 5, traits: ['X'], unlock: ['條件'] }, solo: { cost: 1, traits: ['Z'] },
+};
+const traits = {
+  A: { levels: [{ count: 2, style: 1 }, { count: 4, style: 3 }] },
+  B: { levels: [{ count: 2, style: 1 }, { count: 4, style: 3 }] },
+  C: { levels: [{ count: 3, style: 2 }] },
+  X: { levels: [{ count: 1, style: 4 }] },
+  Z: { levels: [{ count: 3, style: 1 }] },
+};
+
+test('羈絆計算', () => {
+  const t = activeTraits(['a1', 'a2', 'a3', 'a4', 'b1'], champs, traits);
+  const A = t.find((x) => x.name === 'A');
+  assert.equal(A.count, 4);
+  assert.equal(A.active.count, 4);
+  assert.equal(t.find((x) => x.name === 'B').active.count, 2);
+  assert.equal(activeTraits(['a1', 'b1'], champs, traits).find((x) => x.name === 'A').active, null);
+});
+
+test('排列組合找出羈絆完整的陣容，且預設不用需解鎖英雄', () => {
+  const [best] = searchBoards({ size: 6, champs, traits, results: 3 });
+  const t = activeTraits(best.units, champs, traits);
+  assert.ok(t.filter((x) => x.active).length >= 2, best.units.join(','));
+  assert.ok(!best.units.includes('x1'));
+  assert.ok(!best.units.includes('solo'));
+  const withAnchor = searchBoards({ size: 5, champs, traits, anchors: ['x1'], allowUnlock: true });
+  assert.ok(withAnchor[0].units.includes('x1'));
+});
+
+test('過渡陣容遵守費用上限並保留大成英雄', () => {
+  const final = ['a1', 'a2', 'a3', 'a4', 'b2', 'c1', 'b3', 'b1'];
+  const tr = transitions(final, { champs, traits, steps: [4, 6] });
+  assert.equal(tr.length, 3);
+  assert.equal(tr[0].size, 4);
+  assert.ok(tr[0].units.every((u) => champs[u].cost <= 2));
+  assert.ok(tr[0].keep.length >= 3);
+  assert.deepEqual(tr.at(-1).units, final);
+});
+
+test('英雄強度與相似陣容', () => {
+  const comps = [{ units: ['a1', 'a2'], carries: [{ unit: 'a1', items: [] }], avgPlace: 4.0, games: 1000 }];
+  const s = unitStrength(comps);
+  assert.ok(s.a1 > s.a2);
+  assert.equal(closestComp(['a1', 'b1'], comps).overlap, 1);
+});

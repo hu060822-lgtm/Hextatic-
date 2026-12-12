@@ -40,7 +40,7 @@ const check = (name, ok, extra = '') => { results.push({ name, ok }); console.lo
   check('英雄與裝備圖片載入', imgs.loaded > 0, `${imgs.loaded}/${imgs.total}，例：${imgs.sample.join(' ')}`);
   await win.screenshot({ path: path.join(outDir, '1-comps.png') });
 
-  for (const [tab, file] of [['builds', '2-builds'], ['items', '3-items'], ['augments', '4-augments']]) {
+  for (const [tab, file] of [['items', '3-items'], ['augments', '4-augments']]) {
     await win.click(`[data-tab=${tab}]`);
     await win.waitForTimeout(1500);
     const n = await win.locator('#view > *').count();

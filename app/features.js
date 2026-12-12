@@ -78,3 +78,139 @@ export function heroIndex(comps, builds, details) {
   for (const b of builds) get(b.unit).builds = b.builds;
   return [...map.values()].sort((a, b) => a.cost - b.cost || b.comps.length - a.comps.length || a.name.localeCompare(b.name, 'zh-Hant'));
 }
+
+// ---------- 自創陣容（排列組合） ----------
+
+// 羈絆門檻的顏色等級（OP.GG style：1 銅、2 銀、3 金、4 稜彩/彩、5 傳說）
+const STYLE_VALUE = { 0: 0, 1: 1, 2: 2.2, 3: 3.6, 4: 5, 5: 6.5 };
+
+/** 計算一組英雄啟動的羈絆 */
+export function activeTraits(units, champs, traits) {
+  const count = new Map();
+  for (const u of units) for (const t of champs[u]?.traits || []) count.set(t, (count.get(t) || 0) + 1);
+  const out = [];
+  for (const [name, n] of count) {
+    const levels = (traits[name]?.levels || []).slice().sort((a, b) => a.count - b.count);
+    let active = null;
+    let next = null;
+    for (const l of levels) {
+      if (n >= l.count) active = l;
+      else if (!next) next = l;
+    }
+    out.push({ name, count: n, active, next, style: active?.style || 0 });
+  }
+  return out.sort((a, b) => b.style - a.style || b.count - a.count);
+}
+
+/** 每位英雄的強度分數：依 OP.GG 陣容資料，出現在越好的陣容、越常當主力，分數越高（0~1） */
+export function unitStrength(comps) {
+  const acc = new Map();
+  for (const c of comps) {
+    const w = Math.log10((c.games || 100) + 10);
+    const carries = new Set(c.carries.map((x) => x.unit));
+    for (const u of c.units) {
+      const a = acc.get(u) || { sum: 0, w: 0, carry: 0 };
+      a.sum += (c.avgPlace ?? 4.5) * w;
+      a.w += w;
+      if (carries.has(u)) a.carry += 1;
+      acc.set(u, a);
+    }
+  }
+  const out = {};
+  for (const [u, a] of acc) {
+    const avg = a.sum / a.w; // 越低越好，約 3.8~5
+    out[u] = Math.max(0, Math.min(1, (5 - avg) / 1.2)) + Math.min(0.3, a.carry * 0.05);
+  }
+  return out;
+}
+
+function scoreBoard(units, ctx) {
+  let score = 0;
+  for (const t of activeTraits(units, ctx.champs, ctx.traits)) {
+    if (!t.active) {
+      score -= 0.15 * t.count; // 沒開的羈絆算浪費
+      continue;
+    }
+    score += STYLE_VALUE[t.style] ?? t.style;
+    // 剛好卡在門檻最好，多出來的人沒有加成
+    score -= 0.1 * (t.count - t.active.count);
+  }
+  for (const u of units) {
+    score += (ctx.strength[u] ?? 0.15) * ctx.strengthWeight;
+    if (ctx.keep?.has(u)) score += ctx.keepBonus || 0;
+    if (ctx.champs[u]?.unlock) score -= ctx.unlockPenalty;
+  }
+  return score;
+}
+
+/**
+ * 用 beam search 找羈絆最好的組合。
+ * @param {object} opt
+ *   size 人口、anchors 一定要放的英雄、pool 可選的英雄、champs/traits 資料、strength 強度分數
+ *   allowUnlock 是否可用需解鎖英雄、maxCost 費用上限、keep 想保留的英雄（過渡用）
+ */
+export function searchBoards(opt) {
+  const {
+    size, anchors = [], champs, traits, strength = {}, allowUnlock = false, maxCost = 99,
+    keep = null, keepBonus = 0, beam = 60, results = 8, strengthWeight = 1.2,
+  } = opt;
+  const ctx = { champs, traits, strength, strengthWeight, keep, keepBonus, unlockPenalty: allowUnlock ? 0.4 : 99 };
+  const pool = (opt.pool || Object.keys(champs)).filter((u) => champs[u]?.traits?.length
+    && (champs[u].cost || 1) <= maxCost && (allowUnlock || !champs[u].unlock || anchors.includes(u)));
+  let states = [{ units: [...new Set(anchors)].filter((u) => champs[u]), score: 0 }];
+  states[0].score = scoreBoard(states[0].units, ctx);
+  while (states[0].units.length < size) {
+    const next = new Map();
+    for (const s of states) {
+      const have = new Set(s.units);
+      const traitsHave = new Set(s.units.flatMap((u) => champs[u].traits));
+      // 優先考慮和現有羈絆有關的英雄；盤面還空的時候全部都考慮
+      const cands = pool.filter((u) => !have.has(u) && (traitsHave.size === 0 || champs[u].traits.some((t) => traitsHave.has(t)) || (strength[u] ?? 0) > 0.5 || keep?.has(u)));
+      for (const u of cands) {
+        const units = [...s.units, u].sort();
+        const key = units.join('|');
+        if (next.has(key)) continue;
+        next.set(key, { units, score: scoreBoard(units, ctx) });
+      }
+    }
+    if (!next.size) break;
+    states = [...next.values()].sort((a, b) => b.score - a.score).slice(0, beam);
+  }
+  // 去掉太相似的（只差 1 個英雄）
+  const picked = [];
+  for (const s of states) {
+    if (picked.every((p) => s.units.filter((u) => !p.units.includes(u)).length >= 2)) picked.push(s);
+    if (picked.length >= results) break;
+  }
+  return picked.map((s) => ({ ...s, traits: activeTraits(s.units, champs, traits) }));
+}
+
+/** 和 OP.GG 現有陣容比對：重疊最多的那個 */
+export function closestComp(units, comps) {
+  let best = null;
+  for (const c of comps) {
+    const overlap = c.units.filter((u) => units.includes(u)).length;
+    if (!best || overlap > best.overlap) best = { comp: c, overlap };
+  }
+  return best;
+}
+
+// 各人口通常能買到的最高費用
+const COST_CAP = { 3: 2, 4: 2, 5: 3, 6: 3, 7: 4, 8: 4, 9: 5, 10: 7 };
+
+/** 過渡陣容：從大成陣容往回推 4、6、8 人口該怎麼排 */
+export function transitions(finalUnits, opt) {
+  const { champs, traits, strength = {}, steps = [4, 6, 8] } = opt;
+  const finalSet = new Set(finalUnits);
+  const out = [];
+  for (const n of steps.filter((x) => x < finalUnits.length)) {
+    const cap = COST_CAP[n] ?? 5;
+    const [best] = searchBoards({
+      size: n, champs, traits, strength, maxCost: cap, allowUnlock: false,
+      keep: finalSet, keepBonus: 1.6, beam: 40, results: 1, strengthWeight: 0.6,
+    });
+    if (best) out.push({ size: n, maxCost: cap, units: best.units, traits: best.traits, keep: best.units.filter((u) => finalSet.has(u)) });
+  }
+  out.push({ size: finalUnits.length, maxCost: null, units: finalUnits, traits: activeTraits(finalUnits, champs, traits), keep: finalUnits });
+  return out;
+}
