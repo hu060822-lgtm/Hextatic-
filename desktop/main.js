@@ -37,7 +37,15 @@ function loadSettings() {
   settings.clickThrough = false; // 啟動時一律關閉滑鼠穿透，避免使用者點不到視窗
 }
 
+// 拖曳視窗、調透明度時事件很密集，合併成一次寫檔
+let saveTimer = null;
 function saveSettings() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(writeSettings, 400);
+}
+
+function writeSettings() {
+  saveTimer = null;
   try {
     fs.mkdirSync(path.dirname(SETTINGS_FILE()), { recursive: true });
     fs.writeFileSync(SETTINGS_FILE(), JSON.stringify(settings, null, 2));
@@ -55,7 +63,7 @@ function registerProtocol() {
   protocol.handle('app', (req) => {
     const { pathname } = new URL(req.url);
     const file = path.normalize(path.join(WEB_DIR, decodeURIComponent(pathname)));
-    if (!file.startsWith(WEB_DIR)) return new Response('Forbidden', { status: 403 });
+    if (file !== WEB_DIR && !file.startsWith(WEB_DIR + path.sep)) return new Response('Forbidden', { status: 403 });
     return net.fetch(pathToFileURL(file).toString());
   });
 }
@@ -249,6 +257,9 @@ if (!app.requestSingleInstanceLock()) {
     registerHotkeys();
     setupUpdater();
   });
-  app.on('will-quit', () => globalShortcut.unregisterAll());
+  app.on('will-quit', () => {
+    globalShortcut.unregisterAll();
+    if (saveTimer) { clearTimeout(saveTimer); writeSettings(); } // 關閉前把還沒寫的設定存好
+  });
   app.on('window-all-closed', () => app.quit());
 }

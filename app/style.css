@@ -504,3 +504,13 @@ body.compact .meta { display: none; }
 .evo-label span { white-space: nowrap; }
 .tabs { gap: 1px; overflow: hidden; }
 .tabs button { flex: 1 1 0; font-size: 11.5px; overflow: hidden; text-overflow: clip; }
+
+/* 解鎖站 */
+.evo-step.unlock::before { border-color: var(--neon-m); box-shadow: 0 0 6px var(--neon-m); }
+.evo-step.unlock .evo-label span { color: var(--neon-m); }
+.unlock-step { font-size: 12px; line-height: 1.5; color: var(--muted); margin: 0 0 6px; }
+.unlock-step .lock-tag { color: var(--neon-m); margin-right: 6px; font-weight: 700; }
+.unlock-step em { font-style: normal; margin-left: 4px; white-space: nowrap; }
+.unlock-step em.ok { color: var(--neon-c); }
+.unlock-step em.warn { color: var(--neon-y); }
+.unlock-manual { color: var(--text); opacity: .8; }
