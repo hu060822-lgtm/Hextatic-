@@ -213,11 +213,13 @@ async function fetchOpggAssets() {
 /** 從 tables 補上英雄羈絆、解鎖條件、羈絆門檻、裝備合成 */
 export function enrichFromTables(tables, icons, details) {
   if (!tables) return;
-  const traits = tables.traits || [];
+  const traits = Array.isArray(tables.traits) ? tables.traits : [];
   for (const t of traits) {
     if (!t?.name) continue;
     details.traits[t.name] = {
-      levels: (t.levels || []).map((l) => ({ count: l.count, style: l.style })).filter((l) => l.count > 0),
+      levels: (Array.isArray(t.levels) ? t.levels : Object.values(t.levels || {}))
+        .filter((l) => l && Number.isFinite(l.count) && l.count > 0)
+        .map((l) => ({ count: l.count, style: Number(l.style) || 0 })),
       desc: cleanDescription(t.description),
       image: t.imageUrl || null,
     };
@@ -226,7 +228,7 @@ export function enrichFromTables(tables, icons, details) {
     if (!c?.name) continue;
     const d = details.champions[c.name] || {};
     if (Number.isFinite(c.cost)) d.cost = c.cost;
-    const names = (c.traits || []).map((x) => traits[x.trait]?.name).filter(Boolean);
+    const names = (Array.isArray(c.traits) ? c.traits : []).map((x) => traits[x?.trait]?.name).filter(Boolean);
     if (names.length) d.traits = names;
     if (Array.isArray(c.unlock) && c.unlock.length) d.unlock = c.unlock.map(cleanDescription);
     details.champions[c.name] = d;
@@ -234,7 +236,7 @@ export function enrichFromTables(tables, icons, details) {
   }
   for (const it of tables.items || []) {
     if (!it?.name) continue;
-    const parts = (it.componentItems || []).filter((x) => x?.name);
+    const parts = (Array.isArray(it.componentItems) ? it.componentItems : []).filter((x) => x?.name);
     if (parts.length === 2) {
       details.items[it.name] = { ...details.items[it.name], from: parts.map((x) => x.name) };
       for (const p of parts) if (p.imageUrl) icons.items[p.name] = p.imageUrl;

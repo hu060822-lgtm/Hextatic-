@@ -1,5 +1,5 @@
 // Hextatic 聯盟戰棋攻略：網頁版、Chrome 擴充功能、桌面版共用同一份程式
-import { recipesOf, componentsOf, craftableNow, recommendComps, heroIndex } from './features.js';
+import { recipesOf, componentsOf, craftableNow, recommendComps, heroIndex, activeTraits, unitStrength, searchBoards, transitions, closestComp } from './features.js';
 
 const REMOTE = 'https://raw.githubusercontent.com/hu060822-lgtm/Hextatic-/main/app/data/';
 const isExtension = location.protocol === 'chrome-extension:' || location.protocol === 'moz-extension:';
@@ -20,7 +20,7 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 略過 */ } },
 };
 
-const TABS = ['comps', 'forge', 'heroes', 'items', 'augments'];
+const TABS = ['comps', 'lab', 'forge', 'heroes', 'items', 'augments'];
 const savedTab = localStorage.getItem('tab');
 const state = {
   tab: TABS.includes(savedTab) ? savedTab : savedTab === 'builds' ? 'heroes' : 'comps',
@@ -30,6 +30,9 @@ const state = {
   compact: store.get('compact', false), // 精簡模式
   forge: store.get('forge', []), // 散件反查：手上的散件
   hero: null, // 英雄頁：目前打開的英雄
+  lab: store.get('lab', { size: 8, anchors: [], unlock: false }), // 實驗室設定
+  labResults: null,
+  open: new Set(), // 展開過渡陣容的卡片
   data: null,
 };
 
@@ -76,6 +79,91 @@ async function load(bust = false) {
 
 function champIcon(name) { return state.data?.icons?.champions?.[name] || null; }
 function champCost(name) { return state.data?.details?.champions?.[name]?.cost || 0; }
+function champLock(name) { return state.data?.details?.champions?.[name]?.unlock || null; }
+const hasTraitData = () => Object.keys(state.data?.details?.traits || {}).length > 0;
+
+// 羈絆列：顯示這組英雄啟動的羈絆
+function traitBar(units, { all = false } = {}) {
+  if (!hasTraitData()) return '';
+  const list = activeTraits(units, state.data.details.champions, state.data.details.traits).filter((t) => all || t.active);
+  if (!list.length) return '';
+  return `<div class="traits">${list.map((t) => {
+    const img = state.data.details.traits[t.name]?.image;
+    const lv = t.active ? t.active.count : (t.next?.count ?? '');
+    return `<span class="trait s${t.style}" title="${esc(t.name)} ${t.count}${lv ? `/${lv}` : ''}${t.next ? `（再 ${t.next.count - t.count} 隻升級）` : ''}">${img ? `<img src="${esc(img)}" alt="">` : ''}${esc(t.name)}<b>${t.count}</b></span>`;
+  }).join('')}</div>`;
+}
+
+function unlockNotes(units) {
+  const locked = units.filter((u) => champLock(u));
+  if (!locked.length) return '';
+  return `<div class="unlocks">${locked.map((u) => `<div class="unlock-row"><span class="lock-tag">🔒 ${esc(u)}</span>${champLock(u).map(esc).join('；')}</div>`).join('')}</div>`;
+}
+
+function labCtx() {
+  const d = state.data.details;
+  return { champs: d.champions, traits: d.traits, strength: (state._strength ||= unitStrength(state.data.comps)) };
+}
+
+function evolutionHtml(units) {
+  const steps = transitions(units, labCtx());
+  return `<div class="evo">${steps.map((st, i) => `
+    <div class="evo-step">
+      <div class="evo-label"><b>${st.size}</b><span>${i === steps.length - 1 ? '大成' : `人口${st.maxCost ? `・≤${st.maxCost} 費` : ''}`}</span></div>
+      <div class="evo-body">
+        <div class="units small">${st.units.map((u) => unitHtml(u, false).replace('class="unit', `class="unit${st.keep.includes(u) ? '' : ' temp'}`)).join('')}</div>
+        ${traitBar(st.units)}
+      </div>
+    </div>`).join('')}
+    <p class="hint">暗色的是過渡用的棋子，之後會換掉；亮的會一路留到大成。</p>
+  </div>`;
+}
+
+// ---------- 實驗室：自創陣容 ----------
+
+function labView() {
+  if (!hasTraitData()) return empty('還沒有羈絆資料', '下次資料更新後就能使用陣容實驗室。');
+  const d = state.data.details;
+  const L = state.lab;
+  const names = Object.keys(d.champions).filter((n) => d.champions[n].traits?.length)
+    .sort((a, b) => (d.champions[a].cost || 0) - (d.champions[b].cost || 0) || a.localeCompare(b, 'zh-Hant'));
+  const results = state.labResults;
+  return `<section class="lab">
+    <h3 class="sec-title">// 陣容實驗室：用排列組合找羈絆最完整的組合</h3>
+    <div class="lab-row"><span class="lab-label">人口</span>${[7, 8, 9, 10].map((n) => `<button type="button" class="chip" data-lab-size="${n}" aria-pressed="${L.size === n}">${n}</button>`).join('')}</div>
+    <div class="lab-row"><span class="lab-label">指定英雄</span>
+      <div class="lab-anchors">${L.anchors.map((a) => `<button type="button" class="hand-chip" data-lab-remove="${esc(a)}" title="移除">${esc(a)}<span>×</span></button>`).join('') || '<span class="hint" style="margin:0">（可不選，最多 3 位）</span>'}</div>
+    </div>
+    <div class="lab-picker">${names.map((n) => `<button type="button" class="pick${L.anchors.includes(n) ? ' on' : ''}" data-lab-add="${esc(n)}">${unitHtml(n)}</button>`).join('')}</div>
+    <div class="lab-row">
+      <label class="lab-check"><input type="checkbox" data-lab-unlock ${L.unlock ? 'checked' : ''}> 可以用需解鎖的英雄</label>
+      <button type="button" class="go" data-lab-go>▶ 產生陣容</button>
+    </div>
+  </section>
+  ${results ? (results.length ? results.map((r, i) => labCard(r, i)).join('') : empty('找不到符合的組合', '換幾位指定英雄，或允許需解鎖的英雄試試。')) : ''}`;
+}
+
+function labCard(r, i) {
+  const near = closestComp(r.units, state.data.comps);
+  const novelty = !near || near.overlap <= Math.floor(r.units.length / 2)
+    ? '<span class="tag new">全新組合</span>'
+    : `<span class="tag">近似：${esc(near.comp.name)}（${near.overlap} 隻相同）</span>`;
+  const key = `lab:${r.units.join('|')}`;
+  return `<article class="card t-C lab-card">
+    <div class="card-head"><span class="tier tier-C">EXP</span><h2>實驗陣容 ${i + 1}</h2><span class="rank">${String(i + 1).padStart(2, '0')}</span></div>
+    <div class="lab-tags">${novelty}<span class="tag">羈絆分數 ${r.score.toFixed(1)}</span></div>
+    ${traitBar(r.units)}
+    <div class="units">${r.units.map((u) => unitHtml(u, state.lab.anchors.includes(u))).join('')}</div>
+    ${unlockNotes(r.units)}
+    <button type="button" class="evo-btn" data-evo="${esc(key)}" aria-expanded="${state.open.has(key)}">${state.open.has(key) ? '▾ 收起過渡陣容' : '▸ 過渡陣容：4／6／8 人口怎麼排'}</button>
+    ${state.open.has(key) ? evolutionHtml(r.units) : ''}
+  </article>`;
+}
+
+function runLab() {
+  const ctx = labCtx();
+  state.labResults = searchBoards({ ...ctx, size: state.lab.size, anchors: state.lab.anchors, allowUnlock: state.lab.unlock, results: 6 });
+}
 function itemDetail(name) { return state.data?.details?.items?.[name] || null; }
 function augDesc(name) { return state.data?.details?.augments?.[name]?.desc || ''; }
 const typeLabel = (t) => TYPE_LABEL[t] || t;
@@ -87,7 +175,8 @@ function unitHtml(name, carry = false) {
     ? `<img src="${esc(src)}" alt="" loading="lazy" data-ph="${esc(name[0] || '?')}">`
     : `<div class="ph">${esc(name[0] || '?')}</div>`;
   const cost = champCost(name);
-  return `<div class="unit${carry ? ' carry' : ''}${cost ? ` c${Math.min(cost, 6)}` : ''}" title="${esc(name)}${cost ? `（${cost} 費）` : ''}">${pic}<span>${esc(name)}</span></div>`;
+  const lock = champLock(name);
+  return `<div class="unit${carry ? ' carry' : ''}${cost ? ` c${Math.min(cost, 6)}` : ''}${lock ? ' locked' : ''}" title="${esc(name)}${cost ? `（${cost} 費）` : ''}${lock ? `\n需解鎖：${esc(lock.join(' '))}` : ''}">${pic}<span>${esc(name)}</span></div>`;
 }
 
 function itemHtml(name) {
@@ -135,6 +224,11 @@ const views = {
     render: () => forgeView(),
   },
 
+  lab: {
+    filters: () => '',
+    render: () => labView(),
+  },
+
   heroes: {
     filters: () => (state.hero ? '' : chips('heroes', [['all', '全部'], ['carry', '主力'], ['1', '1費'], ['2', '2費'], ['3', '3費'], ['4', '4費'], ['5', '5費+']])),
     render: (q) => (state.hero ? heroDetail(state.hero) : heroGrid(q)),
@@ -155,10 +249,14 @@ const views = {
             <span>WIN 吃雞<b>${pct(c.winRate)}</b></span>
             <span>GAMES 場次<b>${fmt(c.games)}</b></span>
           </div>
+          ${traitBar(c.units)}
           <div class="units">${c.units.map((u) => unitHtml(u, carryNames.has(u))).join('')}</div>
           ${c.carries.length ? `<div class="carries">${c.carries.map((x) => `
             <div class="carry-row"><span class="who">${esc(x.unit)}</span><div class="items">${x.items.map(itemHtml).join('')}</div></div>`).join('')}
           </div>` : ''}
+          ${unlockNotes(c.units)}
+          ${hasTraitData() ? `<button type="button" class="evo-btn" data-evo="${esc(c.name)}" aria-expanded="${state.open.has(c.name)}">${state.open.has(c.name) ? '▾ 收起過渡陣容' : '▸ 過渡陣容：4／6／8 人口怎麼排'}</button>
+          ${state.open.has(c.name) ? evolutionHtml(c.units) : ''}` : ''}
         </article>`;
     },
   },
@@ -301,7 +399,9 @@ function heroDetail(name) {
   return `<button type="button" class="back" data-hero-back>← 所有英雄</button>
   <article class="card t-S hero-card">
     <div class="card-head hero-head">${unitHtml(h.name, h.carryIn > 0)}
-      <div><h2>${esc(h.name)}</h2><p class="hero-meta">${h.cost ? `${h.cost} 費・` : ''}出現在 ${h.comps.length} 個陣容${h.carryIn ? `・其中 ${h.carryIn} 個當主力` : ''}</p></div></div>
+      <div><h2>${esc(h.name)}</h2><p class="hero-meta">${h.cost ? `${h.cost} 費・` : ''}出現在 ${h.comps.length} 個陣容${h.carryIn ? `・其中 ${h.carryIn} 個當主力` : ''}</p>
+      ${(state.data.details?.champions?.[h.name]?.traits || []).length ? `<p class="hero-traits">${state.data.details.champions[h.name].traits.map(esc).join('・')}</p>` : ''}</div></div>
+    ${unlockNotes([h.name])}
     ${h.builds.length ? `<div class="carries">${h.builds.map((x, i) => `
       <div class="carry-row"><span class="who">${i === 0 ? '推薦' : `備選 ${i}`}</span><div class="items">${x.items.map(itemHtml).join('')}</div></div>
       <div class="holders">用於：${x.comps.map(esc).join('、')}${x.bestAvg != null ? `（最佳平均名次 ${esc(x.bestAvg)}）` : ''}</div>`).join('')}
@@ -362,6 +462,8 @@ async function init(bust = false, quiet = false) {
     const data = await load(bust);
     if (quiet && state.data && data.meta?.updatedAt === state.data.meta?.updatedAt) return;
     state.data = data;
+    state._strength = null;
+    state.labResults = null;
     renderMeta();
     render();
   } catch (e) {
@@ -400,6 +502,22 @@ $('#view').addEventListener('click', (e) => {
   } else if (t.hasAttribute('data-forge-clear')) {
     state.forge = [];
     store.set('forge', state.forge);
+  } else if (t.dataset.evo != null) {
+    const k = t.dataset.evo;
+    if (state.open.has(k)) state.open.delete(k); else state.open.add(k);
+  } else if (t.dataset.labSize != null) {
+    state.lab.size = Number(t.dataset.labSize); store.set('lab', state.lab);
+  } else if (t.dataset.labAdd != null) {
+    const n = t.dataset.labAdd;
+    if (state.lab.anchors.includes(n)) state.lab.anchors = state.lab.anchors.filter((x) => x !== n);
+    else if (state.lab.anchors.length < 3) state.lab.anchors.push(n);
+    store.set('lab', state.lab);
+  } else if (t.dataset.labRemove != null) {
+    state.lab.anchors = state.lab.anchors.filter((x) => x !== t.dataset.labRemove); store.set('lab', state.lab);
+  } else if (t.hasAttribute('data-lab-go')) {
+    t.textContent = '計算中…';
+    setTimeout(() => { runLab(); render(); }, 20);
+    return;
   } else if (t.dataset.hero != null) {
     state.hero = t.dataset.hero;
     window.scrollTo(0, 0);
@@ -407,6 +525,9 @@ $('#view').addEventListener('click', (e) => {
     state.hero = null;
   } else return;
   render();
+});
+$('#view').addEventListener('change', (e) => {
+  if (e.target.matches('[data-lab-unlock]')) { state.lab.unlock = e.target.checked; store.set('lab', state.lab); }
 });
 // 右鍵減少散件
 $('#view').addEventListener('contextmenu', (e) => {

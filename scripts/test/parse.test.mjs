@@ -113,3 +113,24 @@ test('OP.GG 網頁內嵌資料：圖片、費用、說明、合成', async () =>
   assert.equal(details.champions['艾希'].cost, 2);
   assert.ok(details.augments['潘朵拉的道具'].desc);
 });
+
+test('tables：羈絆、解鎖、合成（含格式不同的欄位）', async () => {
+  const { enrichFromTables } = await import('../fetch-data.mjs');
+  const icons = { champions: {}, items: {} };
+  const details = { champions: {}, items: {}, augments: {}, traits: {} };
+  enrichFromTables({
+    traits: [
+      { name: '海灘流行樂', levels: [{ count: 3, style: 2 }, { count: 5, style: 3 }] },
+      { name: '獨行', levels: { a: { count: 1, style: 4 } } },
+      { name: '壞資料', levels: 'x' },
+    ],
+    champions: [{ name: '艾希', cost: 2, imageUrl: 'u', unlock: ['裝備2件道具'], traits: [{ trait: 0 }, { trait: 1 }, { trait: 9 }] }],
+    items: [{ name: '無盡之刃', componentItems: [{ name: '暴風之劍', imageUrl: 'a' }, { name: '格鬥手套', imageUrl: 'b' }] }],
+  }, icons, details);
+  assert.deepEqual(details.champions['艾希'].traits, ['海灘流行樂', '獨行']);
+  assert.deepEqual(details.champions['艾希'].unlock, ['裝備2件道具']);
+  assert.equal(details.traits['獨行'].levels[0].count, 1);
+  assert.deepEqual(details.traits['壞資料'].levels, []);
+  assert.deepEqual(details.items['無盡之刃'].from, ['暴風之劍', '格鬥手套']);
+  assert.equal(icons.items['暴風之劍'], 'a');
+});
