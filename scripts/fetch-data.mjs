@@ -15,7 +15,7 @@ import {
   parseTables, parseTitle, parsePatch, parseSet, num, columnIndex,
   parseCarryItems, splitList,
 } from './lib/markdown.mjs';
-import { extractAssets, mergeAssets, extractTables, cleanDescription, extractChampionList } from './lib/opgg-html.mjs';
+import { extractAssets, mergeAssets, extractTables, cleanDescription, extractChampionList, extractPayload, compExtras, matchExtra, extractBoard, extractElite } from './lib/opgg-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.join(ROOT, 'app', 'data');
@@ -194,12 +194,14 @@ export function buildChampionBuilds(comps) {
 
 async function fetchOpggAssets() {
   const list = [];
+  let compsPayload = null; // 陣容頁內嵌的完整陣容資料（OP 評級、每位英雄的出裝與星級）
   let assetsChampList = null; // 英雄頁的英雄清單（含羈絆名稱）
   const tablesList = []; // 每一頁的 tables 各自獨立（羈絆編號只在同一頁內有效）
   for (const page of [...Object.values(PAGES), ...EXTRA_PAGES]) {
     const url = `https://op.gg/${LOCALE}/${page.replace(/\.md$/, '')}`;
     try {
       const html = await fetchText(url, { retries: 2, accept: 'text/html,application/xhtml+xml' });
+      if (page === PAGES.comps) compsPayload = extractPayload(html, (v) => Array.isArray(v.comps));
       list.push(extractAssets(html));
       const t = extractTables(html);
       const champList = extractChampionList(html);
@@ -216,6 +218,7 @@ async function fetchOpggAssets() {
   const assets = mergeAssets(...list);
   assets.tables = tablesList;
   assets.champList = assetsChampList || [];
+  assets.compsPayload = compsPayload;
   if (assetsChampList) console.log(`英雄頁：${assetsChampList.length} 位英雄`);
   return assets;
 }
@@ -433,6 +436,52 @@ async function check() {
   await setOutput({ needs_update: d.needs, reason: d.reason, patch: patch || '' });
 }
 
+/** 每個陣容的詳細頁抓推薦站位（一頁一頁慢慢抓，失敗就略過） */
+async function fetchBoards(ids) {
+  const out = {};
+  let ok = 0;
+  for (const [name, id] of ids) {
+    try {
+      const html = await fetchText(`https://op.gg/${LOCALE}/tft/meta-trends/comps/${id}`, { retries: 2, accept: 'text/html,application/xhtml+xml' });
+      const b = extractBoard(html);
+      if (b) { out[name] = b; ok++; }
+    } catch (e) {
+      console.warn(`⚠ 站位抓取失敗 ${name}：${e.message}`);
+    }
+    await sleep(1000);
+  }
+  console.log(`推薦站位：${ok}/${ids.length} 個陣容`);
+  return out;
+}
+
+/** 菁英推薦：濾掉跟 OP.GG 統計陣容重複的（同一個主力、核心裝備重疊 2 件以上，或名稱相同） */
+export function dedupeElite(elite, comps) {
+  const seen = new Set();
+  const out = [];
+  for (const e of elite) {
+    const key = `${e.title}|${e.carry?.name}`;
+    if (seen.has(e.id) || seen.has(key)) continue;
+    seen.add(e.id); seen.add(key);
+    const dup = comps.find((c) => c.name.replace(/\s+/g, '') === e.title.replace(/\s+/g, '')
+      || c.carries.some((x) => x.unit === e.carry?.name && x.items.filter((i) => e.coreItems.includes(i)).length >= 2));
+    if (dup) { dup.elite = { tier: e.tier, title: e.title, opMark: e.opMark }; continue; }
+    out.push(e);
+  }
+  return out;
+}
+
+async function fetchElite() {
+  try {
+    const html = await fetchText(`https://op.gg/${LOCALE}/tft/challenger-picks`, { retries: 2, accept: 'text/html,application/xhtml+xml' });
+    const list = extractElite(html);
+    console.log(`菁英推薦：${list.length} 個陣容`);
+    return list;
+  } catch (e) {
+    console.warn(`⚠ 無法取得菁英推薦：${e.message}`);
+    return [];
+  }
+}
+
 async function run({ dry }) {
   const comps$ = fetchOpgg(PAGES.comps);
   const augments$ = comps$.then(() => sleep(800)).then(() => fetchOpgg(PAGES.augments));
@@ -446,6 +495,23 @@ async function run({ dry }) {
   const augments = buildAugments(augPage.md);
   const items = buildItems(itemPage.md);
   const builds = buildChampionBuilds(comps);
+
+  // 陣容補充資料：OP 綜合評級與分數、每位英雄的完整出裝與星級
+  const extras = compExtras(opggAssets.compsPayload);
+  let extraHit = 0;
+  for (const c of comps) {
+    const x = matchExtra(c, extras);
+    if (!x) continue;
+    extraHit++;
+    Object.assign(c, { opTier: x.opTier, opRank: x.opRank, score: x.score, top2: x.top2, level: x.level, reroll: x.reroll, difficulty: x.difficulty, lineup: x.units, opggId: x.id });
+  }
+  console.log(`陣容補充資料：${extraHit}/${comps.length}`);
+  // 推薦站位（各陣容詳細頁）
+  const boards = await fetchBoards(comps.filter((c) => c.opggId).map((c) => [c.name, c.opggId]));
+  for (const c of comps) if (boards[c.name]) c.board = boards[c.name];
+  // 菁英推薦（濾掉和統計陣容重複的；重複的在統計陣容上標記）
+  const elite = dedupeElite(await fetchElite(), comps);
+  console.log(`菁英推薦（去重後）：${elite.length}、與統計陣容重疊 ${comps.filter((c) => c.elite).length}`);
   const allUnits = [...new Set(comps.flatMap((c) => c.units))];
   const { icons, details } = buildAssets(opggAssets, rawIcons.items, pickChampionIcons(rawIcons.sets, allUnits));
   // 有羈絆資料最多的頁面先處理，其他頁補上缺的英雄
@@ -501,6 +567,7 @@ async function run({ dry }) {
     w('builds.json', builds),
     w('icons.json', icons),
     w('details.json', details),
+    w('elite.json', elite),
   ]);
   await w('meta.json', meta); // 最後寫 meta，代表整組資料完成
   console.log('✅ 已寫入 app/data/');
