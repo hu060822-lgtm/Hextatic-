@@ -246,7 +246,7 @@ function augHelper() {
     }).join('')}</div>
     ${ranked.length ? `<ol class="aug-rank">${ranked.map((r, i) => `<li class="${i === 0 ? 'best' : ''}">
       <div class="aug-rank-head">${i === 0 ? '<span class="tag hot">推薦</span>' : `<span class="tag">#${i + 1}</span>`}${icon(r.name)}<strong>${esc(r.name)}</strong>
-        <span class="aug-score" title="推薦分數">${r.score}${i > 0 && top != null ? `<i>（-${top - r.score}）</i>` : ''}</span></div>
+        <span class="aug-score" title="推薦分數">${r.score}${i > 0 && top != null ? `<i>（${top === r.score ? '同分' : `-${top - r.score}`}）</i>` : ''}</span></div>
       <ul class="aug-why">${r.reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </li>`).join('')}</ol>` : `<p class="hint">遊戲出現海克斯選擇時，用搜尋框找名字，按「選」把 2～3 個選項加進來就會排出推薦。${basis.comp ? '' : '先釘選陣容或在規劃器排好陣容，推薦會考慮羈絆是否搭配。'}</p>`}
   </section>`;
