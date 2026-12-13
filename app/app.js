@@ -39,6 +39,7 @@ const state = {
   augPicks: (store.get('augPicks', []) || []).filter((x) => typeof x === 'string').slice(0, 3), // 海克斯三選一：手上的選項
   augBasis: store.get('augBasis', 'auto'), // 依據哪個陣容推薦
   open: new Set(), // 展開過渡陣容的卡片
+  evoStyle: {}, // 規劃器的過渡方案（平衡／穩血／省錢）
   data: null,
 };
 
@@ -141,7 +142,7 @@ function post(type, args) {
 
 let workerReady = null; // 這份資料已送進 worker 的 Promise
 async function compute(type, args) {
-  const local = () => (type === 'lab' ? generateComps({ ...labCtx(), ...args }) : transitions(args.units, labCtx()));
+  const local = () => (type === 'lab' ? generateComps({ ...labCtx(), ...args }) : transitions(args.units, { ...labCtx(), style: args.style }));
   if (!worker) return local();
   try {
     workerReady ||= post('init', labCtx());
@@ -179,28 +180,36 @@ function unlockStepHtml(u) {
   return `<div class="unlock-step"><span class="lock-tag">🔓 解鎖 ${esc(u.unit)}</span>${parts} ${status}${extra}</div>`;
 }
 
-function evolutionHtml(units) {
-  const key = `evo:${units.join('|')}`;
+const EVO_STYLE_LABEL = [['balanced', '平衡'], ['strong', '穩血：每站最強'], ['econ', '省錢：少換棋']];
+
+/** styles 為 true 時顯示方案切換（規劃器用） */
+function evolutionHtml(units, { styles = false, id = '' } = {}) {
+  const style = styles ? (state.evoStyle[id] || 'balanced') : 'balanced';
+  const key = `evo:${style}:${units.join('|')}`;
+  const picker = styles ? `<div class="chip-group evo-styles" role="group" aria-label="過渡方案">${EVO_STYLE_LABEL.map(([v, l]) => `<button type="button" class="chip" data-evo-style="${v}" data-evo-id="${esc(id)}" aria-pressed="${style === v}">${l}</button>`).join('')}</div>` : '';
   if (!memo.has(key)) {
     if (!pending.has(key)) {
       pending.add(key);
       const gen = dataGen;
-      compute('evo', { units }).then((r) => r, () => []).then((r) => {
+      compute('evo', { units, style }).then((r) => r, () => []).then((r) => {
         pending.delete(key);
         if (gen !== dataGen) return; // 資料已更新，丟掉舊結果
         memo.set(key, r);
         render();
       });
     }
-    return '<div class="evo"><p class="hint calc">⟳ 計算過渡陣容與解鎖路線中…</p></div>';
+    return `<div class="evo">${picker}<p class="hint calc">⟳ 計算過渡陣容與解鎖路線中…</p></div>`;
   }
   const steps = memo.get(key);
   if (!steps.length) return '<div class="evo"><p class="hint">算不出過渡陣容，請重新整理再試一次。</p></div>';
-  return `<div class="evo">${steps.map((st) => `
+  const moves = (st, i) => (i === 0 ? '' : `<div class="evo-moves">${st.buy.length ? `<span class="buy">＋買 ${st.buy.map(esc).join('、')}</span>` : ''}${st.sell.length ? `<span class="sell">－賣 ${st.sell.map(esc).join('、')}</span>` : ''}${!st.buy.length && !st.sell.length ? '<span>不用換棋</span>' : ''}</div>`);
+  const gold = steps.slice(1).reduce((s, st) => s + st.sell.reduce((g, u) => g + champCost(u), 0), 0);
+  return `<div class="evo">${picker}${styles ? `<p class="hint evo-sum">這套方案中途共賣掉 ${steps.slice(1).reduce((s, st) => s + st.sell.length, 0)} 隻過渡棋子（約 ${gold} 金的 1 星棋子）。</p>` : ''}${steps.map((st, i) => `
     <div class="evo-step${st.unlocks ? ' unlock' : ''}">
       <div class="evo-label"><b>${st.size}</b><span>${st.final ? '大成' : st.unlocks ? '解鎖站' : `人口${st.maxCost ? `・≤${st.maxCost} 費` : ''}`}</span></div>
       <div class="evo-body">
         ${st.unlocks ? st.unlocks.map(unlockStepHtml).join('') : ''}
+        ${moves(st, i)}
         <div class="units small">${st.units.map((u) => unitHtml(u, false).replace('class="unit', `class="unit${st.keep.includes(u) ? '' : ' temp'}`)).join('')}</div>
         ${traitBar(st.units)}
       </div>
@@ -392,7 +401,7 @@ function plannerView() {
   </section>
   ${unlockNotes(names)}
   ${names.length >= 3 ? `<button type="button" class="evo-btn" data-evo="planner" aria-expanded="${state.open.has('planner')}">${state.open.has('planner') ? '▾ 收起過渡陣容' : '▸ 這個陣容的過渡陣容與解鎖路線'}</button>
-  ${state.open.has('planner') ? evolutionHtml(names) : ''}` : ''}
+  ${state.open.has('planner') ? evolutionHtml(names, { styles: true, id: 'planner' }) : ''}` : ''}
   <section class="card t-C plan-saves">
     <div class="card-head"><h2>我的陣容</h2><span class="rank">${String(state.planSaved.length).padStart(2, '0')}</span></div>
     <div class="lab-row">
@@ -455,6 +464,7 @@ function plannerCompact() {
     <div class="compact-items">${sorted.filter((u) => u.items.length).map((u) => `
       <div class="carry-row"><span class="who">${esc(u.name)}</span><div class="items icons-only">${u.items.map(itemHtml).join('')}</div></div>`).join('')}
     </div>
+    <button type="button" class="evo-btn" data-open-pinned>▸ 打開詳細：棋盤、裝備、過渡陣容</button>
   </article>`;
 }
 
@@ -750,7 +760,27 @@ function compactView() {
     <div class="compact-items">${c.carries.map((x) => `
       <div class="carry-row"><span class="who">${esc(x.unit)}</span><div class="items icons-only">${x.items.map(itemHtml).join('')}</div></div>`).join('')}
     </div>
+    <button type="button" class="evo-btn" data-open-pinned>▸ 打開詳細：站位、完整出裝、過渡陣容</button>
   </article>`;
+}
+
+/** 從精簡模式打開釘選陣容的完整介面：離開精簡模式、切到對應分頁、展開站位／出裝與過渡陣容 */
+function openPinned() {
+  const planner = state.pinned === '@planner';
+  const c = !planner && findComp(state.pinned);
+  if (!planner && !c) return;
+  state.compact = false;
+  store.set('compact', false);
+  state.hero = null;
+  state.tab = planner ? 'planner' : 'comps';
+  store.set('tab', state.tab);
+  if (planner) state.open.add('planner');
+  else { state.open.add(`setup:${c.name}`); state.open.add(c.name); state.filters.comps = 'all'; }
+  render();
+  requestAnimationFrame(() => {
+    const el = planner ? document.querySelector('.plan-head') : document.querySelector(`article.card[data-comp="${CSS.escape(c.name)}"]`);
+    el?.scrollIntoView({ block: 'start' });
+  });
 }
 
 // ---------- 散件反查 ----------
@@ -964,6 +994,11 @@ $('#view').addEventListener('click', (e) => {
   } else if (t.hasAttribute('data-forge-clear')) {
     state.forge = [];
     store.set('forge', state.forge);
+  } else if (t.hasAttribute('data-open-pinned')) {
+    openPinned();
+    return;
+  } else if (t.dataset.evoStyle != null) {
+    state.evoStyle[t.dataset.evoId] = t.dataset.evoStyle;
   } else if (t.dataset.setup != null) {
     const k = `setup:${t.dataset.setup}`;
     if (state.open.has(k)) state.open.delete(k); else state.open.add(k);

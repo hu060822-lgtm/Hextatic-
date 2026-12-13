@@ -8,7 +8,7 @@ self.onmessage = (e) => {
     if (type === 'init') { ctx = args; self.postMessage({ id, result: true }); return; }
     if (!ctx) throw new Error('尚未載入資料');
     const result = type === 'lab' ? generateComps({ ...ctx, ...args })
-      : type === 'evo' ? transitions(args.units, ctx)
+      : type === 'evo' ? transitions(args.units, { ...ctx, style: args.style })
         : null;
     self.postMessage({ id, result });
   } catch (err) {

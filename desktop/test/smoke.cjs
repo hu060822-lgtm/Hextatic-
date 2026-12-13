@@ -183,6 +183,14 @@ const check = (name, ok, extra = '') => { results.push({ name, ok }); console.lo
   const hAfter = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getBounds().height);
   check('離開精簡模式恢復大小', Math.abs(hAfter - hBefore) < 4, `${hAfter}`);
 
+  // 精簡模式直接打開釘選陣容的詳細介面
+  await win.click('#compact');
+  await win.waitForTimeout(800);
+  await win.click('[data-open-pinned]');
+  await win.waitForSelector('article.card.pinned .evo-step', { timeout: 20000 }).catch(() => {});
+  const hOpen = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getBounds().height);
+  check('從精簡模式打開釘選陣容詳細', (await win.locator('article.card.pinned .evo-step').count()) > 0 && Math.abs(hOpen - hBefore) < 4, `視窗 ${hOpen}`);
+
   // 透明度滑桿
   await win.click('[data-tab=comps]');
   await win.fill('#op', '60');
