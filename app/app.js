@@ -1,5 +1,5 @@
 // Hextatic 聯盟戰棋攻略：網頁版、Chrome 擴充功能、桌面版共用同一份程式
-import { recipesOf, componentsOf, craftableNow, recommendComps, heroIndex, activeTraits, unitStrength, generateComps, transitions, closestComp } from './features.js';
+import { recipesOf, componentsOf, craftableNow, recommendComps, heroIndex, activeTraits, unitStrength, generateComps, transitions, closestComp, plannerTraits, planCost, planFromComp, firstEmptyHex, sanitizePlan, emblemTrait, MAX_ITEMS } from './features.js';
 
 const REMOTE = 'https://raw.githubusercontent.com/hu060822-lgtm/Hextatic-/main/app/data/';
 const isExtension = location.protocol === 'chrome-extension:' || location.protocol === 'moz-extension:';
@@ -20,18 +20,22 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 略過 */ } },
 };
 
-const TABS = ['comps', 'lab', 'forge', 'heroes', 'items', 'augments'];
+const TABS = ['comps', 'planner', 'lab', 'forge', 'heroes', 'items', 'augments'];
 const savedTab = store.get('tab', null) ?? localStorage.getItem('tab');
 const state = {
   tab: TABS.includes(savedTab) ? savedTab : savedTab === 'builds' ? 'heroes' : 'comps',
   q: '',
-  filters: { comps: 'all', items: 'all', augments: 'all', rarity: 'all', heroes: 'all' },
+  filters: { comps: 'all', items: 'all', augments: 'all', rarity: 'all', heroes: 'all', planner: 'all', planItems: null },
   pinned: store.get('pinned', null), // 釘選的陣容名稱
   compact: store.get('compact', false), // 精簡模式
   forge: store.get('forge', []), // 散件反查：手上的散件
   hero: null, // 英雄頁：目前打開的英雄
   lab: store.get('lab', { size: 8, anchors: [], unlock: false }), // 實驗室設定
   labResults: null,
+  plan: sanitizePlan(store.get('planner', [])), // 陣容規劃器：棋盤上的英雄 { name, x, y, star, items }
+  planSel: null, // 選取的格子 "x,y"
+  planSaved: Array.isArray(store.get('plannerSaved', [])) ? store.get('plannerSaved', []) : [],
+  planConfirm: null, // 再按一次才刪除的存檔名稱
   open: new Set(), // 展開過渡陣容的卡片
   data: null,
 };
@@ -92,12 +96,14 @@ const hasTraitData = () => Object.keys(state.data?.details?.traits || {}).length
 // 羈絆列：顯示這組英雄啟動的羈絆
 function traitBar(units, { all = false } = {}) {
   if (!hasTraitData()) return '';
-  const list = activeTraits(units, state.data.details.champions, state.data.details.traits).filter((t) => all || t.active);
+  return traitList(activeTraits(units, state.data.details.champions, state.data.details.traits).filter((t) => all || t.active));
+}
+function traitList(list, next = false) {
   if (!list.length) return '';
   return `<div class="traits">${list.map((t) => {
     const img = state.data.details.traits[t.name]?.image;
     const lv = t.active ? t.active.count : (t.next?.count ?? '');
-    return `<span class="trait s${t.style}${t.unique ? ' unique' : ''}" title="${esc(t.name)} ${t.count}${lv ? `/${lv}` : ''}${t.next ? `（再 ${t.next.count - t.count} 隻升級）` : ''}">${img ? `<img src="${esc(img)}" alt="">` : ''}${esc(t.name)}<b>${t.count}</b></span>`;
+    return `<span class="trait s${t.style}${t.unique ? ' unique' : ''}" title="${esc(t.name)} ${t.count}${lv ? `/${lv}` : ''}${t.next ? `（再 ${t.next.count - t.count} 隻升級）` : ''}">${img ? `<img src="${esc(img)}" alt="">` : ''}${esc(t.name)}<b>${t.count}${next && t.next ? `<i>/${t.next.count}</i>` : ''}</b></span>`;
   }).join('')}</div>`;
 }
 
@@ -201,6 +207,212 @@ function evolutionHtml(units) {
   </div>`;
 }
 
+// ---------- 陣容規劃器：自己排陣容、星級與裝備 ----------
+
+const PLAN_COSTS = [['all', '全部'], ['1', '1費'], ['2', '2費'], ['3', '3費'], ['4', '4費'], ['5', '5費'], ['7', '7費+']];
+const planAt = (k) => state.plan.find((u) => `${u.x},${u.y}` === k) || null;
+const savePlan = () => store.set('planner', state.plan);
+
+/** 規劃器可用的裝備分類：依 OP.GG 的類型，加上只在合成表裡出現的成裝 */
+function planItemGroups() {
+  return cached('planItems', () => {
+    const groups = new Map();
+    const add = (type, name) => {
+      if (!groups.has(type)) groups.set(type, []);
+      if (!groups.get(type).includes(name)) groups.get(type).push(name);
+    };
+    for (const i of state.data.items) if (i.type !== 'component') add(i.type || '其他', i.name);
+    const listed = new Set(state.data.items.map((i) => i.name));
+    for (const [n, d] of Object.entries(state.data.details?.items || {})) {
+      if (listed.has(n)) continue;
+      if (emblemTrait(n, state.data.details?.traits)) add('徽章', n);
+      else if (d.from?.length) add('完整道具', n);
+    }
+    return groups;
+  });
+}
+
+function planTraitsOf(units) {
+  const d = state.data.details;
+  return plannerTraits(units, d.champions, d.traits);
+}
+
+function plannerBoard() {
+  const sel = state.planSel;
+  const rows = [4, 3, 2, 1].map((y, r) => `<div class="hex-row${r % 2 ? ' shift' : ''}">${[1, 2, 3, 4, 5, 6, 7].map((x) => {
+    const k = `${x},${y}`;
+    const u = planAt(k);
+    const on = sel === k ? ' sel' : '';
+    if (!u) return `<button type="button" class="hex blank plan-hex${on}" data-plan-hex="${k}" aria-label="空格 ${k}"></button>`;
+    const src = champIcon(u.name);
+    const cost = champCost(u.name);
+    return `<button type="button" class="hex plan-hex${cost ? ` c${Math.min(cost, 6)}` : ''}${on}" data-plan-hex="${k}" draggable="true" title="${esc(u.name)} ${u.star}★${u.items.length ? `：${esc(u.items.join('、'))}` : ''}">
+      ${src ? `<img src="${esc(src)}" alt="" draggable="false" data-ph="${esc(u.name[0])}">` : `<div class="ph">${esc(u.name[0])}</div>`}
+      <span class="stars s${u.star}">${'★'.repeat(u.star)}</span>
+      ${u.items.length ? `<span class="hex-items">${u.items.map((i) => (itemIcon(i) ? `<img src="${esc(itemIcon(i))}" alt="${esc(i)}" draggable="false">` : '<i class="dot"></i>')).join('')}</span>` : ''}
+    </button>`;
+  }).join('')}</div>`).join('');
+  return `<div class="board plan-board" aria-label="陣容規劃棋盤"><div class="board-front">▲ 前排（面對敵人）</div>${rows}</div>`;
+}
+
+function plannerEditor() {
+  const u = state.planSel && planAt(state.planSel);
+  if (!u) {
+    return `<p class="hint plan-tip">${state.planSel ? '▸ 已選空格：從下方點一位英雄放到這格。' : '點英雄加到棋盤；點棋盤上的英雄設定星級與裝備。可以拖曳換位置，把裝備拖到英雄身上也行。'}</p>`;
+  }
+  const d = state.data.details;
+  const c = d.champions[u.name] || {};
+  const own = new Set(c.traits || []);
+  const hero = heroes().find((h) => h.name === u.name);
+  const rec = hero?.builds?.[0]?.items || [];
+  const groups = planItemGroups();
+  const types = [...groups.keys()];
+  const cat = types.includes(state.filters.planItems) ? state.filters.planItems : types[0];
+  const q = state.q.trim().toLowerCase();
+  const list = (groups.get(cat) || []).filter((n) => !q || n.toLowerCase().includes(q));
+  const full = u.items.length >= MAX_ITEMS;
+  return `<section class="card t-A plan-editor">
+    <div class="card-head">${unitHtml(u.name, u.items.length > 0)}
+      <div class="plan-who"><h2>${esc(u.name)}</h2><p class="hero-meta">${c.cost ? `${c.cost} 費・` : ''}${[...own].map(esc).join('・')}</p></div>
+      <button type="button" class="chip danger" data-plan-del title="從棋盤移除（Delete 鍵）">移除</button></div>
+    <div class="lab-row"><span class="lab-label">星級</span>${[1, 2, 3].map((n) => `<button type="button" class="chip star-chip" data-plan-star="${n}" aria-pressed="${u.star === n}">${'★'.repeat(n)}</button>`).join('')}
+      <span class="plan-copies">需要 ${[1, 3, 9][u.star - 1]} 隻・${(c.cost || 0) * [1, 3, 9][u.star - 1]} 金</span></div>
+    <div class="lab-row"><span class="lab-label">裝備</span>
+      <div class="plan-slots">${[0, 1, 2].map((i) => {
+        const it = u.items[i];
+        if (!it) return '<span class="plan-slot empty" title="從下方選裝備">＋</span>';
+        const src = itemIcon(it);
+        return `<button type="button" class="plan-slot" data-plan-unequip="${i}" title="${esc(it)}（點一下卸下）">${src ? `<img src="${esc(src)}" alt="">` : `<span>${esc(it.slice(0, 2))}</span>`}<em>×</em></button>`;
+      }).join('')}</div>
+      ${rec.length ? `<button type="button" class="chip" data-plan-rec title="${esc(rec.join('、'))}">套用推薦出裝</button>` : ''}
+      ${u.items.length ? '<button type="button" class="chip" data-plan-clear-items>清空裝備</button>' : ''}
+    </div>
+    <div class="chip-group plan-cats">${types.map((t) => `<button type="button" class="chip" data-plan-cat="${esc(t)}" aria-pressed="${t === cat}">${esc(typeLabel(t))}</button>`).join('')}</div>
+    <div class="plan-items${full ? ' full' : ''}">${list.map((n) => {
+      const src = itemIcon(n);
+      const et = emblemTrait(n, d.traits);
+      const dup = et && (own.has(et) || u.items.some((i) => emblemTrait(i, d.traits) === et));
+      const det = itemDetail(n);
+      const tip = [n, det?.from?.length ? `合成：${det.from.join(' + ')}` : '', dup ? '（已經有這個羈絆）' : '', det?.desc || ''].filter(Boolean).join('\n');
+      return `<button type="button" class="plan-item" data-plan-item="${esc(n)}" draggable="true" title="${esc(tip)}" ${full || dup ? 'disabled' : ''}>${src ? `<img src="${esc(src)}" alt="" draggable="false">` : `<span>${esc(n.slice(0, 2))}</span>`}<i>${esc(n)}</i></button>`;
+    }).join('') || '<p class="hint">找不到符合的裝備。</p>'}</div>
+    ${full ? '<p class="hint">已經帶滿 3 件，點上面的裝備可以卸下。</p>' : ''}
+  </section>`;
+}
+
+function plannerView() {
+  if (!hasTraitData()) return empty('還沒有英雄與羈絆資料', '下次資料更新後就能使用陣容規劃器。');
+  const d = state.data.details;
+  const units = state.plan;
+  const names = [...new Set(units.map((u) => u.name))];
+  const f = state.filters.planner;
+  const q = state.q.trim().toLowerCase();
+  const pool = Object.keys(d.champions).filter((n) => d.champions[n].traits?.length)
+    .filter((n) => {
+      const cost = d.champions[n].cost || 0;
+      if (f !== 'all' && (f === '7' ? cost < 6 : cost !== Number(f))) return false;
+      return match(q, n, d.champions[n].traits);
+    })
+    .sort((a, b) => (d.champions[a].cost || 0) - (d.champions[b].cost || 0) || a.localeCompare(b, 'zh-Hant'));
+  const onBoard = new Set(names);
+  const traits = planTraitsOf(units);
+  const active = traits.filter((t) => t.active).length;
+  const items = units.reduce((s, u) => s + u.items.length, 0);
+  const pinned = state.pinned === '@planner';
+  const importable = state.data.comps.filter((c) => c.units?.length);
+  return `<section class="card t-S plan-head">
+    <div class="card-head"><span class="tier tier-S">DIY</span><h2>陣容規劃器</h2>
+      <button class="pin-btn" type="button" data-pin="@planner" aria-pressed="${pinned}" title="${pinned ? '取消釘選' : '釘選這個規劃（精簡模式會顯示它）'}" aria-label="釘選規劃">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M16 9V4h1V2H7v2h1v5l-2 2v2h5.2v7h1.6v-7H18v-2l-2-2z"/></svg>${pinned ? '已釘選' : ''}</button></div>
+    <div class="stats plan-stats">
+      <span>人口<b class="${units.length > 10 ? 'over' : ''}">${units.length}</b></span>
+      <span>啟動羈絆<b>${active}</b></span>
+      <span>裝備<b>${items}</b></span>
+      <span title="把每位英雄升到設定星級需要的金幣">總花費<b>${planCost(units, d.champions)}</b></span>
+    </div>
+    ${traits.length ? traitList(traits, true) : '<p class="hint">還沒有英雄，從下方挑選開始排陣容。</p>'}
+    ${plannerBoard()}
+    <div class="lab-row plan-actions">
+      <label class="plan-import"><span class="sr-only">從熱門陣容匯入</span><select data-plan-import>
+        <option value="">從熱門陣容匯入…</option>
+        ${importable.map((c) => `<option value="${esc(c.name)}">${esc(c.tier)}・${esc(c.name)}</option>`).join('')}
+      </select></label>
+      <button type="button" class="chip" data-plan-clear ${units.length ? '' : 'disabled'}>清空棋盤</button>
+    </div>
+  </section>
+  ${plannerEditor()}
+  <section class="lab">
+    <h3 class="sec-title">// 挑選英雄（點一下加到棋盤，搜尋框可找名字或羈絆）</h3>
+    <div class="lab-picker plan-picker">${pool.map((n) => `<button type="button" class="pick${onBoard.has(n) ? ' on' : ''}" data-plan-add="${esc(n)}" draggable="true" title="${esc(n)}：${esc(d.champions[n].traits.join('・'))}">${unitHtml(n)}</button>`).join('') || '<p class="hint">找不到符合的英雄。</p>'}</div>
+  </section>
+  ${unlockNotes(names)}
+  ${names.length >= 3 ? `<button type="button" class="evo-btn" data-evo="planner" aria-expanded="${state.open.has('planner')}">${state.open.has('planner') ? '▾ 收起過渡陣容' : '▸ 這個陣容的過渡陣容與解鎖路線'}</button>
+  ${state.open.has('planner') ? evolutionHtml(names) : ''}` : ''}
+  <section class="card t-C plan-saves">
+    <div class="card-head"><h2>我的陣容</h2><span class="rank">${String(state.planSaved.length).padStart(2, '0')}</span></div>
+    <div class="lab-row">
+      <label class="plan-name"><span class="sr-only">陣容名稱</span><input id="plan-name" type="text" maxlength="30" placeholder="幫這個陣容取名字_" autocomplete="off"></label>
+      <button type="button" class="go" data-plan-save ${units.length ? '' : 'disabled'}>儲存</button>
+    </div>
+    ${state.planSaved.length ? `<div class="plan-list">${state.planSaved.map((p, i) => `
+      <div class="plan-row">
+        <div class="plan-row-main"><strong>${esc(p.name)}</strong><span class="hint">${p.units.length} 隻・${esc(new Date(p.at).toLocaleDateString('zh-TW'))}</span>
+          <div class="units small">${[...new Set(p.units.map((u) => u.name))].slice(0, 10).map((n) => unitHtml(n)).join('')}</div></div>
+        <div class="plan-row-btns"><button type="button" class="chip" data-plan-load="${i}">載入</button>
+        <button type="button" class="chip danger" data-plan-remove="${i}">${state.planConfirm === p.name ? '確定刪除？' : '刪除'}</button></div>
+      </div>`).join('')}</div>` : '<p class="hint">儲存後會留在這台電腦上，下次打開還在。</p>'}
+  </section>`;
+}
+
+/** 把英雄放到棋盤：有指定空格就放那格，否則找第一個空格 */
+function planAdd(name, at) {
+  const spot = at && !planAt(`${at.x},${at.y}`) ? at : firstEmptyHex(state.plan);
+  if (!spot) { toast('棋盤已經放滿了'); return; }
+  state.plan.push({ name, star: 1, items: [], x: spot.x, y: spot.y });
+  state.planSel = `${spot.x},${spot.y}`;
+  savePlan();
+}
+
+/** 移動或交換兩格 */
+function planMove(from, to) {
+  if (from === to) return;
+  const a = planAt(from);
+  if (!a) return;
+  const b = planAt(to);
+  const [tx, ty] = to.split(',').map(Number);
+  if (b) { b.x = a.x; b.y = a.y; }
+  a.x = tx; a.y = ty;
+  state.planSel = to;
+  savePlan();
+}
+
+function planEquip(u, item) {
+  if (!u || u.items.length >= MAX_ITEMS) return false;
+  const d = state.data.details;
+  const et = emblemTrait(item, d.traits);
+  if (et && ((d.champions[u.name]?.traits || []).includes(et) || u.items.some((i) => emblemTrait(i, d.traits) === et))) {
+    toast(`${u.name} 已經有「${et}」羈絆了`);
+    return false;
+  }
+  u.items.push(item);
+  savePlan();
+  return true;
+}
+
+function plannerCompact() {
+  const units = state.plan;
+  if (!units.length) return empty('規劃器還是空的', '到「規劃器」分頁排好陣容後再回來。');
+  const sorted = [...units].sort((a, b) => b.items.length - a.items.length || b.star - a.star);
+  return `<article class="compact-card t-S">
+    <div class="compact-head"><span class="tier tier-S">DIY</span><strong>我的規劃</strong><span class="compact-avg">${units.length} 人口</span></div>
+    ${traitList(planTraitsOf(units).filter((t) => t.active))}
+    <div class="units small">${sorted.map((u) => unitHtml(u.name, u.items.length > 0).replace(/<\/div>$/, `${u.star > 1 ? `<i class="u-star">${'★'.repeat(u.star)}</i>` : ''}</div>`)).join('')}</div>
+    <div class="compact-items">${sorted.filter((u) => u.items.length).map((u) => `
+      <div class="carry-row"><span class="who">${esc(u.name)}</span><div class="items icons-only">${u.items.map(itemHtml).join('')}</div></div>`).join('')}
+    </div>
+  </article>`;
+}
+
 // ---------- 實驗室：自創陣容 ----------
 
 function labView() {
@@ -237,6 +449,7 @@ function labCard(r, i) {
     ${traitBar(r.units)}
     <div class="units">${r.units.map((u) => unitHtml(u, state.lab.anchors.includes(u))).join('')}</div>
     ${unlockNotes(r.units)}
+    <button type="button" class="evo-btn" data-plan-lab="${esc(r.units.join('|'))}">✎ 帶到規劃器排站位與裝備</button>
     <button type="button" class="evo-btn" data-evo="${esc(key)}" aria-expanded="${state.open.has(key)}">${state.open.has(key) ? '▾ 收起過渡陣容' : '▸ 過渡陣容與解鎖路線'}</button>
     ${state.open.has(key) ? evolutionHtml(r.units) : ''}
   </article>`;
@@ -313,6 +526,11 @@ const views = {
     render: () => forgeView(),
   },
 
+  planner: {
+    filters: () => (hasTraitData() ? chips('planner', PLAN_COSTS) : ''),
+    render: () => plannerView(),
+  },
+
   lab: {
     filters: () => '',
     render: () => labView(),
@@ -348,6 +566,7 @@ const views = {
           ${c.board || c.lineup ? `<button type="button" class="evo-btn" data-setup="${esc(c.name)}" aria-expanded="${state.open.has(`setup:${c.name}`)}">${state.open.has(`setup:${c.name}`) ? '▾ 收起站位與出裝' : '▸ 推薦站位與完整出裝'}</button>
           ${state.open.has(`setup:${c.name}`) ? setupHtml(c) : ''}` : ''}
           ${unlockNotes(c.units)}
+          ${hasTraitData() ? `<button type="button" class="evo-btn" data-plan-from="${esc(c.name)}">✎ 複製到規劃器自己改</button>` : ''}
           ${hasTraitData() ? `<button type="button" class="evo-btn" data-evo="${esc(c.name)}" aria-expanded="${state.open.has(c.name)}">${state.open.has(c.name) ? '▾ 收起過渡陣容' : '▸ 過渡陣容與解鎖路線'}</button>
           ${state.open.has(c.name) ? evolutionHtml(c.units) : ''}` : ''}
         </article>`;
@@ -469,6 +688,7 @@ const findComp = (name) => state.data.comps.find((c) => c.name === name);
 // ---------- 精簡模式：只顯示釘選的陣容 ----------
 
 function compactView() {
+  if (state.pinned === '@planner') return plannerCompact();
   const c = state.pinned && findComp(state.pinned);
   if (state.pinned && !c) {
     return empty(`「${state.pinned}」已不在最新的熱門陣容裡`, '資料更新後這個陣容掉出榜外了，到「陣容」分頁重新釘選一個吧。');
@@ -718,6 +938,69 @@ $('#view').addEventListener('click', (e) => {
     t.disabled = true;
     runLab().then(render);
     return;
+  } else if (t.dataset.planHex != null) {
+    const k = t.dataset.planHex;
+    const cur = state.planSel && planAt(state.planSel);
+    if (state.planSel === k) state.planSel = null; // 再點一次取消選取
+    else if (cur && !planAt(k)) planMove(state.planSel, k); // 選了英雄再點空格＝移動
+    else state.planSel = k;
+  } else if (t.dataset.planAdd != null) {
+    const sel = state.planSel && !planAt(state.planSel) ? state.planSel.split(',').map(Number) : null;
+    planAdd(t.dataset.planAdd, sel && { x: sel[0], y: sel[1] });
+  } else if (t.dataset.planStar != null) {
+    const u = planAt(state.planSel);
+    if (u) { u.star = Number(t.dataset.planStar); savePlan(); }
+  } else if (t.dataset.planItem != null) {
+    planEquip(planAt(state.planSel), t.dataset.planItem);
+  } else if (t.dataset.planUnequip != null) {
+    const u = planAt(state.planSel);
+    if (u) { u.items.splice(Number(t.dataset.planUnequip), 1); savePlan(); }
+  } else if (t.hasAttribute('data-plan-rec')) {
+    const u = planAt(state.planSel);
+    const rec = u && heroes().find((h) => h.name === u.name)?.builds?.[0]?.items;
+    if (rec) { u.items = rec.slice(0, MAX_ITEMS); savePlan(); }
+  } else if (t.hasAttribute('data-plan-clear-items')) {
+    const u = planAt(state.planSel);
+    if (u) { u.items = []; savePlan(); }
+  } else if (t.dataset.planCat != null) {
+    state.filters.planItems = t.dataset.planCat;
+  } else if (t.hasAttribute('data-plan-del')) {
+    state.plan = state.plan.filter((u) => `${u.x},${u.y}` !== state.planSel);
+    state.planSel = null;
+    savePlan();
+  } else if (t.hasAttribute('data-plan-clear')) {
+    state.plan = [];
+    state.planSel = null;
+    savePlan();
+  } else if (t.hasAttribute('data-plan-save')) {
+    const input = $('#plan-name');
+    const name = (input?.value || '').trim() || `我的陣容 ${state.planSaved.length + 1}`;
+    const entry = { name, units: state.plan.map((u) => ({ ...u, items: [...u.items] })), at: Date.now() };
+    const i = state.planSaved.findIndex((p) => p.name === name);
+    if (i >= 0) state.planSaved[i] = entry; else state.planSaved.unshift(entry);
+    store.set('plannerSaved', state.planSaved);
+    toast(i >= 0 ? `已覆蓋「${name}」` : `已儲存「${name}」`);
+  } else if (t.dataset.planLoad != null) {
+    const p = state.planSaved[Number(t.dataset.planLoad)];
+    if (p) { state.plan = sanitizePlan(p.units); state.planSel = null; savePlan(); window.scrollTo(0, 0); }
+  } else if (t.dataset.planRemove != null) {
+    const i = Number(t.dataset.planRemove);
+    const p = state.planSaved[i];
+    if (p && state.planConfirm === p.name) {
+      state.planSaved.splice(i, 1);
+      state.planConfirm = null;
+      store.set('plannerSaved', state.planSaved);
+    } else if (p) state.planConfirm = p.name;
+  } else if (t.dataset.planFrom != null || t.dataset.planLab != null) {
+    const c = t.dataset.planFrom != null ? findComp(t.dataset.planFrom)
+      : { units: t.dataset.planLab.split('|'), carries: [] };
+    if (!c) return;
+    state.plan = planFromComp(c);
+    state.planSel = null;
+    savePlan();
+    state.tab = 'planner';
+    store.set('tab', state.tab);
+    window.scrollTo(0, 0);
   } else if (t.dataset.hero != null) {
     state.hero = t.dataset.hero;
     window.scrollTo(0, 0);
@@ -728,6 +1011,71 @@ $('#view').addEventListener('click', (e) => {
 });
 $('#view').addEventListener('change', (e) => {
   if (e.target.matches('[data-lab-unlock]')) { state.lab.unlock = e.target.checked; store.set('lab', state.lab); }
+  if (e.target.matches('[data-plan-import]') && e.target.value) {
+    const c = findComp(e.target.value);
+    if (c) { state.plan = planFromComp(c); state.planSel = null; savePlan(); toast(`已匯入「${c.name}」，可以自由調整`); render(); }
+  }
+});
+$('#view').addEventListener('keydown', (e) => {
+  if (e.target.id === 'plan-name' && e.key === 'Enter') $('[data-plan-save]')?.click();
+});
+
+// 規劃器：拖曳英雄換位置、從清單拖到棋盤、把裝備拖到英雄身上、把英雄拖出棋盤移除
+$('#view').addEventListener('dragstart', (e) => {
+  const t = e.target.closest?.('[data-plan-hex], [data-plan-add], [data-plan-item]');
+  if (!t || t.disabled) return;
+  const payload = t.dataset.planHex != null ? { kind: 'hex', v: t.dataset.planHex }
+    : t.dataset.planAdd != null ? { kind: 'champ', v: t.dataset.planAdd } : { kind: 'item', v: t.dataset.planItem };
+  if (payload.kind === 'hex' && !planAt(payload.v)) { e.preventDefault(); return; }
+  e.dataTransfer.setData('text/plain', JSON.stringify(payload));
+  e.dataTransfer.effectAllowed = 'move';
+  document.body.classList.add('plan-dragging');
+});
+$('#view').addEventListener('dragend', () => document.body.classList.remove('plan-dragging'));
+$('#view').addEventListener('dragover', (e) => {
+  if (e.target.closest?.('[data-plan-hex], .plan-picker')) e.preventDefault();
+});
+$('#view').addEventListener('drop', (e) => {
+  const hex = e.target.closest?.('[data-plan-hex]');
+  const picker = e.target.closest?.('.plan-picker');
+  if (!hex && !picker) return;
+  e.preventDefault();
+  document.body.classList.remove('plan-dragging');
+  let p;
+  try { p = JSON.parse(e.dataTransfer.getData('text/plain')); } catch { return; }
+  if (picker) {
+    if (p.kind === 'hex') { state.plan = state.plan.filter((u) => `${u.x},${u.y}` !== p.v); state.planSel = null; savePlan(); render(); }
+    return;
+  }
+  const k = hex.dataset.planHex;
+  const [x, y] = k.split(',').map(Number);
+  if (p.kind === 'hex') planMove(p.v, k);
+  else if (p.kind === 'champ') {
+    const cur = planAt(k);
+    if (cur) { cur.name = p.v; cur.items = []; cur.star = 1; state.planSel = k; savePlan(); } else planAdd(p.v, { x, y });
+  } else if (p.kind === 'item') {
+    const u = planAt(k);
+    if (u && planEquip(u, p.v)) state.planSel = k;
+  }
+  render();
+});
+document.addEventListener('keydown', (e) => {
+  if (state.tab !== 'planner' || state.compact || !state.planSel || !planAt(state.planSel)) return;
+  if (e.target.closest?.('input, select, textarea')) return;
+  if (e.key === 'Delete' || e.key === 'Backspace') {
+    e.preventDefault();
+    state.plan = state.plan.filter((u) => `${u.x},${u.y}` !== state.planSel);
+    state.planSel = null;
+    savePlan();
+    render();
+  } else if (['1', '2', '3'].includes(e.key)) {
+    planAt(state.planSel).star = Number(e.key);
+    savePlan();
+    render();
+  } else if (e.key === 'Escape') {
+    state.planSel = null;
+    render();
+  }
 });
 // 右鍵減少散件
 $('#view').addEventListener('contextmenu', (e) => {

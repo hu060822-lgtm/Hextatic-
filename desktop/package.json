@@ -1,7 +1,7 @@
 {
   "name": "hextatic-desktop",
   "productName": "Hextatic 戰棋攻略",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "聯盟戰棋攻略置頂小視窗（不讀取、不修改遊戲）",
   "main": "main.js",
   "private": true,
