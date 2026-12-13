@@ -220,3 +220,14 @@ test('規劃器：讀回存檔時丟掉壞資料', () => {
   assert.deepEqual(out, [{ name: '艾希', x: 1, y: 1, star: 1, items: ['a', 'b', 'c'] }]);
   assert.deepEqual(sanitizePlan('壞掉'), []);
 });
+
+import { adviseAugments } from '../../app/features.js';
+test('海克斯三選一：評級＋陣容羈絆，沒有的羈絆扣分', () => {
+  const augments = [{ name: '法師之冠', tier: 'B' }, { name: '射手之冠', tier: 'S' }, { name: '經濟學', tier: 'A' }];
+  const descs = { 法師之冠: { desc: '獲得法師徽章' }, 射手之冠: { desc: '獲得射手徽章' }, 經濟學: { desc: '獲得金幣' } };
+  const noComp = adviseAugments(['法師之冠', '射手之冠', '經濟學'], { augments, descs, champs: pChamps, traits: pTraits });
+  assert.deepEqual(noComp.map((x) => x.name), ['射手之冠', '經濟學', '法師之冠']);
+  const withComp = adviseAugments(['法師之冠', '射手之冠', '經濟學'], { augments, descs, champs: pChamps, traits: pTraits, comp: { units: ['安妮', '露璐'] } });
+  assert.equal(withComp[0].name, '法師之冠');
+  assert.ok(withComp.find((x) => x.name === '射手之冠').reasons.some((r) => r.includes('沒有')));
+});

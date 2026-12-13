@@ -1,5 +1,5 @@
 // Hextatic 聯盟戰棋攻略：網頁版、Chrome 擴充功能、桌面版共用同一份程式
-import { recipesOf, componentsOf, craftableNow, recommendComps, heroIndex, activeTraits, unitStrength, generateComps, transitions, closestComp, plannerTraits, planCost, planFromComp, firstEmptyHex, sanitizePlan, emblemTrait, MAX_ITEMS } from './features.js';
+import { recipesOf, componentsOf, craftableNow, recommendComps, heroIndex, activeTraits, unitStrength, generateComps, transitions, closestComp, plannerTraits, planCost, planFromComp, firstEmptyHex, sanitizePlan, emblemTrait, MAX_ITEMS, adviseAugments } from './features.js';
 
 const REMOTE = 'https://raw.githubusercontent.com/hu060822-lgtm/Hextatic-/main/app/data/';
 const isExtension = location.protocol === 'chrome-extension:' || location.protocol === 'moz-extension:';
@@ -36,6 +36,8 @@ const state = {
   planSel: null, // 選取的格子 "x,y"
   planSaved: Array.isArray(store.get('plannerSaved', [])) ? store.get('plannerSaved', []) : [],
   planConfirm: null, // 再按一次才刪除的存檔名稱
+  augPicks: (store.get('augPicks', []) || []).filter((x) => typeof x === 'string').slice(0, 3), // 海克斯三選一：手上的選項
+  augBasis: store.get('augBasis', 'auto'), // 依據哪個陣容推薦
   open: new Set(), // 展開過渡陣容的卡片
   data: null,
 };
@@ -205,6 +207,49 @@ function evolutionHtml(units) {
     </div>`).join('')}
     <p class="hint">暗色的是過渡用的棋子，之後會換掉；亮的會一路留到大成。🔓 解鎖站是為了開出大成需要的英雄，達成條件後再換成下一站。</p>
   </div>`;
+}
+
+// ---------- 海克斯三選一助手 ----------
+
+/** 推薦依據：釘選的陣容、規劃器、或只看評級 */
+function augBases() {
+  const out = [];
+  const pinnedComp = state.pinned && state.pinned !== '@planner' ? findComp(state.pinned) : null;
+  if (pinnedComp) out.push({ id: 'pinned', label: `釘選：${pinnedComp.name}`, comp: { units: pinnedComp.units, items: Object.fromEntries((pinnedComp.lineup || pinnedComp.carries.map((c) => ({ name: c.unit, items: c.items }))).map((u) => [u.name, u.items || []])), reroll: !!pinnedComp.reroll } });
+  if (state.plan.length) {
+    const items = {};
+    for (const u of state.plan) items[u.name] = [...(items[u.name] || []), ...u.items];
+    out.push({ id: 'planner', label: '我的規劃', comp: { units: [...new Set(state.plan.map((u) => u.name))], items, reroll: state.plan.some((u) => u.star === 3) } });
+  }
+  out.push({ id: 'none', label: '只看評級', comp: null });
+  return out;
+}
+
+function augHelper() {
+  const bases = augBases();
+  let basis = bases.find((b) => b.id === state.augBasis);
+  if (!basis) basis = (state.pinned === '@planner' && bases.find((b) => b.id === 'planner')) || bases[0];
+  const picks = state.augPicks;
+  const d = state.data.details || {};
+  const ranked = picks.length >= 2 ? adviseAugments(picks, { augments: state.data.augments, descs: d.augments, champs: d.champions, traits: d.traits, comp: basis.comp }) : [];
+  const top = ranked[0]?.score;
+  const icon = (n) => (itemIcon(n) ? `<img src="${esc(itemIcon(n))}" alt="" loading="lazy">` : '');
+  const tierOf = (n) => state.data.augments.find((a) => a.name === n)?.tier;
+  return `<section class="card t-OP aug-helper">
+    <div class="card-head"><span class="tier tier-OP">3選1</span><h2>海克斯三選一助手</h2>
+      <button type="button" class="chip" data-aug-clear ${picks.length ? '' : 'disabled'}>清空</button></div>
+    <div class="lab-row"><span class="lab-label">依據</span>${bases.map((b) => `<button type="button" class="chip" data-aug-basis="${b.id}" aria-pressed="${b.id === basis.id}">${esc(b.label)}</button>`).join('')}</div>
+    <div class="aug-slots">${[0, 1, 2].map((i) => {
+      const n = picks[i];
+      return n ? `<button type="button" class="aug-slot" data-aug-pick="${esc(n)}" title="移除 ${esc(n)}">${icon(n)}<span>${esc(n)}</span>${tierOf(n) ? tierBadge(tierOf(n)) : ''}<em>×</em></button>`
+        : '<span class="aug-slot empty">＋ 在下方清單按「選」</span>';
+    }).join('')}</div>
+    ${ranked.length ? `<ol class="aug-rank">${ranked.map((r, i) => `<li class="${i === 0 ? 'best' : ''}">
+      <div class="aug-rank-head">${i === 0 ? '<span class="tag hot">推薦</span>' : `<span class="tag">#${i + 1}</span>`}${icon(r.name)}<strong>${esc(r.name)}</strong>
+        <span class="aug-score" title="推薦分數">${r.score}${i > 0 && top != null ? `<i>（-${top - r.score}）</i>` : ''}</span></div>
+      <ul class="aug-why">${r.reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    </li>`).join('')}</ol>` : `<p class="hint">遊戲出現海克斯選擇時，用搜尋框找名字，按「選」把 2～3 個選項加進來就會排出推薦。${basis.comp ? '' : '先釘選陣容或在規劃器排好陣容，推薦會考慮羈絆是否搭配。'}</p>`}
+  </section>`;
 }
 
 // ---------- 陣容規劃器：自己排陣容、星級與裝備 ----------
@@ -605,18 +650,20 @@ const views = {
       const { augments: tf, rarity: rf } = state.filters;
       const list = state.data.augments.filter((a) => (tf === 'all' || a.tier === tf)
         && (rf === 'all' || a.rarity === rf) && match(q, a.name, augDesc(a.name)));
-      if (!list.length) return empty('找不到符合的海克斯');
+      const helper = augHelper();
+      if (!list.length) return helper + empty('找不到符合的海克斯');
       const groups = new Map();
+      const picked = new Set(state.augPicks);
       for (const a of list) {
         if (!groups.has(a.tier)) groups.set(a.tier, []);
         groups.get(a.tier).push(a);
       }
-      return [...groups].map(([tier, arr]) => `<section class="aug-group">
+      return helper + [...groups].map(([tier, arr]) => `<section class="aug-group">
         <h3>${tierBadge(tier)} ${arr.length} 個海克斯</h3>
         <div class="aug-list">${arr.map((a) => {
           const src = itemIcon(a.name);
           const desc = augDesc(a.name);
-          return `<details class="aug r-${esc(a.rarity)}"${desc ? '' : ' data-nodesc'}><summary>${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : ''}<span>${esc(a.name)}</span><span class="rar">${esc(a.rarity)}</span></summary>${desc ? `<p>${esc(desc)}</p>` : ''}</details>`;
+          return `<details class="aug r-${esc(a.rarity)}${picked.has(a.name) ? ' picked' : ''}"${desc ? '' : ' data-nodesc'}><summary>${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : ''}<span>${esc(a.name)}</span><span class="rar">${esc(a.rarity)}</span><button type="button" class="aug-pick" data-aug-pick="${esc(a.name)}" aria-pressed="${picked.has(a.name)}" title="${picked.has(a.name) ? '從三選一移除' : '加入三選一比較'}">${picked.has(a.name) ? '✓' : '選'}</button></summary>${desc ? `<p>${esc(desc)}</p>` : ''}</details>`;
         }).join('')}</div>
       </section>`).join('');
     },
@@ -892,7 +939,20 @@ document.querySelector('.tabs').addEventListener('click', (e) => {
 $('#view').addEventListener('click', (e) => {
   const t = e.target.closest('button');
   if (!t) return;
-  if (t.dataset.pin != null) {
+  if (t.dataset.augPick != null) {
+    e.preventDefault(); // 按鈕在 <summary> 裡，不要順便展開說明
+    const n = t.dataset.augPick;
+    if (state.augPicks.includes(n)) state.augPicks = state.augPicks.filter((x) => x !== n);
+    else if (state.augPicks.length < 3) state.augPicks.push(n);
+    else toast('最多比較 3 個，先移除一個');
+    store.set('augPicks', state.augPicks);
+  } else if (t.hasAttribute('data-aug-clear')) {
+    state.augPicks = [];
+    store.set('augPicks', state.augPicks);
+  } else if (t.dataset.augBasis != null) {
+    state.augBasis = t.dataset.augBasis;
+    store.set('augBasis', state.augBasis);
+  } else if (t.dataset.pin != null) {
     state.pinned = state.pinned === t.dataset.pin ? null : t.dataset.pin;
     store.set('pinned', state.pinned);
   } else if (t.dataset.forgeAdd != null) {

@@ -460,3 +460,49 @@ export function sanitizePlan(units) {
     items: Array.isArray(u.items) ? u.items.filter((i) => typeof i === 'string').slice(0, MAX_ITEMS) : [],
   }));
 }
+
+// ---------- 海克斯三選一助手 ----------
+
+const AUG_TIER = { OP: 10, S: 8, A: 6, B: 4, C: 2, D: 1 };
+
+/**
+ * 依 OP.GG 評級＋和目前陣容的關聯，替手上的 2~3 個海克斯排名並說明理由
+ * opt: { augments: [{name,tier,rarity}], descs: {name: {desc}}, champs, traits,
+ *        comp: { units: [名稱], items: {英雄: [裝備]}, reroll } | null }
+ */
+export function adviseAugments(picks, opt) {
+  const { augments = [], descs = {}, champs = {}, traits = {}, comp = null } = opt;
+  const traitNames = Object.keys(traits);
+  let compTraits = new Map();
+  if (comp?.units?.length) {
+    const list = plannerTraits(comp.units.map((name) => ({ name, items: comp.items?.[name] || [] })), champs, traits);
+    compTraits = new Map(list.map((t) => [t.name, t]));
+  }
+  const units = new Set(comp?.units || []);
+  return picks.map((name) => {
+    const a = augments.find((x) => x.name === name) || { name };
+    const text = `${name}\n${descs[name]?.desc || ''}`;
+    const reasons = [];
+    let score = AUG_TIER[a.tier] ?? 3;
+    reasons.push(a.tier ? `OP.GG 評級 ${a.tier}` : '沒有評級資料');
+    if (comp?.units?.length) {
+      const named = traitNames.filter((t) => text.includes(t));
+      const mine = named.filter((t) => compTraits.has(t));
+      for (const t of mine) {
+        const info = compTraits.get(t);
+        const bonus = info.active ? 4 + Math.min(info.active.style || 0, 3) : 2;
+        score += bonus;
+        reasons.push(info.active ? `強化你已啟動的「${t}」（${info.count} 隻）` : `你的陣容有 ${info.count} 隻「${t}」，再補就能啟動`);
+      }
+      if (named.length && !mine.length) {
+        score -= 5;
+        reasons.push(`需要「${named.slice(0, 2).join('、')}」，你的陣容沒有`);
+      }
+      const heroes = [...units].filter((u) => text.includes(u));
+      if (heroes.length) { score += 3; reasons.push(`跟你的 ${heroes.slice(0, 2).join('、')} 有關`); }
+      if (comp.reroll && /3星|三星|重抽|刷新|複製/.test(text)) { score += 2; reasons.push('適合重抽陣容'); }
+      if (!comp.reroll && /經驗|等級|升級/.test(text)) { score += 1; reasons.push('幫助升人口'); }
+    }
+    return { name, tier: a.tier || null, rarity: a.rarity || null, score, reasons };
+  }).sort((x, y) => y.score - x.score);
+}

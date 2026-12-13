@@ -47,6 +47,17 @@ const check = (name, ok, extra = '') => { results.push({ name, ok }); console.lo
     check(`分頁「${tab}」有內容`, n > 0, `${n} 個區塊`);
     await win.screenshot({ path: path.join(outDir, `${file}.png`) });
   }
+  // 新功能：海克斯三選一助手（在海克斯分頁點「選」加入比較）
+  await win.click('[data-tab=augments]');
+  await win.waitForTimeout(500);
+  for (const i of [0, 1, 2]) await win.locator('details.aug [data-aug-pick][aria-pressed="false"]').first().click();
+  await win.waitForTimeout(300);
+  const ranks = await win.locator('.aug-rank > li').count();
+  check('海克斯三選一助手排出推薦', ranks === 3, `${ranks} 個`);
+  check('點「選」不會展開說明', await win.locator('details.aug[open]').count() === 0);
+  await win.locator('.aug-helper').screenshot({ path: path.join(outDir, '17-augment-pick.png') });
+  await win.click('[data-aug-clear]');
+
   // 海克斯說明可以點開
   const firstAug = win.locator('details.aug:not([data-nodesc]) summary').first();
   if (await firstAug.count()) {
