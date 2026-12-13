@@ -245,11 +245,18 @@
     "編舞者"
    ]
   },
-  "賽特": {
+  "凱能": {
    "cost": 1,
    "traits": [
-    "心鋼之聲",
-    "主唱"
+    "True Damage",
+    "保鑣"
+   ]
+  },
+  "莉莉亞": {
+   "cost": 1,
+   "traits": [
+    "K/DA",
+    "保鑣"
    ]
   },
   "雷歐娜": {
@@ -258,6 +265,20 @@
     "K/DA",
     "保鑣",
     "經紀人"
+   ]
+  },
+  "菲艾": {
+   "cost": 5,
+   "traits": [
+    "電子舞曲",
+    "重裝戰士"
+   ]
+  },
+  "賽特": {
+   "cost": 1,
+   "traits": [
+    "心鋼之聲",
+    "主唱"
    ]
   },
   "亞菲利歐": {
@@ -302,25 +323,43 @@
     "殺戮者"
    ]
   },
-  "凱能": {
-   "cost": 1,
+  "維爾戈": {
+   "cost": 3,
+   "traits": [
+    "殺五社",
+    "編舞者",
+    "殺戮者"
+   ]
+  },
+  "布蕾爾": {
+   "cost": 3,
+   "traits": [
+    "Ionic Spark",
+    "殺戮者"
+   ]
+  },
+  "阿姆姆": {
+   "cost": 3,
+   "traits": [
+    "情緒搖滾"
+   ]
+  },
+  "犽宿": {
+   "cost": 4,
    "traits": [
     "True Damage",
-    "保鑣"
+    "殺戮者"
+   ],
+   "unlock": [
+    "解鎖等級：7",
+    "6位不重複星等的True Damage或殺戮者英雄。"
    ]
   },
-  "莉莉亞": {
-   "cost": 1,
+  "卡蜜兒": {
+   "cost": 2,
    "traits": [
-    "K/DA",
-    "保鑣"
-   ]
-  },
-  "菲艾": {
-   "cost": 5,
-   "traits": [
-    "電子舞曲",
-    "重裝戰士"
+    "搖滾樂",
+    "殺戮者"
    ]
   },
   "姬亞娜": {
@@ -367,45 +406,6 @@
    "traits": [
     "Ionic Spark",
     "叛徒"
-   ]
-  },
-  "維爾戈": {
-   "cost": 3,
-   "traits": [
-    "殺五社",
-    "編舞者",
-    "殺戮者"
-   ]
-  },
-  "布蕾爾": {
-   "cost": 3,
-   "traits": [
-    "Ionic Spark",
-    "殺戮者"
-   ]
-  },
-  "阿姆姆": {
-   "cost": 3,
-   "traits": [
-    "情緒搖滾"
-   ]
-  },
-  "犽宿": {
-   "cost": 4,
-   "traits": [
-    "True Damage",
-    "殺戮者"
-   ],
-   "unlock": [
-    "解鎖等級：7",
-    "6位不重複星等的True Damage或殺戮者英雄。"
-   ]
-  },
-  "卡蜜兒": {
-   "cost": 2,
-   "traits": [
-    "搖滾樂",
-    "殺戮者"
    ]
   },
   "汎": {
@@ -460,6 +460,35 @@
     "奧術大師"
    ]
   },
+  "馬爾札哈": {
+   "cost": 3,
+   "traits": [
+    "作曲",
+    "不世之才"
+   ]
+  },
+  "布郎姆": {
+   "cost": 3,
+   "traits": [
+    "IllBeats",
+    "重裝戰士"
+   ]
+  },
+  "拉克絲": {
+   "cost": 2,
+   "traits": [
+    "Ionic Spark",
+    "不世之才"
+   ]
+  },
+  "妮可": {
+   "cost": 1,
+   "traits": [
+    "K/DA",
+    "要不要來首安可曲",
+    "不世之才"
+   ]
+  },
   "吉茵珂絲": {
    "cost": 4,
    "traits": [
@@ -483,27 +512,6 @@
    "traits": [
     "IllBeats",
     "要不要來首安可曲"
-   ]
-  },
-  "布郎姆": {
-   "cost": 3,
-   "traits": [
-    "IllBeats",
-    "重裝戰士"
-   ]
-  },
-  "達瑞文": {
-   "cost": 3,
-   "traits": [
-    "IllBeats",
-    "炫技射手"
-   ]
-  },
-  "凱莎": {
-   "cost": 3,
-   "traits": [
-    "K/DA",
-    "炫技射手"
    ]
   },
   "亞歷斯塔": {
@@ -557,18 +565,18 @@
     "經紀人"
    ]
   },
-  "阿璃": {
-   "cost": 4,
-   "traits": [
-    "K/DA",
-    "編舞者"
-   ]
-  },
-  "馬爾札哈": {
+  "達瑞文": {
    "cost": 3,
    "traits": [
-    "作曲",
-    "不世之才"
+    "IllBeats",
+    "炫技射手"
+   ]
+  },
+  "凱莎": {
+   "cost": 3,
+   "traits": [
+    "K/DA",
+    "炫技射手"
    ]
   },
   "伊羅旖": {
@@ -578,19 +586,11 @@
     "主唱"
    ]
   },
-  "拉克絲": {
-   "cost": 2,
-   "traits": [
-    "Ionic Spark",
-    "不世之才"
-   ]
-  },
-  "妮可": {
-   "cost": 1,
+  "阿璃": {
+   "cost": 4,
    "traits": [
     "K/DA",
-    "要不要來首安可曲",
-    "不世之才"
+    "編舞者"
    ]
   },
   "阿卡莉": {
@@ -618,6 +618,13 @@
    "traits": [
     "海灘流行樂",
     "奧術大師"
+   ]
+  },
+  "努努和威朗普": {
+   "cost": 5,
+   "traits": [
+    "迪斯可",
+    "主唱"
    ]
   },
   "煞蜜拉": {
@@ -679,13 +686,6 @@
    "traits": [
     "哥特",
     "迅捷先鋒"
-   ]
-  },
-  "努努和威朗普": {
-   "cost": 5,
-   "traits": [
-    "迪斯可",
-    "主唱"
    ]
   },
   "姍娜": {
@@ -1384,19 +1384,19 @@
    ],
    "desc": "裝備者獲得金曲製造機特性。\n\n成為額外的潮流射手。"
   },
-  "ILLBEATS徽章": {
-   "from": [
-    "鍋鏟",
-    "巨人腰帶"
-   ],
-   "desc": "裝備者獲得IllBeats特性。"
-  },
   "不世之才徽章": {
    "from": [
     "平底鍋",
     "女神之淚"
    ],
    "desc": "裝備者獲得「不世之才」特性。\n\n施放時，每消耗15魔力，獲得1%最大生命。"
+  },
+  "ILLBEATS徽章": {
+   "from": [
+    "鍋鏟",
+    "巨人腰帶"
+   ],
+   "desc": "裝備者獲得IllBeats特性。"
   },
   "K/DA徽章": {
    "from": [
@@ -2789,6 +2789,20 @@
    "desc": "生命低於35%時，獲得持續4秒的護盾，護盾量等同於本場戰鬥所受治療與護盾量的40%。",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/synthwave.svg"
   },
+  "True Damage": {
+   "levels": [
+    {
+     "count": 3,
+     "style": 2
+    },
+    {
+     "count": 5,
+     "style": 5
+    }
+   ],
+   "desc": "在A面，贏得玩家戰鬥可獲得閃光。在B面，輸了也能獲得閃光。\n\n每 4 回合，你可以選擇將閃光兌換成獎勵，或是繼續累積。",
+   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/true-damage.svg"
+  },
   "K/DA": {
    "levels": [
     {
@@ -2863,19 +2877,10 @@
    "desc": "我方隊伍獲得1魔力回復。不世之才獲得更多。",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/prodigy.svg"
   },
-  "True Damage": {
-   "levels": [
-    {
-     "count": 3,
-     "style": 2
-    },
-    {
-     "count": 5,
-     "style": 5
-    }
-   ],
-   "desc": "在A面，贏得玩家戰鬥可獲得閃光。在B面，輸了也能獲得閃光。\n\n每 4 回合，你可以選擇將閃光兌換成獎勵，或是繼續累積。",
-   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/true-damage.svg"
+  "情緒搖滾": {
+   "levels": [],
+   "desc": "戰鬥開始時，若阿姆姆沒有相鄰的友軍，獲得25/40/55雙防。",
+   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/emo.svg"
   },
   "叛徒": {
    "levels": [
@@ -2899,11 +2904,6 @@
    "desc": "叛徒增加精準、暴擊率與暴擊傷害。",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/renegade.svg"
   },
-  "情緒搖滾": {
-   "levels": [],
-   "desc": "戰鬥開始時，若阿姆姆沒有相鄰的友軍，獲得25/40/55雙防。",
-   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/emo.svg"
-  },
   "炫技射手": {
    "levels": [
     {
@@ -2926,6 +2926,11 @@
    "levels": [],
    "desc": "逆命將最靠近的友軍標記為他的探戈舞伴。該友軍被點燃熱情，獲得15%攻速，其傷害會對敵軍施加1%燃燒及33%重創，持續3秒。",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/tango.svg"
+  },
+  "作曲": {
+   "levels": [],
+   "desc": "神祕樂器可能會出現在你的商店裡。每種稀有度各有一個。\n\n每擁有一個，我方隊伍增加3%魔攻。馬爾札哈獲得雙倍效果。\n\n若他已造成60000傷害且你擁有全部5種樂器，馬爾札哈就會創作他的傑作，解鎖巴龍納什。",
+   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/composer.svg"
   },
   "IllBeats": {
    "levels": [
@@ -2965,10 +2970,10 @@
    "desc": "現在以及每4回合獲得一份唱片合約。簽約的英雄獲得5%傷害增幅，取得擊殺時，賦予蒙多醫生25生命永久。\n\n總生命：?\n下一份合約：?/4\n\n唱片藝人被出售或放到備戰區時，會退還唱片合約。",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/record-mogul.svg"
   },
-  "作曲": {
+  "迪斯可": {
    "levels": [],
-   "desc": "神祕樂器可能會出現在你的商店裡。每種稀有度各有一個。\n\n每擁有一個，我方隊伍增加3%魔攻。馬爾札哈獲得雙倍效果。\n\n若他已造成60000傷害且你擁有全部5種樂器，馬爾札哈就會創作他的傑作，解鎖巴龍納什。",
-   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/composer.svg"
+   "desc": "己方每秒回復0.8%最大生命。\n\n施放技能6次後，進入迪斯可狂熱，為己方提供125%攻速。",
+   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/disco.svg"
   },
   "古風": {
    "levels": [
@@ -3002,11 +3007,6 @@
    "levels": [],
    "desc": "每場戰鬥中，我方最強大的婕莉首次對敵軍造成傷害時，吸血蝙蝠會從敵軍身上偷取8%物攻，並帶回給婕莉。",
    "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/goth.svg"
-  },
-  "迪斯可": {
-   "levels": [],
-   "desc": "己方每秒回復0.8%最大生命。\n\n施放技能6次後，進入迪斯可狂熱，為己方提供125%攻速。",
-   "image": "https://c-tft-api.op.gg/img/set/19/tft-trait/disco.svg"
   },
   "自由發揮": {
    "levels": [],

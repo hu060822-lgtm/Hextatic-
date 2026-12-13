@@ -1,11 +1,51 @@
 [
  {
+  "name": "潘朵拉的道具II+",
+  "rarity": "金色",
+  "tier": "OP"
+ },
+ {
+  "name": "複製",
+  "rarity": "金色",
+  "tier": "OP"
+ },
+ {
+  "name": "黃金蛋",
+  "rarity": "稜彩",
+  "tier": "OP"
+ },
+ {
+  "name": "治癒靈球II",
+  "rarity": "金色",
+  "tier": "OP"
+ },
+ {
+  "name": "小型禮包",
+  "rarity": "銀色",
+  "tier": "OP"
+ },
+ {
   "name": "攜帶型打鐵舖",
   "rarity": "金色",
   "tier": "OP"
  },
  {
+  "name": "電光反擊",
+  "rarity": "銀色",
+  "tier": "OP"
+ },
+ {
+  "name": "電光反擊II",
+  "rarity": "金色",
+  "tier": "OP"
+ },
+ {
   "name": "聖物抉擇",
+  "rarity": "稜彩",
+  "tier": "OP"
+ },
+ {
+  "name": "微光龍鱗精粹",
   "rarity": "稜彩",
   "tier": "OP"
  },
@@ -20,8 +60,23 @@
   "tier": "OP"
  },
  {
+  "name": "魂力覺醒",
+  "rarity": "稜彩",
+  "tier": "OP"
+ },
+ {
   "name": "混沌召喚",
   "rarity": "稜彩",
+  "tier": "OP"
+ },
+ {
+  "name": "模控機械移植",
+  "rarity": "金色",
+  "tier": "OP"
+ },
+ {
+  "name": "模控機械上鏈",
+  "rarity": "金色",
   "tier": "OP"
  },
  {
@@ -35,13 +90,28 @@
   "tier": "OP"
  },
  {
+  "name": "天賜聖典II",
+  "rarity": "金色",
+  "tier": "OP"
+ },
+ {
   "name": "量身訂做",
   "rarity": "金色",
   "tier": "OP"
  },
  {
+  "name": "預料中的意外",
+  "rarity": "稜彩",
+  "tier": "OP"
+ },
+ {
   "name": "潘朵拉的道具",
   "rarity": "銀色",
+  "tier": "OP"
+ },
+ {
+  "name": "天寒地凍",
+  "rarity": "金色",
   "tier": "OP"
  },
  {
@@ -60,13 +130,43 @@
   "tier": "OP"
  },
  {
+  "name": "電音高潮",
+  "rarity": "銀色",
+  "tier": "OP"
+ },
+ {
   "name": "錢從天降II",
+  "rarity": "金色",
+  "tier": "OP"
+ },
+ {
+  "name": "世界巡迴",
+  "rarity": "銀色",
+  "tier": "OP"
+ },
+ {
+  "name": "點亮星空",
   "rarity": "金色",
   "tier": "OP"
  },
  {
   "name": "是我，寶貝",
   "rarity": "金色",
+  "tier": "OP"
+ },
+ {
+  "name": "海灘流行樂之冠",
+  "rarity": "稜彩",
+  "tier": "OP"
+ },
+ {
+  "name": "殺五社之環",
+  "rarity": "稜彩",
+  "tier": "OP"
+ },
+ {
+  "name": "叛徒之環",
+  "rarity": "稜彩",
   "tier": "OP"
  },
  {
@@ -85,13 +185,53 @@
   "tier": "OP"
  },
  {
-  "name": "潘朵拉的道具II+",
+  "name": "銀色命運",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "稜鏡命運+",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "皮納塔",
   "rarity": "金色",
   "tier": "S"
  },
  {
-  "name": "複製",
+  "name": "淚如泉湧",
   "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "賺錢不手軟",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "鴻運當頭",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "神偷軍團II++",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "強化包++",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "循序漸進",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "銀湯匙",
+  "rarity": "銀色",
   "tier": "S"
  },
  {
@@ -105,8 +245,13 @@
   "tier": "S"
  },
  {
-  "name": "黃金蛋",
-  "rarity": "稜彩",
+  "name": "金色命運",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "金色命運+",
+  "rarity": "金色",
   "tier": "S"
  },
  {
@@ -120,6 +265,11 @@
   "tier": "S"
  },
  {
+  "name": "主角威能",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
   "name": "貿易核心",
   "rarity": "稜彩",
   "tier": "S"
@@ -130,13 +280,23 @@
   "tier": "S"
  },
  {
-  "name": "治癒靈球II",
-  "rarity": "金色",
+  "name": "治癒靈球",
+  "rarity": "銀色",
   "tier": "S"
  },
  {
-  "name": "小型禮包",
+  "name": "一點點重抽魔法",
   "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "暴擊符文+",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "英雄禮包+",
+  "rarity": "金色",
   "tier": "S"
  },
  {
@@ -155,13 +315,33 @@
   "tier": "S"
  },
  {
-  "name": "電光反擊",
+  "name": "開局新手包",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "腰帶多多",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "咬痕",
   "rarity": "銀色",
   "tier": "S"
  },
  {
-  "name": "電光反擊II",
+  "name": "回收再利用",
   "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "回收再利用+",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "關鍵句",
+  "rarity": "銀色",
   "tier": "S"
  },
  {
@@ -185,12 +365,12 @@
   "tier": "S"
  },
  {
-  "name": "微光龍鱗精粹",
+  "name": "神偷軍團II",
   "rarity": "稜彩",
   "tier": "S"
  },
  {
-  "name": "魂力覺醒",
+  "name": "神偷軍團II+",
   "rarity": "稜彩",
   "tier": "S"
  },
@@ -200,17 +380,22 @@
   "tier": "S"
  },
  {
-  "name": "模控機械移植",
-  "rarity": "金色",
+  "name": "防禦高塔",
+  "rarity": "銀色",
   "tier": "S"
  },
  {
-  "name": "模控機械上鏈",
-  "rarity": "金色",
+  "name": "打擊宣言",
+  "rarity": "銀色",
   "tier": "S"
  },
  {
   "name": "「四四」如意",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "守望者眷顧",
   "rarity": "金色",
   "tier": "S"
  },
@@ -230,13 +415,38 @@
   "tier": "S"
  },
  {
-  "name": "天賜聖典II",
+  "name": "天賜聖典III",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "英雄外送",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "豪賭一把",
   "rarity": "金色",
   "tier": "S"
  },
  {
-  "name": "預料中的意外",
+  "name": "好運手套",
   "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "好運手套+",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "一個Buff，兩個Buff",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "一、二、三",
+  "rarity": "銀色",
   "tier": "S"
  },
  {
@@ -255,8 +465,38 @@
   "tier": "S"
  },
  {
+  "name": "或戰或跑",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "中堅自強",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "淚光閃閃",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
   "name": "集中火力",
   "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "玻璃大砲II",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "刷新.exe",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "黃金豪賭",
+  "rarity": "稜彩",
   "tier": "S"
  },
  {
@@ -275,8 +515,13 @@
   "tier": "S"
  },
  {
-  "name": "天寒地凍",
+  "name": "耐心學習",
   "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "杖匠",
+  "rarity": "銀色",
   "tier": "S"
  },
  {
@@ -290,8 +535,18 @@
   "tier": "S"
  },
  {
+  "name": "刀劍湧流",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
   "name": "劍匠II",
   "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "坦克弟子",
+  "rarity": "銀色",
   "tier": "S"
  },
  {
@@ -300,12 +555,12 @@
   "tier": "S"
  },
  {
-  "name": "電音高潮",
-  "rarity": "銀色",
+  "name": "時光跳躍",
+  "rarity": "金色",
   "tier": "S"
  },
  {
-  "name": "時光跳躍",
+  "name": "能力值大補包",
   "rarity": "金色",
   "tier": "S"
  },
@@ -320,8 +575,38 @@
   "tier": "S"
  },
  {
-  "name": "世界巡迴",
+  "name": "交易之星+",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "特性參天",
   "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "特性參天 III",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "魔杖湧流",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "值得等待II",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "魔力編織",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "虛空之門",
+  "rarity": "金色",
   "tier": "S"
  },
  {
@@ -335,17 +620,22 @@
   "tier": "S"
  },
  {
-  "name": "點亮星空",
-  "rarity": "金色",
-  "tier": "S"
- },
- {
   "name": "我們心心相印",
   "rarity": "金色",
   "tier": "S"
  },
  {
+  "name": "道具組合包",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
   "name": "猛禽走獸",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "星光力量",
   "rarity": "金色",
   "tier": "S"
  },
@@ -355,22 +645,37 @@
   "tier": "S"
  },
  {
+  "name": "潛在火爐",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
   "name": "鋼鐵素材",
   "rarity": "銀色",
   "tier": "S"
  },
  {
-  "name": "海灘流行樂之冠",
+  "name": "海灘流行樂之環",
   "rarity": "稜彩",
   "tier": "S"
  },
  {
-  "name": "殺五社之環",
+  "name": "殺五社稜鏡巡演",
   "rarity": "稜彩",
   "tier": "S"
  },
  {
-  "name": "叛徒之環",
+  "name": "打造夥伴",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "腐蝕",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "殺五社稜鏡巡演+",
   "rarity": "稜彩",
   "tier": "S"
  },
@@ -380,7 +685,22 @@
   "tier": "S"
  },
  {
+  "name": "進階貸款",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
   "name": "泰貝爾！我看不到舞台",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "奧術：維克特必勝",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
+  "name": "全副武裝慷慨大方",
   "rarity": "金色",
   "tier": "S"
  },
@@ -395,7 +715,27 @@
   "tier": "S"
  },
  {
+  "name": "頂裝",
+  "rarity": "金色",
+  "tier": "S"
+ },
+ {
   "name": "最大最小化",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "就差你一個",
+  "rarity": "銀色",
+  "tier": "S"
+ },
+ {
+  "name": "套娃鐵砧",
+  "rarity": "稜彩",
+  "tier": "S"
+ },
+ {
+  "name": "套娃鐵砧+",
   "rarity": "稜彩",
   "tier": "S"
  },
@@ -405,38 +745,13 @@
   "tier": "A"
  },
  {
-  "name": "銀色命運",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
   "name": "銀色命運++",
   "rarity": "銀色",
   "tier": "A"
  },
  {
-  "name": "稜鏡命運+",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "皮納塔",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "淚如泉湧",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
   "name": "早期教育",
   "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "賺錢不手軟",
-  "rarity": "稜彩",
   "tier": "A"
  },
  {
@@ -455,11 +770,6 @@
   "tier": "A"
  },
  {
-  "name": "鴻運當頭",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
   "name": "保鑣訓練",
   "rarity": "金色",
   "tier": "A"
@@ -470,27 +780,7 @@
   "tier": "A"
  },
  {
-  "name": "神偷軍團II++",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "強化包++",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
   "name": "斜槓英雄",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "循序漸進",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "銀湯匙",
   "rarity": "銀色",
   "tier": "A"
  },
@@ -515,16 +805,6 @@
   "tier": "A"
  },
  {
-  "name": "金色命運",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "金色命運+",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
   "name": "蘑菇大禮包II",
   "rarity": "金色",
   "tier": "A"
@@ -532,11 +812,6 @@
  {
   "name": "蘑菇大禮包",
   "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "主角威能",
-  "rarity": "金色",
   "tier": "A"
  },
  {
@@ -550,32 +825,12 @@
   "tier": "A"
  },
  {
-  "name": "治癒靈球",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "一點點重抽魔法",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
   "name": "暴擊符文",
   "rarity": "銀色",
   "tier": "A"
  },
  {
-  "name": "暴擊符文+",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
   "name": "英雄禮包",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "英雄禮包+",
   "rarity": "金色",
   "tier": "A"
  },
@@ -620,43 +875,13 @@
   "tier": "A"
  },
  {
-  "name": "開局新手包",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
   "name": "樂團爭霸",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "腰帶多多",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "咬痕",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "回收再利用",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "回收再利用+",
   "rarity": "金色",
   "tier": "A"
  },
  {
   "name": "熾天使之杖",
   "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "關鍵句",
-  "rarity": "銀色",
   "tier": "A"
  },
  {
@@ -690,16 +915,6 @@
   "tier": "A"
  },
  {
-  "name": "神偷軍團II",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "神偷軍團II+",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
   "name": "雙排",
   "rarity": "金色",
   "tier": "A"
@@ -715,11 +930,6 @@
   "tier": "A"
  },
  {
-  "name": "防禦高塔",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
   "name": "3/4拍",
   "rarity": "銀色",
   "tier": "A"
@@ -727,11 +937,6 @@
  {
   "name": "這次戰敗也在計算之中",
   "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "打擊宣言",
-  "rarity": "銀色",
   "tier": "A"
  },
  {
@@ -805,23 +1010,8 @@
   "tier": "A"
  },
  {
-  "name": "守望者眷顧",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "天賜聖典III",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
   "name": "力量聖杯",
   "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "英雄外送",
-  "rarity": "銀色",
   "tier": "A"
  },
  {
@@ -855,23 +1045,8 @@
   "tier": "A"
  },
  {
-  "name": "豪賭一把",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
   "name": "舞動炫步",
   "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "好運手套",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "好運手套+",
-  "rarity": "稜彩",
   "tier": "A"
  },
  {
@@ -890,16 +1065,6 @@
   "tier": "A"
  },
  {
-  "name": "一個Buff，兩個Buff",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "一、二、三",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
   "name": "銀色命運+",
   "rarity": "銀色",
   "tier": "A"
@@ -915,23 +1080,8 @@
   "tier": "A"
  },
  {
-  "name": "或戰或跑",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
   "name": "或戰或跑II",
   "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "中堅自強",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "淚光閃閃",
-  "rarity": "銀色",
   "tier": "A"
  },
  {
@@ -975,32 +1125,7 @@
   "tier": "A"
  },
  {
-  "name": "玻璃大砲II",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "刷新.exe",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "黃金豪賭",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
   "name": "耐心是美德",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "耐心學習",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "杖匠",
   "rarity": "銀色",
   "tier": "A"
  },
@@ -1015,33 +1140,13 @@
   "tier": "A"
  },
  {
-  "name": "刀劍湧流",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
   "name": "劍匠",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "坦克弟子",
   "rarity": "銀色",
   "tier": "A"
  },
  {
   "name": "領先三步",
   "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "能力值大補包",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "交易之星+",
-  "rarity": "金色",
   "tier": "A"
  },
  {
@@ -1065,23 +1170,8 @@
   "tier": "A"
  },
  {
-  "name": "特性參天",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
   "name": "特性參天 II",
   "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "特性參天 III",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "魔杖湧流",
-  "rarity": "稜彩",
   "tier": "A"
  },
  {
@@ -1095,23 +1185,8 @@
   "tier": "A"
  },
  {
-  "name": "值得等待II",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "魔力編織",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
   "name": "自由奔放",
   "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "虛空之門",
-  "rarity": "金色",
   "tier": "A"
  },
  {
@@ -1135,52 +1210,12 @@
   "tier": "A"
  },
  {
-  "name": "道具組合包",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "星光力量",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "潛在火爐",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
   "name": "殺戮者之環",
   "rarity": "稜彩",
   "tier": "A"
  },
  {
-  "name": "海灘流行樂之環",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
   "name": "殺五社之冠",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "殺五社稜鏡巡演",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "打造夥伴",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "腐蝕",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
-  "name": "殺五社稜鏡巡演+",
   "rarity": "稜彩",
   "tier": "A"
  },
@@ -1205,22 +1240,7 @@
   "tier": "A"
  },
  {
-  "name": "進階貸款",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
   "name": "進階貸款+",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "奧術：維克特必勝",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "全副武裝慷慨大方",
   "rarity": "金色",
   "tier": "A"
  },
@@ -1240,16 +1260,6 @@
   "tier": "A"
  },
  {
-  "name": "頂裝",
-  "rarity": "金色",
-  "tier": "A"
- },
- {
-  "name": "就差你一個",
-  "rarity": "銀色",
-  "tier": "A"
- },
- {
   "name": "貪財+",
   "rarity": "金色",
   "tier": "A"
@@ -1261,16 +1271,6 @@
  },
  {
   "name": "天外橫財",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "套娃鐵砧",
-  "rarity": "稜彩",
-  "tier": "A"
- },
- {
-  "name": "套娃鐵砧+",
   "rarity": "稜彩",
   "tier": "A"
  },
