@@ -171,3 +171,63 @@ test('解鎖條件：換行串接的多個條件與「等級N以上」', async (
   assert.equal(r.level, 8);
   assert.equal(r.manual.length, 2);
 });
+
+// ---------- 陣容規劃器 ----------
+import { plannerTraits, planCost, planFromComp, firstEmptyHex, sanitizePlan, emblemTrait } from '../../app/features.js';
+
+const pChamps = { 艾希: { cost: 2, traits: ['射手', '先鋒'] }, 安妮: { cost: 1, traits: ['法師'] }, 露璐: { cost: 3, traits: ['法師', '先鋒'] } };
+const pTraits = { 射手: { levels: [{ count: 2, style: 2 }] }, 法師: { levels: [{ count: 2, style: 2 }, { count: 4, style: 3 }] }, 先鋒: { levels: [{ count: 2, style: 2 }] } };
+
+test('規劃器：徽章加羈絆、同名英雄只算一次', () => {
+  assert.equal(emblemTrait('射手徽章', pTraits), '射手');
+  assert.equal(emblemTrait('無盡之刃', pTraits), null);
+  assert.equal(emblemTrait('不存在徽章', pTraits), null);
+  const t = plannerTraits([
+    { name: '安妮', items: [] }, { name: '安妮', items: [] }, { name: '艾希', items: ['法師徽章'] },
+  ], pChamps, pTraits);
+  const mage = t.find((x) => x.name === '法師');
+  assert.equal(mage.count, 2); // 安妮重複只算一次＋艾希的徽章
+  assert.equal(mage.active.count, 2);
+  // 已經有的羈絆再拿徽章不重複算
+  const t2 = plannerTraits([{ name: '安妮', items: ['法師徽章'] }], pChamps, pTraits);
+  assert.equal(t2.find((x) => x.name === '法師').count, 1);
+});
+
+test('規劃器：星級花費、自動找空格、從熱門陣容匯入', () => {
+  assert.equal(planCost([{ name: '艾希', star: 2 }, { name: '安妮', star: 3 }, { name: '露璐', star: 1 }], pChamps), 2 * 3 + 9 + 3);
+  assert.deepEqual(firstEmptyHex([]), { x: 4, y: 4 });
+  assert.deepEqual(firstEmptyHex([{ x: 4, y: 4 }]), { x: 3, y: 4 });
+  const plan = planFromComp({
+    units: ['艾希', '安妮', '露璐'], carries: [],
+    lineup: [{ name: '艾希', star: 3, items: ['a', 'b', 'c', 'd'] }, { name: '安妮', star: 2, items: [] }, { name: '露璐', star: 1, items: [] }],
+    board: { units: [{ name: '艾希', x: 1, y: 1 }, { name: '安妮', x: 4, y: 4 }] },
+  });
+  assert.equal(plan.length, 3);
+  assert.deepEqual(plan[0], { name: '艾希', star: 3, items: ['a', 'b', 'c'], x: 1, y: 1 });
+  assert.equal(plan[1].x, 4);
+  assert.deepEqual([plan[2].x, plan[2].y], [3, 4]); // 沒有站位的自動排
+  const noBoard = planFromComp({ units: ['艾希', '安妮'], carries: [{ unit: '艾希', items: ['無盡之刃'] }] });
+  assert.deepEqual(noBoard.map((u) => u.items.length), [1, 0]);
+});
+
+test('規劃器：讀回存檔時丟掉壞資料', () => {
+  const out = sanitizePlan([
+    { name: '艾希', x: 1, y: 1, star: 5, items: ['a', 1, 'b', 'c', 'd'] },
+    { name: '安妮', x: 1, y: 1 }, // 重疊
+    { name: '露璐', x: 9, y: 1 }, // 超出棋盤
+    null,
+  ]);
+  assert.deepEqual(out, [{ name: '艾希', x: 1, y: 1, star: 1, items: ['a', 'b', 'c'] }]);
+  assert.deepEqual(sanitizePlan('壞掉'), []);
+});
+
+import { adviseAugments } from '../../app/features.js';
+test('海克斯三選一：評級＋陣容羈絆，沒有的羈絆扣分', () => {
+  const augments = [{ name: '法師之冠', tier: 'B' }, { name: '射手之冠', tier: 'S' }, { name: '經濟學', tier: 'A' }];
+  const descs = { 法師之冠: { desc: '獲得法師徽章' }, 射手之冠: { desc: '獲得射手徽章' }, 經濟學: { desc: '獲得金幣' } };
+  const noComp = adviseAugments(['法師之冠', '射手之冠', '經濟學'], { augments, descs, champs: pChamps, traits: pTraits });
+  assert.deepEqual(noComp.map((x) => x.name), ['射手之冠', '經濟學', '法師之冠']);
+  const withComp = adviseAugments(['法師之冠', '射手之冠', '經濟學'], { augments, descs, champs: pChamps, traits: pTraits, comp: { units: ['安妮', '露璐'] } });
+  assert.equal(withComp[0].name, '法師之冠');
+  assert.ok(withComp.find((x) => x.name === '射手之冠').reasons.some((r) => r.includes('沒有')));
+});

@@ -386,3 +386,123 @@ export function generateComps(opt) {
   }
   return picked;
 }
+
+// ---------- 陣容規劃器 ----------
+
+export const MAX_ITEMS = 3;
+const STAR_COPIES = { 1: 1, 2: 3, 3: 9 };
+
+/** 徽章（紋章）給的羈絆：「重裝戰士徽章」→「重裝戰士」，只認資料裡真的有的羈絆 */
+export function emblemTrait(item, traits) {
+  const m = /^(.+?)(徽章|紋章)$/.exec(String(item || ''));
+  return m && traits?.[m[1]] ? m[1] : null;
+}
+
+/**
+ * 規劃器的羈絆：同名英雄只算一次；徽章會替持有者加上羈絆（已經有的不重複算）
+ * units: [{ name, items }]
+ */
+export function plannerTraits(units, champs, traits) {
+  const merged = {};
+  for (const u of units) {
+    const base = champs[u.name]?.traits || [];
+    const set = new Set([...(merged[u.name]?.traits || base)]);
+    for (const it of u.items || []) {
+      const t = emblemTrait(it, traits);
+      if (t) set.add(t);
+    }
+    merged[u.name] = { traits: [...set] };
+  }
+  return activeTraits(Object.keys(merged), merged, traits);
+}
+
+/** 升到這個星級要花的金幣（1 星 1 隻、2 星 3 隻、3 星 9 隻） */
+export function planCost(units, champs) {
+  return units.reduce((s, u) => s + (champs[u.name]?.cost || 0) * (STAR_COPIES[u.star] || 1), 0);
+}
+
+/** 棋盤上第一個空格：從前排開始，中間優先 */
+export function firstEmptyHex(units) {
+  const used = new Set(units.map((u) => `${u.x},${u.y}`));
+  for (const y of [4, 3, 2, 1]) for (const x of [4, 3, 5, 2, 6, 1, 7]) if (!used.has(`${x},${y}`)) return { x, y };
+  return null;
+}
+
+/** 把熱門陣容（推薦站位＋完整出裝）轉成規劃器格式，沒有站位資料的自動排位 */
+export function planFromComp(comp) {
+  const lineup = comp.lineup?.length ? comp.lineup
+    : comp.units.map((name) => ({ name, star: 1, items: comp.carries.find((c) => c.unit === name)?.items || [] }));
+  const spots = new Map((comp.board?.units || []).map((u) => [u.name, u]));
+  const out = [];
+  for (const u of lineup) {
+    const pos = spots.get(u.name);
+    spots.delete(u.name);
+    const at = pos && !out.some((o) => o.x === pos.x && o.y === pos.y) ? pos : firstEmptyHex(out);
+    if (!at) break;
+    out.push({ name: u.name, star: Math.min(Math.max(u.star || 1, 1), 3), items: (u.items || []).slice(0, MAX_ITEMS), x: at.x, y: at.y });
+  }
+  return out;
+}
+
+/** 檢查讀進來的規劃（localStorage、舊版資料）格式，壞掉的格子丟掉 */
+export function sanitizePlan(units) {
+  if (!Array.isArray(units)) return [];
+  const seen = new Set();
+  return units.filter((u) => {
+    if (!u || typeof u.name !== 'string' || !(u.x >= 1 && u.x <= 7 && u.y >= 1 && u.y <= 4)) return false;
+    const k = `${u.x},${u.y}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  }).map((u) => ({
+    name: u.name, x: u.x | 0, y: u.y | 0,
+    star: [1, 2, 3].includes(u.star) ? u.star : 1,
+    items: Array.isArray(u.items) ? u.items.filter((i) => typeof i === 'string').slice(0, MAX_ITEMS) : [],
+  }));
+}
+
+// ---------- 海克斯三選一助手 ----------
+
+const AUG_TIER = { OP: 10, S: 8, A: 6, B: 4, C: 2, D: 1 };
+
+/**
+ * 依 OP.GG 評級＋和目前陣容的關聯，替手上的 2~3 個海克斯排名並說明理由
+ * opt: { augments: [{name,tier,rarity}], descs: {name: {desc}}, champs, traits,
+ *        comp: { units: [名稱], items: {英雄: [裝備]}, reroll } | null }
+ */
+export function adviseAugments(picks, opt) {
+  const { augments = [], descs = {}, champs = {}, traits = {}, comp = null } = opt;
+  const traitNames = Object.keys(traits);
+  let compTraits = new Map();
+  if (comp?.units?.length) {
+    const list = plannerTraits(comp.units.map((name) => ({ name, items: comp.items?.[name] || [] })), champs, traits);
+    compTraits = new Map(list.map((t) => [t.name, t]));
+  }
+  const units = new Set(comp?.units || []);
+  return picks.map((name) => {
+    const a = augments.find((x) => x.name === name) || { name };
+    const text = `${name}\n${descs[name]?.desc || ''}`;
+    const reasons = [];
+    let score = AUG_TIER[a.tier] ?? 3;
+    reasons.push(a.tier ? `OP.GG 評級 ${a.tier}` : '沒有評級資料');
+    if (comp?.units?.length) {
+      const named = traitNames.filter((t) => text.includes(t));
+      const mine = named.filter((t) => compTraits.has(t));
+      for (const t of mine) {
+        const info = compTraits.get(t);
+        const bonus = info.active ? 4 + Math.min(info.active.style || 0, 3) : 2;
+        score += bonus;
+        reasons.push(info.active ? `強化你已啟動的「${t}」（${info.count} 隻）` : `你的陣容有 ${info.count} 隻「${t}」，再補就能啟動`);
+      }
+      if (named.length && !mine.length) {
+        score -= 5;
+        reasons.push(`需要「${named.slice(0, 2).join('、')}」，你的陣容沒有`);
+      }
+      const heroes = [...units].filter((u) => text.includes(u));
+      if (heroes.length) { score += 3; reasons.push(`跟你的 ${heroes.slice(0, 2).join('、')} 有關`); }
+      if (comp.reroll && /3星|三星|重抽|刷新|複製/.test(text)) { score += 2; reasons.push('適合重抽陣容'); }
+      if (!comp.reroll && /經驗|等級|升級/.test(text)) { score += 1; reasons.push('幫助升人口'); }
+    }
+    return { name, tier: a.tier || null, rarity: a.rarity || null, score, reasons };
+  }).sort((x, y) => y.score - x.score);
+}

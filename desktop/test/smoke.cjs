@@ -47,6 +47,17 @@ const check = (name, ok, extra = '') => { results.push({ name, ok }); console.lo
     check(`分頁「${tab}」有內容`, n > 0, `${n} 個區塊`);
     await win.screenshot({ path: path.join(outDir, `${file}.png`) });
   }
+  // 新功能：海克斯三選一助手（在海克斯分頁點「選」加入比較）
+  await win.click('[data-tab=augments]');
+  await win.waitForTimeout(500);
+  for (const i of [0, 1, 2]) await win.locator('details.aug [data-aug-pick][aria-pressed="false"]').first().click();
+  await win.waitForTimeout(300);
+  const ranks = await win.locator('.aug-rank > li').count();
+  check('海克斯三選一助手排出推薦', ranks === 3, `${ranks} 個`);
+  check('點「選」不會展開說明', await win.locator('details.aug[open]').count() === 0);
+  await win.locator('.aug-helper').screenshot({ path: path.join(outDir, '17-augment-pick.png') });
+  await win.click('[data-aug-clear]');
+
   // 海克斯說明可以點開
   const firstAug = win.locator('details.aug:not([data-nodesc]) summary').first();
   if (await firstAug.count()) {
@@ -95,6 +106,28 @@ const check = (name, ok, extra = '') => { results.push({ name, ok }); console.lo
   if (opN) check('OP 評級', true, `${opN} 個陣容`); else console.log('⏭ OP 評級：遠端資料尚未更新，略過');
   const eliteN = await win.locator('.elite-card').count();
   if (eliteN) check('菁英推薦', true, `${eliteN} 個（已去重）`); else console.log('⏭ 菁英推薦：遠端資料尚未更新，略過');
+
+  // 新功能：陣容規劃器（自己排英雄、星級、裝備，存檔）
+  await win.click('[data-tab=planner]');
+  await win.waitForSelector('.plan-picker', { timeout: 10000 }).catch(() => {});
+  await win.selectOption('[data-plan-import]', { index: 1 }).catch(() => {});
+  await win.waitForTimeout(500);
+  const planUnits = await win.locator('.plan-hex:not(.blank)').count();
+  check('規劃器：從熱門陣容匯入到棋盤', planUnits >= 5, `${planUnits} 隻`);
+  await win.locator('[data-plan-add]').last().click();
+  await win.click('[data-plan-star="3"]');
+  await win.locator('[data-plan-item]:not([disabled])').first().click();
+  const planOk = await win.evaluate(() => {
+    const p = JSON.parse(localStorage.getItem('planner') || '[]');
+    const last = p[p.length - 1];
+    return { n: p.length, star: last?.star, items: last?.items?.length };
+  });
+  check('規劃器：新增英雄、調星級、裝備', planOk.n === planUnits + 1 && planOk.star === 3 && planOk.items === 1, JSON.stringify(planOk));
+  check('規劃器：羈絆計算', await win.locator('.plan-head .trait').count() > 0);
+  await win.fill('#plan-name', '冒煙測試');
+  await win.click('[data-plan-save]');
+  check('規劃器：儲存陣容', await win.locator('.plan-row').count() >= 1);
+  await win.screenshot({ path: path.join(outDir, '16-planner.png'), fullPage: true });
 
   // 新功能：陣容實驗室
   await win.click('[data-tab=lab]');
