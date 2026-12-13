@@ -301,8 +301,17 @@ function pickSteps(finalSize, unlockSizes) {
  * 大成裡有需要解鎖的英雄時，會多一站「解鎖陣容」：在需要的等級湊出解鎖條件，
  * 解鎖後再換成大成。人口依解鎖條件彈性調整（不固定 4／6／8）。
  */
+// 過渡方案：平衡、穩血（每站盡量強）、省錢（盡早買大成棋子、少換棋）
+export const EVO_STYLES = {
+  balanced: { keepBonus: 1.6, strengthWeight: 0.6, prevBonus: 0.5 },
+  strong: { keepBonus: 0.7, strengthWeight: 1.5, prevBonus: 0.3 },
+  econ: { keepBonus: 4, strengthWeight: 0.3, prevBonus: 2.5 },
+};
+
 export function transitions(finalUnits, opt) {
   const { champs, traits, strength = {} } = opt;
+  const style = EVO_STYLES[opt.style] || EVO_STYLES.balanced;
+  let prev = new Set(); // 上一站的棋子：留著不換比較省
   const finalSet = new Set(finalUnits);
   const finalSize = finalUnits.length;
   // 大成裡需要解鎖的英雄
@@ -322,32 +331,43 @@ export function transitions(finalUnits, opt) {
     const pool = Object.keys(champs).filter((u) => !champs[u].unlock || unlocked.has(u));
     const base = {
       size: n, champs, traits, strength, pool, allowUnlock: true, maxCost: here.length ? Math.max(cap, 5) : cap,
-      keep: finalSet, keepBonus: 1.6, beam: 40, results: 1, strengthWeight: 0.6,
+      keep: finalSet, keepBonus: style.keepBonus, beam: 40, results: 1, strengthWeight: style.strengthWeight,
     };
+    const stay = (units) => style.prevBonus * units.filter((u) => prev.has(u)).length;
     if (here.length) {
       // 解鎖站：分數加上解鎖條件達成度，達成越多越好
       const reqs = here.map((l) => l.req);
       const wide = reqs.some((r) => r.checks.some((c) => c.kind === 'traitsActive')); // 要開很多羈絆時考慮所有英雄
       const progress = (units) => reqs.reduce((m, r) => Math.min(m, unlockProgress(units, r, champs, traits)), 1);
-      const run = (w, extraOpt) => searchBoards({ ...base, wide, ...extraOpt, extra: (units) => reqs.reduce((sum, r) => sum + w * unlockProgress(units, r, champs, traits), 0) })[0];
+      const run = (w, extraOpt) => searchBoards({ ...base, wide, ...extraOpt, extra: (units) => stay(units) + reqs.reduce((sum, r) => sum + w * unlockProgress(units, r, champs, traits), 0) })[0];
       let best = run(12, { beam: wide ? 80 : 60 });
       // 沒完全達成時，放寬「留大成英雄」與強度的權重再找一次，以解鎖為優先
       if (best && progress(best.units) < 1) {
-        const alt = run(40, { beam: wide ? 200 : 100, strengthWeight: 0.1, keepBonus: 0.4 });
+        const alt = run(40, { beam: wide ? 200 : 100, strengthWeight: 0.1, keepBonus: Math.min(0.4 * style.keepBonus / 1.6, style.keepBonus) });
         if (alt && progress(alt.units) > progress(best.units)) best = alt;
       }
       if (best) {
         const unlocks = here.map((l) => ({ unit: l.unit, level: l.req.level, text: champs[l.unit].unlock.flatMap((x) => String(x).split(/\n+/)).map((t) => t.trim()).filter(Boolean), progress: unlockProgress(best.units, l.req, champs, traits), manual: l.req.manual }));
         out.push({ size: n, maxCost: base.maxCost, units: best.units, traits: best.traits, keep: best.units.filter((u) => finalSet.has(u)), unlocks });
+        prev = new Set(best.units);
       }
       here.forEach((l) => unlocked.add(l.unit));
       continue;
     }
     if (n >= finalSize) continue;
-    const [best] = searchBoards(base);
-    if (best) out.push({ size: n, maxCost: cap, units: best.units, traits: best.traits, keep: best.units.filter((u) => finalSet.has(u)) });
+    const [best] = searchBoards({ ...base, extra: prev.size ? stay : null });
+    if (best) {
+      out.push({ size: n, maxCost: cap, units: best.units, traits: best.traits, keep: best.units.filter((u) => finalSet.has(u)) });
+      prev = new Set(best.units);
+    }
   }
   out.push({ size: finalSize, maxCost: null, units: finalUnits, traits: activeTraits(finalUnits, champs, traits), keep: finalUnits, final: true });
+  // 每一站相對上一站：要買進、要賣掉的棋子
+  out.forEach((st, i) => {
+    const before = new Set(i ? out[i - 1].units : []);
+    st.buy = st.units.filter((u) => !before.has(u));
+    st.sell = i ? out[i - 1].units.filter((u) => !st.units.includes(u)) : [];
+  });
   return out;
 }
 

@@ -231,3 +231,19 @@ test('海克斯三選一：評級＋陣容羈絆，沒有的羈絆扣分', () =>
   assert.equal(withComp[0].name, '法師之冠');
   assert.ok(withComp.find((x) => x.name === '射手之冠').reasons.some((r) => r.includes('沒有')));
 });
+
+test('過渡方案：省錢方案賣掉的棋子不多於穩血方案，且每站有買賣清單', async () => {
+  const { transitions } = await import('../../app/features.js');
+  const champs = {}; const traits = { A: { levels: [{ count: 2, style: 1 }, { count: 4, style: 3 }] }, B: { levels: [{ count: 2, style: 1 }, { count: 4, style: 3 }] }, C: { levels: [{ count: 2, style: 1 }] } };
+  ['a1', 'a2', 'a3', 'a4'].forEach((n, i) => { champs[n] = { cost: 1 + (i % 3), traits: ['A'] }; });
+  ['b1', 'b2', 'b3', 'b4'].forEach((n, i) => { champs[n] = { cost: 1 + (i % 4), traits: ['B'] }; });
+  ['c1', 'c2'].forEach((n) => { champs[n] = { cost: 1, traits: ['C'] }; });
+  const final = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'b4'];
+  const strength = { c1: 0.9, c2: 0.9 };
+  const sells = (st) => st.reduce((n, x) => n + x.sell.length, 0);
+  const econ = transitions(final, { champs, traits, strength, style: 'econ' });
+  const strong = transitions(final, { champs, traits, strength, style: 'strong' });
+  assert.ok(sells(econ) <= sells(strong));
+  assert.ok(econ.every((x) => Array.isArray(x.buy) && Array.isArray(x.sell)));
+  assert.deepEqual(econ[0].sell, []);
+});
