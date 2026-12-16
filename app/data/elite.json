@@ -1,31 +1,8 @@
 [
  {
-  "id": 20,
-  "title": "海灘流行樂悠咪",
-  "tier": "S",
-  "opMark": false,
-  "reroll": false,
-  "damage": "Mixed",
-  "carry": {
-   "name": "悠咪",
-   "cost": 4,
-   "traits": [
-    "IllBeats",
-    "要不要來首安可曲"
-   ]
-  },
-  "coreItems": [
-   "精進之矛",
-   "史特拉克手套",
-   "水銀兜帽",
-   "保衛者之誓",
-   "寶石手套"
-  ]
- },
- {
   "id": 55,
   "title": "洛克歐羅拉",
-  "tier": "A",
+  "tier": "S",
   "opMark": false,
   "reroll": false,
   "damage": "Mixed",
@@ -39,10 +16,10 @@
   },
   "coreItems": [
    "正義手套",
-   "無盡之刃",
    "寶石手套",
    "黑魔禁書",
-   "保衛者之誓"
+   "保衛者之誓",
+   "虛空之杖"
   ]
  },
  {
@@ -65,52 +42,6 @@
    "好戰者鎧甲",
    "石像鬼磐核",
    "皇冠守衛"
-  ]
- },
- {
-  "id": 31,
-  "title": "心鋼之聲",
-  "tier": "A",
-  "opMark": false,
-  "reroll": false,
-  "damage": "AD",
-  "carry": {
-   "name": "犽凝",
-   "cost": 4,
-   "traits": [
-    "心鋼之聲",
-    "殺戮者"
-   ]
-  },
-  "coreItems": [
-   "無盡之刃",
-   "正義手套",
-   "黑魔禁書",
-   "好戰者鎧甲",
-   "石像鬼磐核"
-  ]
- },
- {
-  "id": 35,
-  "title": "英雄強化雷尼克頓",
-  "tier": "A",
-  "opMark": false,
-  "reroll": true,
-  "damage": "AD",
-  "carry": {
-   "name": "雷尼克頓",
-   "cost": 2,
-   "traits": [
-    "海灘流行樂",
-    "主唱"
-   ]
-  },
-  "coreItems": [
-   "嗜血者",
-   "泰坦的決意",
-   "鬼索的狂暴之刃",
-   "最後耳語",
-   "保衛者之誓"
   ]
  },
  {
@@ -158,6 +89,28 @@
   ]
  },
  {
+  "id": 22,
+  "title": "凱莎伊芙琳",
+  "tier": "B",
+  "opMark": false,
+  "reroll": true,
+  "damage": "Mixed",
+  "carry": {
+   "name": "伊芙琳",
+   "cost": 3,
+   "traits": [
+    "K/DA",
+    "叛徒"
+   ]
+  },
+  "coreItems": [
+   "寶石手套",
+   "正義手套",
+   "鬼索的狂暴之刃",
+   "海妖之怒"
+  ]
+ },
+ {
   "id": 16,
   "title": "7殺五社凱爾",
   "tier": "B",
@@ -177,6 +130,29 @@
    "虛空之杖",
    "寶石手套",
    "石像鬼磐核"
+  ]
+ },
+ {
+  "id": 35,
+  "title": "英雄強化雷尼克頓",
+  "tier": "B",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AD",
+  "carry": {
+   "name": "雷尼克頓",
+   "cost": 2,
+   "traits": [
+    "海灘流行樂",
+    "主唱"
+   ]
+  },
+  "coreItems": [
+   "嗜血者",
+   "泰坦的決意",
+   "鬼索的狂暴之刃",
+   "最後耳語",
+   "保衛者之誓"
   ]
  },
  {
@@ -415,6 +391,30 @@
    "打手連枷",
    "虛空之杖",
    "黑魔禁書"
+  ]
+ },
+ {
+  "id": 19,
+  "title": "路西恩重抽",
+  "tier": "C",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AD",
+  "carry": {
+   "name": "路西恩",
+   "cost": 2,
+   "traits": [
+    "爵士樂",
+    "金曲製造機",
+    "要不要來首安可曲"
+   ]
+  },
+  "coreItems": [
+   "精進之矛",
+   "無盡之刃",
+   "最後耳語",
+   "保衛者之誓",
+   "皇冠守衛"
   ]
  },
  {

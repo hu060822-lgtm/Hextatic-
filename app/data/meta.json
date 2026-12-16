@@ -1,18 +1,18 @@
 {
- "patch": "19.1c",
+ "patch": "19.2",
  "set": 19,
  "riotVersion": "16.24.1",
- "updatedAt": "2026-12-13T05:30:42.320Z",
- "title": "TFT棋組19強勢陣容與道具配置（19.1c版本）",
+ "updatedAt": "2026-12-16T02:21:38.275Z",
+ "title": "TFT棋組19強勢陣容與道具配置（19.2版本）",
  "sources": {
   "comps": "https://op.gg/zh-tw/tft/meta-trends/comps.md",
   "augments": "https://op.gg/zh-tw/tft/meta-trends/augments.md",
   "items": "https://op.gg/zh-tw/tft/meta-trends/item.md"
  },
  "counts": {
-  "comps": 42,
+  "comps": 28,
   "augments": 333,
   "items": 145,
-  "champions": 59
+  "champions": 53
  }
 }

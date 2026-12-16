@@ -1,7 +1,7 @@
 {
  "champions": {
   "阿璃": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ahri.jpg",
-  "阿卡莉": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/akali-kda.jpg",
+  "阿卡莉": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/akali-true-damage.jpg",
   "艾希": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ashe.jpg",
   "布郎姆": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/braum.jpg",
   "伊澤瑞爾": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ezreal.jpg",
@@ -82,17 +82,19 @@
   "莉莉亞": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lillia.jpg",
   "瑟雷西": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/thresh.jpg",
   "慨影": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kayn.jpg",
-  "派克": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/pyke.jpg",
   "睿娜妲．格萊斯克": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/renata-glasc.jpg",
   "卡蜜兒": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/camille.jpg",
   "阿姆姆": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/amumu.jpg",
   "斯米奇": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/smeech.jpg",
   "梅爾": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/mel.jpg",
+  "派克": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/pyke.jpg",
   "約瑞科": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/yorick.jpg",
   "亞盧妮": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/alune.jpg",
   "伊芙琳": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/evelynn.jpg",
+  "卡爾瑟斯": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/karthus.jpg",
   "洛克": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/locke.jpg",
-  "卡爾瑟斯": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/karthus.jpg"
+  "阿卡莉 (True Damage)": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/akali-true-damage.jpg",
+  "阿卡莉 (K/DA)": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/akali-kda.jpg"
  },
  "items": {
   "死亡之帽": "https://c-tft-api.op.gg/img/set/19/tft-item/DA_RabadonsDeathcap.png",
@@ -110,7 +112,7 @@
   "鍋鏟": "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Component_Spatula.png",
   "星光力量": "https://c-tft-api.op.gg/img/set/19/tft-augment/DA_KDA19_StarPower.png",
   "能力值大補包": "https://c-tft-api.op.gg/img/set/19/tft-augment/gold.png",
-  "不世之才徽章": "https://c-tft-api.op.gg/img/set/19/tft-trait/prodigy.svg",
+  "不世之才徽章": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_prodigy.png",
   "重裝戰士徽章": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_juggernaut.png",
   "鬼索的狂暴之刃": "https://c-tft-api.op.gg/img/set/19/tft-item/DA_GuinsoosRageblade.png",
   "錫柯的號角": "https://c-tft-api.op.gg/img/set/19/tft-augment/DA_ZekesHeraldAugment.png",
@@ -549,10 +551,10 @@
   "特性參天 II": "https://c-tft-api.op.gg/img/set/19/tft-augment/verticality2.jpg",
   "特性參天 III": "https://c-tft-api.op.gg/img/set/19/tft-augment/verticality3.jpg",
   "世界巡迴": "https://c-tft-api.op.gg/img/set/19/tft-augment/DA_WorldTour.png",
+  "殺五社徽章": "https://c-tft-api.op.gg/img/set/19/tft-trait/pentakill.svg",
   "金曲製造機徽章": "https://c-tft-api.op.gg/img/set/19/tft-trait/hitmaker.svg",
-  "ILLBEATS徽章": "https://c-tft-api.op.gg/img/set/19/tft-trait/illbeats.svg",
-  "K/DA徽章": "https://c-tft-api.op.gg/img/set/19/tft-trait/k-da.svg",
   "海灘流行樂徽章": "https://c-tft-api.op.gg/img/set/19/tft-trait/beach-pop.svg",
-  "迅捷先鋒徽章": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg"
+  "K/DA徽章": "https://c-tft-api.op.gg/img/set/19/tft-trait/k-da.svg",
+  "搖滾徽章": "https://c-tft-api.op.gg/img/set/19/tft-trait/rock.svg"
  }
 }
