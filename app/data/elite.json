@@ -1,28 +1,5 @@
 [
  {
-  "id": 55,
-  "title": "洛克歐羅拉",
-  "tier": "S",
-  "opMark": false,
-  "reroll": false,
-  "damage": "Mixed",
-  "carry": {
-   "name": "洛克",
-   "cost": 4,
-   "traits": [
-    "搖滾樂",
-    "迅捷先鋒"
-   ]
-  },
-  "coreItems": [
-   "正義手套",
-   "寶石手套",
-   "黑魔禁書",
-   "保衛者之誓",
-   "虛空之杖"
-  ]
- },
- {
   "id": 39,
   "title": "索娜高費陣容",
   "tier": "A",
