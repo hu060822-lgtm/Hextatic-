@@ -1,13 +1,199 @@
 [
  {
   "rank": 1,
+  "name": "編舞者 魔鬥凱薩",
+  "tier": "OP",
+  "avgPlace": 3.9,
+  "top4": 61.2,
+  "winRate": 16.17,
+  "pickRate": 0.11,
+  "games": 53364,
+  "units": [
+   "魔鬥凱薩",
+   "約瑞科",
+   "梅爾",
+   "蓋倫",
+   "奈德麗",
+   "銳兒",
+   "維爾戈",
+   "卡爾瑟斯",
+   "歐拉夫"
+  ],
+  "carries": [
+   {
+    "unit": "魔鬥凱薩",
+    "items": [
+     "鬼索的狂暴之刃",
+     "夜色緣界",
+     "嗜血者"
+    ]
+   },
+   {
+    "unit": "約瑞科",
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "unit": "梅爾",
+    "items": [
+     "虛空之杖",
+     "黑魔禁書",
+     "精進之矛"
+    ]
+   }
+  ],
+  "opTier": "S",
+  "opRank": 1,
+  "score": 4.1,
+  "top2": 32.1,
+  "level": 9,
+  "reroll": false,
+  "difficulty": 3,
+  "lineup": [
+   {
+    "name": "魔鬥凱薩",
+    "star": 2,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "鬼索的狂暴之刃",
+     "夜色緣界",
+     "嗜血者"
+    ]
+   },
+   {
+    "name": "約瑞科",
+    "star": 2,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "name": "梅爾",
+    "star": 2,
+    "role": "other",
+    "core": true,
+    "items": [
+     "虛空之杖",
+     "黑魔禁書",
+     "精進之矛"
+    ]
+   },
+   {
+    "name": "蓋倫",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": [
+     "史特拉克手套",
+     "石像鬼磐核",
+     "振奮盔甲"
+    ]
+   },
+   {
+    "name": "奈德麗",
+    "star": 1,
+    "role": "cap",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "銳兒",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "維爾戈",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "卡爾瑟斯",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "歐拉夫",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "9d688810155963d216a9513592d04b2b",
+  "board": {
+   "level": 9,
+   "units": [
+    {
+     "name": "歐拉夫",
+     "x": 3,
+     "y": 4
+    },
+    {
+     "name": "卡爾瑟斯",
+     "x": 5,
+     "y": 1
+    },
+    {
+     "name": "維爾戈",
+     "x": 6,
+     "y": 1
+    },
+    {
+     "name": "蓋倫",
+     "x": 5,
+     "y": 4
+    },
+    {
+     "name": "梅爾",
+     "x": 7,
+     "y": 1
+    },
+    {
+     "name": "約瑞科",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "魔鬥凱薩",
+     "x": 7,
+     "y": 2
+    },
+    {
+     "name": "奈德麗",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "銳兒",
+     "x": 2,
+     "y": 4
+    }
+   ]
+  }
+ },
+ {
+  "rank": 2,
   "name": "重裝戰士 艾希",
   "tier": "S",
-  "avgPlace": 4.17,
-  "top4": 57.89,
-  "winRate": 9.63,
-  "pickRate": 0.26,
-  "games": 84888,
+  "avgPlace": 4.16,
+  "top4": 58.08,
+  "winRate": 9.36,
+  "pickRate": 0.24,
+  "games": 112906,
   "units": [
    "艾希",
    "安妮",
@@ -54,8 +240,8 @@
   ],
   "opTier": "A",
   "opRank": 10,
-  "score": 3.83,
-  "top2": 26.8,
+  "score": 3.84,
+  "top2": 26.9,
   "level": 8,
   "reroll": true,
   "difficulty": 1,
@@ -178,7 +364,7 @@
      "y": 2
     },
     {
-     "name": "邦哥鼓",
+     "name": "沙鈴",
      "x": 2,
      "y": 2
     }
@@ -186,197 +372,19 @@
   },
   "elite": {
    "tier": "S",
-   "title": "艾希露璐重抽",
+   "title": "艾希+α重抽",
    "opMark": false
-  }
- },
- {
-  "rank": 2,
-  "name": "殺五社 魔鬥凱薩",
-  "tier": "S",
-  "avgPlace": 4.2,
-  "top4": 54.82,
-  "winRate": 14.38,
-  "pickRate": 0.22,
-  "games": 74029,
-  "units": [
-   "魔鬥凱薩",
-   "梅爾",
-   "約瑞科",
-   "蓋倫",
-   "歐拉夫",
-   "奈德麗",
-   "銳兒",
-   "維爾戈",
-   "卡爾瑟斯"
-  ],
-  "carries": [
-   {
-    "unit": "魔鬥凱薩",
-    "items": [
-     "鬼索的狂暴之刃",
-     "夜色緣界",
-     "嗜血者"
-    ]
-   },
-   {
-    "unit": "梅爾",
-    "items": [
-     "虛空之杖",
-     "黑魔禁書",
-     "精進之矛"
-    ]
-   }
-  ],
-  "opTier": "S",
-  "opRank": 4,
-  "score": 3.8,
-  "top2": 28.3,
-  "level": 9,
-  "reroll": false,
-  "difficulty": 3,
-  "lineup": [
-   {
-    "name": "魔鬥凱薩",
-    "star": 1,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "鬼索的狂暴之刃",
-     "夜色緣界",
-     "嗜血者"
-    ]
-   },
-   {
-    "name": "梅爾",
-    "star": 2,
-    "role": "other",
-    "core": true,
-    "items": [
-     "虛空之杖",
-     "黑魔禁書",
-     "精進之矛"
-    ]
-   },
-   {
-    "name": "約瑞科",
-    "star": 2,
-    "role": "tank",
-    "core": false,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "蓋倫",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": [
-     "史特拉克手套",
-     "石像鬼磐核",
-     "振奮盔甲"
-    ]
-   },
-   {
-    "name": "歐拉夫",
-    "star": 2,
-    "role": "other",
-    "core": true,
-    "items": []
-   },
-   {
-    "name": "奈德麗",
-    "star": 1,
-    "role": "cap",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "銳兒",
-    "star": 1,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "維爾戈",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "卡爾瑟斯",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "27ae48359adac0e9c5b75ddff3833660",
-  "board": {
-   "level": 9,
-   "units": [
-    {
-     "name": "歐拉夫",
-     "x": 3,
-     "y": 4
-    },
-    {
-     "name": "卡爾瑟斯",
-     "x": 5,
-     "y": 1
-    },
-    {
-     "name": "維爾戈",
-     "x": 6,
-     "y": 1
-    },
-    {
-     "name": "蓋倫",
-     "x": 5,
-     "y": 4
-    },
-    {
-     "name": "梅爾",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "約瑞科",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "魔鬥凱薩",
-     "x": 7,
-     "y": 2
-    },
-    {
-     "name": "奈德麗",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "銳兒",
-     "x": 2,
-     "y": 4
-    }
-   ]
   }
  },
  {
   "rank": 3,
   "name": "IllBeats 達瑞文/凱莎",
-  "tier": "A",
-  "avgPlace": 4.26,
-  "top4": 53.49,
-  "winRate": 16.38,
-  "pickRate": 0.49,
-  "games": 161799,
+  "tier": "S",
+  "avgPlace": 4.24,
+  "top4": 53.72,
+  "winRate": 16.15,
+  "pickRate": 0.54,
+  "games": 258855,
   "units": [
    "達瑞文",
    "凱莎",
@@ -413,9 +421,9 @@
    }
   ],
   "opTier": "S",
-  "opRank": 1,
-  "score": 3.74,
-  "top2": 30.6,
+  "opRank": 2,
+  "score": 3.76,
+  "top2": 30.4,
   "level": 7,
   "reroll": true,
   "difficulty": 2,
@@ -461,7 +469,7 @@
     "items": [
      "石像鬼磐核",
      "振奮盔甲",
-     "好戰者鎧甲"
+     "日炎斗篷"
     ]
    },
    {
@@ -535,13 +543,382 @@
  },
  {
   "rank": 4,
-  "name": "古典樂 燼",
+  "name": "殺五社 凱爾 (殺五社徽章)",
+  "tier": "A",
+  "avgPlace": 4.25,
+  "top4": 55.67,
+  "winRate": 11.12,
+  "pickRate": 0.04,
+  "games": 18589,
+  "units": [
+   "凱爾",
+   "洛克",
+   "約瑞科",
+   "魔鬥凱薩",
+   "維爾戈",
+   "斯溫",
+   "卡爾瑟斯",
+   "歐拉夫",
+   "吶兒"
+  ],
+  "carries": [
+   {
+    "unit": "凱爾",
+    "items": [
+     "鬼索的狂暴之刃",
+     "寶石手套",
+     "虛空之杖"
+    ]
+   },
+   {
+    "unit": "洛克",
+    "items": [
+     "殺五社徽章",
+     "正義手套",
+     "寶石手套"
+    ]
+   },
+   {
+    "unit": "約瑞科",
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "unit": "魔鬥凱薩",
+    "items": [
+     "鬼索的狂暴之刃",
+     "夜色緣界",
+     "嗜血者"
+    ]
+   }
+  ],
+  "opTier": "B",
+  "opRank": 21,
+  "score": 3.75,
+  "top2": 25.5,
+  "level": 9,
+  "reroll": false,
+  "difficulty": 2,
+  "lineup": [
+   {
+    "name": "凱爾",
+    "star": 2,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "鬼索的狂暴之刃",
+     "寶石手套",
+     "虛空之杖"
+    ]
+   },
+   {
+    "name": "洛克",
+    "star": 2,
+    "role": "other",
+    "core": true,
+    "items": [
+     "殺五社徽章",
+     "正義手套",
+     "寶石手套"
+    ]
+   },
+   {
+    "name": "約瑞科",
+    "star": 2,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "name": "魔鬥凱薩",
+    "star": 1,
+    "role": "cap",
+    "core": true,
+    "items": [
+     "鬼索的狂暴之刃",
+     "夜色緣界",
+     "嗜血者"
+    ]
+   },
+   {
+    "name": "維爾戈",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "斯溫",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "卡爾瑟斯",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "歐拉夫",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "吶兒",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "20ae5d45f6414c336a3901852b8b883f",
+  "board": {
+   "level": 9,
+   "units": [
+    {
+     "name": "吶兒",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "name": "歐拉夫",
+     "x": 7,
+     "y": 4
+    },
+    {
+     "name": "卡爾瑟斯",
+     "x": 7,
+     "y": 1
+    },
+    {
+     "name": "斯溫",
+     "x": 5,
+     "y": 4
+    },
+    {
+     "name": "維爾戈",
+     "x": 1,
+     "y": 2
+    },
+    {
+     "name": "凱爾",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "洛克",
+     "x": 3,
+     "y": 4
+    },
+    {
+     "name": "約瑞科",
+     "x": 2,
+     "y": 4
+    },
+    {
+     "name": "魔鬥凱薩",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "煉獄偶像",
+     "x": 6,
+     "y": 4
+    }
+   ]
+  },
+  "elite": {
+   "tier": "S",
+   "title": "爵士樂凱爾",
+   "opMark": false
+  }
+ },
+ {
+  "rank": 5,
+  "name": "叛徒 姬亞娜",
   "tier": "A",
   "avgPlace": 4.26,
-  "top4": 54.19,
-  "winRate": 14.99,
+  "top4": 54.96,
+  "winRate": 12.87,
+  "pickRate": 0.45,
+  "games": 216789,
+  "units": [
+   "姬亞娜",
+   "古拉格斯",
+   "伊芙琳",
+   "葛雷夫",
+   "艾克",
+   "卡桑帝",
+   "凱能"
+  ],
+  "carries": [
+   {
+    "unit": "姬亞娜",
+    "items": [
+     "正義手套",
+     "夜色緣界",
+     "死神之刃"
+    ]
+   },
+   {
+    "unit": "古拉格斯",
+    "items": [
+     "石像鬼磐核",
+     "均等法衣",
+     "振奮盔甲"
+    ]
+   },
+   {
+    "unit": "伊芙琳",
+    "items": [
+     "死亡之帽",
+     "納什之牙",
+     "寶石手套"
+    ]
+   }
+  ],
+  "opTier": "S",
+  "opRank": 5,
+  "score": 3.74,
+  "top2": 27.8,
+  "level": 7,
+  "reroll": true,
+  "difficulty": 1,
+  "lineup": [
+   {
+    "name": "姬亞娜",
+    "star": 3,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "正義手套",
+     "夜色緣界",
+     "死神之刃"
+    ]
+   },
+   {
+    "name": "古拉格斯",
+    "star": 3,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "石像鬼磐核",
+     "均等法衣",
+     "振奮盔甲"
+    ]
+   },
+   {
+    "name": "伊芙琳",
+    "star": 3,
+    "role": "other",
+    "core": true,
+    "items": [
+     "死亡之帽",
+     "納什之牙",
+     "寶石手套"
+    ]
+   },
+   {
+    "name": "葛雷夫",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": [
+     "正義手套",
+     "史特拉克手套",
+     "嗜血者"
+    ]
+   },
+   {
+    "name": "艾克",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "卡桑帝",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "凱能",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "4852cfb894cbd33aa7a0de965c9e15fd",
+  "board": {
+   "level": 7,
+   "units": [
+    {
+     "name": "凱能",
+     "x": 5,
+     "y": 4
+    },
+    {
+     "name": "古拉格斯",
+     "x": 2,
+     "y": 4
+    },
+    {
+     "name": "姬亞娜",
+     "x": 1,
+     "y": 4
+    },
+    {
+     "name": "艾克",
+     "x": 6,
+     "y": 4
+    },
+    {
+     "name": "伊芙琳",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "卡桑帝",
+     "x": 3,
+     "y": 4
+    },
+    {
+     "name": "葛雷夫",
+     "x": 1,
+     "y": 3
+    }
+   ]
+  },
+  "elite": {
+   "tier": "S",
+   "title": "姬亞娜重抽",
+   "opMark": false
+  }
+ },
+ {
+  "rank": 6,
+  "name": "古典樂 燼",
+  "tier": "A",
+  "avgPlace": 4.28,
+  "top4": 53.72,
+  "winRate": 14.8,
   "pickRate": 0.55,
-  "games": 183164,
+  "games": 260730,
   "units": [
    "燼",
    "瑟雷西",
@@ -580,9 +957,9 @@
    }
   ],
   "opTier": "S",
-  "opRank": 2,
-  "score": 3.74,
-  "top2": 28.2,
+  "opRank": 4,
+  "score": 3.72,
+  "top2": 27.8,
   "level": 9,
   "reroll": false,
   "difficulty": 2,
@@ -727,196 +1104,14 @@
   }
  },
  {
-  "rank": 5,
-  "name": "編舞者 犽宿",
-  "tier": "A",
-  "avgPlace": 4.27,
-  "top4": 55.03,
-  "winRate": 10.76,
-  "pickRate": 0.02,
-  "games": 6122,
-  "units": [
-   "犽宿",
-   "犽凝",
-   "蓋倫",
-   "奈德麗",
-   "阿璃",
-   "維爾戈",
-   "慨影",
-   "雷歐娜",
-   "卡桑帝"
-  ],
-  "carries": [
-   {
-    "unit": "犽宿",
-    "items": [
-     "無盡之刃",
-     "正義手套",
-     "夜色緣界"
-    ]
-   },
-   {
-    "unit": "犽凝",
-    "items": [
-     "泰坦的決意",
-     "正義手套",
-     "最後耳語"
-    ]
-   },
-   {
-    "unit": "蓋倫",
-    "items": [
-     "史特拉克手套",
-     "石像鬼磐核",
-     "皇冠守衛"
-    ]
-   }
-  ],
-  "opTier": "B",
-  "opRank": 20,
-  "score": 3.73,
-  "top2": 25.5,
-  "level": 9,
-  "reroll": false,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "犽宿",
-    "star": 2,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "無盡之刃",
-     "正義手套",
-     "夜色緣界"
-    ]
-   },
-   {
-    "name": "犽凝",
-    "star": 2,
-    "role": "other",
-    "core": true,
-    "items": [
-     "泰坦的決意",
-     "正義手套",
-     "最後耳語"
-    ]
-   },
-   {
-    "name": "蓋倫",
-    "star": 2,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "史特拉克手套",
-     "石像鬼磐核",
-     "皇冠守衛"
-    ]
-   },
-   {
-    "name": "奈德麗",
-    "star": 1,
-    "role": "cap",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "阿璃",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "維爾戈",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "慨影",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "雷歐娜",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "卡桑帝",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "395f708dc00e00e7eeced7b3013acc16",
-  "board": {
-   "level": 9,
-   "units": [
-    {
-     "name": "慨影",
-     "x": 3,
-     "y": 4
-    },
-    {
-     "name": "卡桑帝",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "維爾戈",
-     "x": 2,
-     "y": 4
-    },
-    {
-     "name": "阿璃",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "蓋倫",
-     "x": 5,
-     "y": 4
-    },
-    {
-     "name": "犽宿",
-     "x": 7,
-     "y": 3
-    },
-    {
-     "name": "犽凝",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "奈德麗",
-     "x": 2,
-     "y": 1
-    },
-    {
-     "name": "逆命",
-     "x": 6,
-     "y": 1
-    }
-   ]
-  }
- },
- {
-  "rank": 6,
+  "rank": 7,
   "name": "迅捷先鋒 凱爾",
   "tier": "A",
-  "avgPlace": 4.27,
-  "top4": 55.63,
-  "winRate": 9.34,
-  "pickRate": 0.41,
-  "games": 134976,
+  "avgPlace": 4.29,
+  "top4": 55.41,
+  "winRate": 9.14,
+  "pickRate": 0.38,
+  "games": 179227,
   "units": [
    "凱爾",
    "約瑞科",
@@ -947,9 +1142,9 @@
    }
   ],
   "opTier": "A",
-  "opRank": 11,
-  "score": 3.73,
-  "top2": 24,
+  "opRank": 14,
+  "score": 3.71,
+  "top2": 23.5,
   "level": 9,
   "reroll": false,
   "difficulty": 2,
@@ -1087,187 +1282,376 @@
      "y": 2
     }
    ]
-  },
-  "elite": {
-   "tier": "S",
-   "title": "爵士樂凱爾",
-   "opMark": false
   }
  },
  {
-  "rank": 7,
-  "name": "叛徒 姬亞娜",
+  "rank": 8,
+  "name": "殺戮者 犽凝",
   "tier": "A",
-  "avgPlace": 4.28,
-  "top4": 54.73,
-  "winRate": 12.61,
-  "pickRate": 0.44,
-  "games": 145603,
+  "avgPlace": 4.32,
+  "top4": 54.72,
+  "winRate": 7.75,
+  "pickRate": 0.01,
+  "games": 5459,
   "units": [
-   "姬亞娜",
-   "古拉格斯",
-   "伊芙琳",
-   "葛雷夫",
-   "艾克",
-   "卡桑帝",
-   "凱能"
+   "犽凝",
+   "蓋倫",
+   "犽宿",
+   "亞菲利歐",
+   "布蕾爾",
+   "維爾戈",
+   "卡蜜兒",
+   "慨影",
+   "奈德麗"
   ],
   "carries": [
    {
-    "unit": "姬亞娜",
+    "unit": "犽凝",
     "items": [
-     "正義手套",
-     "夜色緣界",
-     "死神之刃"
+     "泰坦的決意",
+     "嗜血者",
+     "最後耳語"
     ]
    },
    {
-    "unit": "古拉格斯",
+    "unit": "蓋倫",
     "items": [
+     "史特拉克手套",
      "石像鬼磐核",
-     "均等法衣",
      "振奮盔甲"
     ]
    },
    {
-    "unit": "伊芙琳",
+    "unit": "犽宿",
     "items": [
-     "死亡之帽",
-     "納什之牙",
-     "寶石手套"
+     "正義手套",
+     "無盡之刃",
+     "夜色緣界"
     ]
    }
   ],
-  "opTier": "S",
-  "opRank": 6,
-  "score": 3.72,
-  "top2": 27.5,
-  "level": 7,
-  "reroll": true,
-  "difficulty": 1,
+  "opTier": "C",
+  "opRank": 29,
+  "score": 3.68,
+  "top2": 21.5,
+  "level": 9,
+  "reroll": false,
+  "difficulty": 2,
   "lineup": [
    {
-    "name": "姬亞娜",
-    "star": 3,
+    "name": "犽凝",
+    "star": 2,
     "role": "carry",
     "core": true,
     "items": [
-     "正義手套",
-     "夜色緣界",
-     "死神之刃"
+     "泰坦的決意",
+     "嗜血者",
+     "最後耳語"
     ]
    },
    {
-    "name": "古拉格斯",
-    "star": 3,
+    "name": "蓋倫",
+    "star": 2,
     "role": "tank",
     "core": true,
     "items": [
+     "史特拉克手套",
      "石像鬼磐核",
-     "均等法衣",
      "振奮盔甲"
     ]
    },
    {
-    "name": "伊芙琳",
-    "star": 3,
+    "name": "犽宿",
+    "star": 2,
     "role": "other",
     "core": true,
     "items": [
-     "死亡之帽",
-     "納什之牙",
-     "寶石手套"
+     "正義手套",
+     "無盡之刃",
+     "夜色緣界"
     ]
    },
    {
-    "name": "葛雷夫",
-    "star": 2,
-    "role": "other",
+    "name": "亞菲利歐",
+    "star": 1,
+    "role": "cap",
     "core": false,
     "items": [
-     "正義手套",
-     "史特拉克手套",
-     "嗜血者"
+     "鬼索的狂暴之刃",
+     "最後耳語",
+     "紅Buff"
     ]
    },
    {
-    "name": "艾克",
+    "name": "布蕾爾",
     "star": 2,
     "role": "other",
     "core": false,
     "items": []
    },
    {
-    "name": "卡桑帝",
+    "name": "維爾戈",
     "star": 2,
     "role": "other",
     "core": false,
     "items": []
    },
    {
-    "name": "凱能",
+    "name": "卡蜜兒",
     "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "慨影",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "奈德麗",
+    "star": 1,
     "role": "other",
     "core": false,
     "items": []
    }
   ],
-  "opggId": "4852cfb894cbd33aa7a0de965c9e15fd",
+  "opggId": "521a2d44a5eac44797a6c235cdbe9e70",
   "board": {
-   "level": 7,
+   "level": 9,
    "units": [
     {
-     "name": "凱能",
+     "name": "慨影",
+     "x": 7,
+     "y": 4
+    },
+    {
+     "name": "卡蜜兒",
+     "x": 1,
+     "y": 4
+    },
+    {
+     "name": "布蕾爾",
+     "x": 5,
+     "y": 3
+    },
+    {
+     "name": "卡桑帝",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "維爾戈",
      "x": 5,
      "y": 4
     },
     {
-     "name": "古拉格斯",
-     "x": 2,
+     "name": "蓋倫",
+     "x": 3,
      "y": 4
     },
+    {
+     "name": "犽宿",
+     "x": 1,
+     "y": 3
+    },
+    {
+     "name": "犽凝",
+     "x": 2,
+     "y": 3
+    },
+    {
+     "name": "奈德麗",
+     "x": 7,
+     "y": 1
+    }
+   ]
+  }
+ },
+ {
+  "rank": 9,
+  "name": "叛徒 葛雷夫",
+  "tier": "A",
+  "avgPlace": 4.32,
+  "top4": 53.37,
+  "winRate": 13.83,
+  "pickRate": 0.03,
+  "games": 14615,
+  "units": [
+   "葛雷夫",
+   "歐羅拉",
+   "派克",
+   "伊芙琳",
+   "姬亞娜",
+   "希瓦娜",
+   "雷歐娜",
+   "煞蜜拉"
+  ],
+  "carries": [
+   {
+    "unit": "葛雷夫",
+    "items": [
+     "正義手套",
+     "嗜血者",
+     "夜色緣界"
+    ]
+   },
+   {
+    "unit": "歐羅拉",
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "死亡之帽"
+    ]
+   },
+   {
+    "unit": "派克",
+    "items": [
+     "正義手套",
+     "夜色緣界",
+     "嗜血者"
+    ]
+   }
+  ],
+  "opTier": "A",
+  "opRank": 16,
+  "score": 3.68,
+  "top2": 28.9,
+  "level": 8,
+  "reroll": false,
+  "difficulty": 2,
+  "lineup": [
+   {
+    "name": "葛雷夫",
+    "star": 2,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "正義手套",
+     "嗜血者",
+     "夜色緣界"
+    ]
+   },
+   {
+    "name": "歐羅拉",
+    "star": 2,
+    "role": "other",
+    "core": true,
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "死亡之帽"
+    ]
+   },
+   {
+    "name": "派克",
+    "star": 1,
+    "role": "cap",
+    "core": true,
+    "items": [
+     "正義手套",
+     "夜色緣界",
+     "嗜血者"
+    ]
+   },
+   {
+    "name": "伊芙琳",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "姬亞娜",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "希瓦娜",
+    "star": 2,
+    "role": "tank",
+    "core": false,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "name": "雷歐娜",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "煞蜜拉",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "5e40db965884f2258884041f7ab91db0",
+  "board": {
+   "level": 8,
+   "units": [
     {
      "name": "姬亞娜",
      "x": 1,
      "y": 4
     },
     {
-     "name": "艾克",
-     "x": 6,
-     "y": 4
+     "name": "煞蜜拉",
+     "x": 2,
+     "y": 1
     },
     {
      "name": "伊芙琳",
-     "x": 4,
-     "y": 4
+     "x": 2,
+     "y": 3
     },
     {
-     "name": "卡桑帝",
+     "name": "歐羅拉",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "葛雷夫",
+     "x": 2,
+     "y": 2
+    },
+    {
+     "name": "雷歐娜",
      "x": 3,
      "y": 4
     },
     {
-     "name": "葛雷夫",
-     "x": 1,
-     "y": 3
+     "name": "希瓦娜",
+     "x": 5,
+     "y": 4
+    },
+    {
+     "name": "派克",
+     "x": 2,
+     "y": 4
     }
    ]
-  },
-  "elite": {
-   "tier": "S",
-   "title": "姬亞娜重抽",
-   "opMark": false
   }
  },
  {
-  "rank": 8,
+  "rank": 10,
   "name": "不世之才 馬爾札哈",
   "tier": "A",
-  "avgPlace": 4.34,
-  "top4": 52.68,
-  "winRate": 13.15,
-  "pickRate": 0.16,
-  "games": 54327,
+  "avgPlace": 4.32,
+  "top4": 52.8,
+  "winRate": 13.7,
+  "pickRate": 0.17,
+  "games": 82501,
   "units": [
    "馬爾札哈",
    "阿姆姆",
@@ -1282,8 +1666,8 @@
     "unit": "馬爾札哈",
     "items": [
      "寶石手套",
-     "打手連枷",
-     "死亡之帽"
+     "死亡之帽",
+     "打手連枷"
     ]
    },
    {
@@ -1296,9 +1680,9 @@
    }
   ],
   "opTier": "B",
-  "opRank": 23,
-  "score": 3.48,
-  "top2": 25.7,
+  "opRank": 25,
+  "score": 3.47,
+  "top2": 24.7,
   "level": 8,
   "reroll": true,
   "difficulty": 2,
@@ -1384,72 +1768,27 @@
    }
   ],
   "opggId": "f188d3980e8d85e6295d2a02ddd524d3",
-  "board": {
-   "level": 8,
-   "units": [
-    {
-     "name": "妮可",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "拉克絲",
-     "x": 3,
-     "y": 1
-    },
-    {
-     "name": "阿姆姆",
-     "x": 3,
-     "y": 4
-    },
-    {
-     "name": "布郎姆",
-     "x": 4,
-     "y": 3
-    },
-    {
-     "name": "艾克",
-     "x": 5,
-     "y": 4
-    },
-    {
-     "name": "馬爾札哈",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "亞盧妮",
-     "x": 2,
-     "y": 1
-    },
-    {
-     "name": "亞盧妮",
-     "x": 5,
-     "y": 1
-    }
-   ]
-  },
   "elite": {
-   "tier": "A",
+   "tier": "B",
    "title": "不世之才馬爾札哈",
    "opMark": false
   }
  },
  {
-  "rank": 9,
+  "rank": 11,
   "name": "爵士樂 吉茵珂絲",
   "tier": "A",
-  "avgPlace": 4.35,
-  "top4": 53.44,
-  "winRate": 10.36,
-  "pickRate": 0.24,
-  "games": 78991,
+  "avgPlace": 4.33,
+  "top4": 53.96,
+  "winRate": 10.14,
+  "pickRate": 0.25,
+  "games": 117541,
   "units": [
    "吉茵珂絲",
    "希瓦娜",
    "悠咪",
-   "梅爾",
    "斯米奇",
+   "梅爾",
    "加里歐",
    "布郎姆",
    "路西恩",
@@ -1482,9 +1821,9 @@
    }
   ],
   "opTier": "A",
-  "opRank": 15,
-  "score": 3.65,
-  "top2": 23.6,
+  "opRank": 17,
+  "score": 3.67,
+  "top2": 23.8,
   "level": 9,
   "reroll": false,
   "difficulty": 2,
@@ -1523,20 +1862,20 @@
     ]
    },
    {
-    "name": "梅爾",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": [
-     "黑魔禁書",
-     "虛空之杖",
-     "精進之矛"
-    ]
-   },
-   {
     "name": "斯米奇",
     "star": 1,
     "role": "cap",
+    "core": false,
+    "items": [
+     "嗜血者",
+     "史特拉克手套",
+     "夜色緣界"
+    ]
+   },
+   {
+    "name": "梅爾",
+    "star": 2,
+    "role": "other",
     "core": false,
     "items": []
    },
@@ -1627,569 +1966,14 @@
   }
  },
  {
-  "rank": 10,
-  "name": "重裝戰士 悠咪",
-  "tier": "A",
-  "avgPlace": 4.36,
-  "top4": 52.47,
-  "winRate": 12.57,
-  "pickRate": 0.01,
-  "games": 3899,
-  "units": [
-   "悠咪",
-   "札克",
-   "塔莉雅",
-   "約瑞科",
-   "菲艾",
-   "梅爾",
-   "布郎姆",
-   "安妮",
-   "塔里克"
-  ],
-  "carries": [
-   {
-    "unit": "悠咪",
-    "items": [
-     "寶石手套",
-     "精進之矛",
-     "大天使之杖"
-    ]
-   },
-   {
-    "unit": "札克",
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "unit": "塔莉雅",
-    "items": [
-     "精進之矛",
-     "寶石手套",
-     "虛空之杖"
-    ]
-   }
-  ],
-  "opTier": "B",
-  "opRank": 19,
-  "score": 3.64,
-  "top2": 26.6,
-  "level": 9,
-  "reroll": false,
-  "difficulty": 3,
-  "lineup": [
-   {
-    "name": "悠咪",
-    "star": 2,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "寶石手套",
-     "精進之矛",
-     "大天使之杖"
-    ]
-   },
-   {
-    "name": "札克",
-    "star": 2,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "塔莉雅",
-    "star": 1,
-    "role": "cap",
-    "core": true,
-    "items": [
-     "精進之矛",
-     "寶石手套",
-     "虛空之杖"
-    ]
-   },
-   {
-    "name": "約瑞科",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": [
-     "石像鬼磐核",
-     "好戰者鎧甲",
-     "振奮盔甲"
-    ]
-   },
-   {
-    "name": "菲艾",
-    "star": 1,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "梅爾",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "布郎姆",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "安妮",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "塔里克",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "d13e4ceb08fcad6d745f86765061cd80",
-  "board": {
-   "level": 9,
-   "units": [
-    {
-     "name": "塔里克",
-     "x": 3,
-     "y": 2
-    },
-    {
-     "name": "安妮",
-     "x": 2,
-     "y": 3
-    },
-    {
-     "name": "布郎姆",
-     "x": 1,
-     "y": 3
-    },
-    {
-     "name": "梅爾",
-     "x": 1,
-     "y": 2
-    },
-    {
-     "name": "約瑞科",
-     "x": 3,
-     "y": 4
-    },
-    {
-     "name": "悠咪",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "札克",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "塔莉雅",
-     "x": 2,
-     "y": 1
-    },
-    {
-     "name": "菲艾",
-     "x": 3,
-     "y": 3
-    },
-    {
-     "name": "雨笙",
-     "x": 2,
-     "y": 2
-    }
-   ]
-  }
- },
- {
-  "rank": 11,
-  "name": "搖滾樂 汎",
-  "tier": "A",
-  "avgPlace": 4.37,
-  "top4": 53.8,
-  "winRate": 8.01,
-  "pickRate": 0.02,
-  "games": 5043,
-  "units": [
-   "汎",
-   "希瓦娜",
-   "逆命",
-   "派克",
-   "洛克",
-   "斯溫",
-   "卡蜜兒",
-   "法洛士",
-   "歐拉夫"
-  ],
-  "carries": [
-   {
-    "unit": "汎",
-    "items": [
-     "鬼索的狂暴之刃",
-     "無盡之刃",
-     "海妖之怒"
-    ]
-   },
-   {
-    "unit": "希瓦娜",
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "unit": "逆命",
-    "items": [
-     "鬼索的狂暴之刃",
-     "寶石手套",
-     "精進之矛"
-    ]
-   },
-   {
-    "unit": "派克",
-    "items": [
-     "夜色緣界",
-     "正義手套",
-     "史特拉克手套"
-    ]
-   }
-  ],
-  "opTier": "C",
-  "opRank": 31,
-  "score": 3.63,
-  "top2": 22.4,
-  "level": 9,
-  "reroll": false,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "汎",
-    "star": 2,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "鬼索的狂暴之刃",
-     "無盡之刃",
-     "海妖之怒"
-    ]
-   },
-   {
-    "name": "希瓦娜",
-    "star": 2,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "逆命",
-    "star": 2,
-    "role": "other",
-    "core": true,
-    "items": [
-     "鬼索的狂暴之刃",
-     "寶石手套",
-     "精進之矛"
-    ]
-   },
-   {
-    "name": "派克",
-    "star": 2,
-    "role": "cap",
-    "core": true,
-    "items": [
-     "夜色緣界",
-     "正義手套",
-     "史特拉克手套"
-    ]
-   },
-   {
-    "name": "洛克",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "斯溫",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "卡蜜兒",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "法洛士",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "歐拉夫",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "4aecfc6e8469fbe97f5f66c998260399",
-  "board": {
-   "level": 8,
-   "units": [
-    {
-     "name": "歐拉夫",
-     "x": 6,
-     "y": 4
-    },
-    {
-     "name": "法洛士",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "卡蜜兒",
-     "x": 2,
-     "y": 4
-    },
-    {
-     "name": "斯溫",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "維爾戈",
-     "x": 1,
-     "y": 4
-    },
-    {
-     "name": "洛克",
-     "x": 7,
-     "y": 4
-    },
-    {
-     "name": "汎",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "犽凝",
-     "x": 3,
-     "y": 4
-    },
-    {
-     "name": "煉獄偶像",
-     "x": 5,
-     "y": 4
-    }
-   ]
-  },
-  "elite": {
-   "tier": "S",
-   "title": "炫技射手汎",
-   "opMark": false
-  }
- },
- {
   "rank": 12,
-  "name": "殺戮者 維爾戈",
-  "tier": "A",
-  "avgPlace": 4.38,
-  "top4": 51.96,
-  "winRate": 11.46,
-  "pickRate": 0.12,
-  "games": 40246,
-  "units": [
-   "維爾戈",
-   "布蕾爾",
-   "阿姆姆",
-   "犽宿",
-   "犽凝",
-   "卡蜜兒",
-   "慨影"
-  ],
-  "carries": [
-   {
-    "unit": "維爾戈",
-    "items": [
-     "無盡之刃",
-     "正義手套",
-     "夜色緣界"
-    ]
-   },
-   {
-    "unit": "布蕾爾",
-    "items": [
-     "泰坦的決意",
-     "史特拉克手套",
-     "嗜血者"
-    ]
-   },
-   {
-    "unit": "阿姆姆",
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "皇冠守衛"
-    ]
-   }
-  ],
-  "opTier": "B",
-  "opRank": 17,
-  "score": 3.62,
-  "top2": 25.2,
-  "level": 7,
-  "reroll": true,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "維爾戈",
-    "star": 3,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "無盡之刃",
-     "正義手套",
-     "夜色緣界"
-    ]
-   },
-   {
-    "name": "布蕾爾",
-    "star": 3,
-    "role": "other",
-    "core": true,
-    "items": [
-     "泰坦的決意",
-     "史特拉克手套",
-     "嗜血者"
-    ]
-   },
-   {
-    "name": "阿姆姆",
-    "star": 3,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "皇冠守衛"
-    ]
-   },
-   {
-    "name": "犽宿",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": [
-     "正義手套",
-     "無盡之刃",
-     "嗜血者"
-    ]
-   },
-   {
-    "name": "犽凝",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "卡蜜兒",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "慨影",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "b5b937b4790ea707493a42a612d7f09a",
-  "board": {
-   "level": 7,
-   "units": [
-    {
-     "name": "慨影",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "卡蜜兒",
-     "x": 2,
-     "y": 1
-    },
-    {
-     "name": "阿姆姆",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "布蕾爾",
-     "x": 6,
-     "y": 1
-    },
-    {
-     "name": "維爾戈",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "犽宿",
-     "x": 3,
-     "y": 1
-    },
-    {
-     "name": "犽凝",
-     "x": 4,
-     "y": 1
-    }
-   ]
-  },
-  "elite": {
-   "tier": "A",
-   "title": "殺戮者維爾戈",
-   "opMark": false
-  }
- },
- {
-  "rank": 13,
   "name": "海灘流行樂 塔莉雅/葛雷夫 (海灘流行樂徽章)",
   "tier": "A",
-  "avgPlace": 4.39,
-  "top4": 52.65,
-  "winRate": 11.18,
-  "pickRate": 0.08,
-  "games": 26208,
+  "avgPlace": 4.35,
+  "top4": 53.36,
+  "winRate": 11.48,
+  "pickRate": 0.07,
+  "games": 32353,
   "units": [
    "塔莉雅",
    "葛雷夫",
@@ -2236,9 +2020,9 @@
    }
   ],
   "opTier": "B",
-  "opRank": 18,
-  "score": 3.61,
-  "top2": 24.9,
+  "opRank": 20,
+  "score": 3.65,
+  "top2": 25.5,
   "level": 9,
   "reroll": false,
   "difficulty": 2,
@@ -2373,27 +2157,192 @@
      "y": 1
     },
     {
-     "name": "排笛",
-     "x": 4,
-     "y": 3
-    },
-    {
-     "name": "雨笙",
+     "name": "邦哥鼓",
      "x": 2,
      "y": 2
+    },
+    {
+     "name": "鋼鐵鼓",
+     "x": 4,
+     "y": 3
     }
    ]
+  }
+ },
+ {
+  "rank": 13,
+  "name": "殺戮者 維爾戈",
+  "tier": "A",
+  "avgPlace": 4.36,
+  "top4": 52.08,
+  "winRate": 11.92,
+  "pickRate": 0.11,
+  "games": 54808,
+  "units": [
+   "維爾戈",
+   "布蕾爾",
+   "阿姆姆",
+   "犽宿",
+   "犽凝",
+   "卡蜜兒",
+   "慨影"
+  ],
+  "carries": [
+   {
+    "unit": "維爾戈",
+    "items": [
+     "無盡之刃",
+     "正義手套",
+     "夜色緣界"
+    ]
+   },
+   {
+    "unit": "布蕾爾",
+    "items": [
+     "泰坦的決意",
+     "史特拉克手套",
+     "嗜血者"
+    ]
+   },
+   {
+    "unit": "阿姆姆",
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "皇冠守衛"
+    ]
+   }
+  ],
+  "opTier": "A",
+  "opRank": 18,
+  "score": 3.64,
+  "top2": 25.6,
+  "level": 7,
+  "reroll": true,
+  "difficulty": 2,
+  "lineup": [
+   {
+    "name": "維爾戈",
+    "star": 3,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "無盡之刃",
+     "正義手套",
+     "夜色緣界"
+    ]
+   },
+   {
+    "name": "布蕾爾",
+    "star": 3,
+    "role": "other",
+    "core": true,
+    "items": [
+     "泰坦的決意",
+     "史特拉克手套",
+     "嗜血者"
+    ]
+   },
+   {
+    "name": "阿姆姆",
+    "star": 3,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "皇冠守衛"
+    ]
+   },
+   {
+    "name": "犽宿",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": [
+     "正義手套",
+     "無盡之刃",
+     "嗜血者"
+    ]
+   },
+   {
+    "name": "犽凝",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "卡蜜兒",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "慨影",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "b5b937b4790ea707493a42a612d7f09a",
+  "board": {
+   "level": 7,
+   "units": [
+    {
+     "name": "慨影",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "卡蜜兒",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "name": "阿姆姆",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "布蕾爾",
+     "x": 6,
+     "y": 1
+    },
+    {
+     "name": "維爾戈",
+     "x": 7,
+     "y": 1
+    },
+    {
+     "name": "犽宿",
+     "x": 3,
+     "y": 1
+    },
+    {
+     "name": "犽凝",
+     "x": 4,
+     "y": 1
+    }
+   ]
+  },
+  "elite": {
+   "tier": "A",
+   "title": "殺戮者維爾戈",
+   "opMark": false
   }
  },
  {
   "rank": 14,
   "name": "保鑣 賈克斯",
   "tier": "A",
-  "avgPlace": 4.41,
-  "top4": 51.33,
-  "winRate": 16.6,
-  "pickRate": 0.47,
-  "games": 155133,
+  "avgPlace": 4.36,
+  "top4": 52.18,
+  "winRate": 16.9,
+  "pickRate": 0.45,
+  "games": 217270,
   "units": [
    "賈克斯",
    "瑟菈紛",
@@ -2432,8 +2381,8 @@
   ],
   "opTier": "S",
   "opRank": 3,
-  "score": 3.59,
-  "top2": 29.4,
+  "score": 3.64,
+  "top2": 29.8,
   "level": 8,
   "reroll": true,
   "difficulty": 1,
@@ -2524,7 +2473,7 @@
     {
      "name": "賈克斯",
      "x": 1,
-     "y": 3
+     "y": 2
     },
     {
      "name": "納瑟斯",
@@ -2563,11 +2512,11 @@
   "rank": 15,
   "name": "重裝戰士 汎",
   "tier": "A",
-  "avgPlace": 4.41,
-  "top4": 53.18,
-  "winRate": 9.65,
-  "pickRate": 0.53,
-  "games": 174143,
+  "avgPlace": 4.4,
+  "top4": 53.28,
+  "winRate": 9.78,
+  "pickRate": 0.5,
+  "games": 240509,
   "units": [
    "汎",
    "葛雷夫",
@@ -2606,9 +2555,9 @@
    }
   ],
   "opTier": "A",
-  "opRank": 14,
-  "score": 3.59,
-  "top2": 24,
+  "opRank": 15,
+  "score": 3.6,
+  "top2": 24.3,
   "level": 9,
   "reroll": false,
   "difficulty": 2,
@@ -2753,17 +2702,22 @@
      "y": 3
     }
    ]
+  },
+  "elite": {
+   "tier": "S",
+   "title": "汎葛雷夫",
+   "opMark": false
   }
  },
  {
   "rank": 16,
   "name": "Ionic Spark 吉茵珂絲",
   "tier": "A",
-  "avgPlace": 4.44,
-  "top4": 49.97,
-  "winRate": 12.83,
-  "pickRate": 0.39,
-  "games": 127354,
+  "avgPlace": 4.43,
+  "top4": 50.28,
+  "winRate": 12.75,
+  "pickRate": 0.38,
+  "games": 180862,
   "units": [
    "吉茵珂絲",
    "希瓦娜",
@@ -2803,8 +2757,8 @@
   ],
   "opTier": "A",
   "opRank": 9,
-  "score": 3.56,
-  "top2": 23.9,
+  "score": 3.57,
+  "top2": 24.1,
   "level": 9,
   "reroll": false,
   "difficulty": 2,
@@ -2943,13 +2897,377 @@
  },
  {
   "rank": 17,
+  "name": "炫技射手 凱莎/達瑞文",
+  "tier": "A",
+  "avgPlace": 4.45,
+  "top4": 49.96,
+  "winRate": 16.03,
+  "pickRate": 0.04,
+  "games": 20415,
+  "units": [
+   "凱莎",
+   "達瑞文",
+   "阿姆姆",
+   "布郎姆",
+   "汎",
+   "古拉格斯",
+   "逆命"
+  ],
+  "carries": [
+   {
+    "unit": "凱莎",
+    "items": [
+     "鬼索的狂暴之刃",
+     "海妖之怒",
+     "最後耳語"
+    ]
+   },
+   {
+    "unit": "達瑞文",
+    "items": [
+     "無盡之刃",
+     "精進之矛",
+     "最後耳語"
+    ]
+   },
+   {
+    "unit": "阿姆姆",
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "皇冠守衛"
+    ]
+   },
+   {
+    "unit": "布郎姆",
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   }
+  ],
+  "opTier": "A",
+  "opRank": 12,
+  "score": 3.55,
+  "top2": 28.8,
+  "level": 7,
+  "reroll": true,
+  "difficulty": 2,
+  "lineup": [
+   {
+    "name": "凱莎",
+    "star": 3,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "鬼索的狂暴之刃",
+     "海妖之怒",
+     "最後耳語"
+    ]
+   },
+   {
+    "name": "達瑞文",
+    "star": 3,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "無盡之刃",
+     "精進之矛",
+     "最後耳語"
+    ]
+   },
+   {
+    "name": "阿姆姆",
+    "star": 3,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "皇冠守衛"
+    ]
+   },
+   {
+    "name": "布郎姆",
+    "star": 3,
+    "role": "other",
+    "core": true,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "name": "汎",
+    "star": 1,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "古拉格斯",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "逆命",
+    "star": 1,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "6ad34669a08530e038082583a94bf5b4",
+  "board": {
+   "level": 7,
+   "units": [
+    {
+     "name": "古拉格斯",
+     "x": 2,
+     "y": 4
+    },
+    {
+     "name": "阿姆姆",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "布郎姆",
+     "x": 6,
+     "y": 4
+    },
+    {
+     "name": "達瑞文",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "凱莎",
+     "x": 7,
+     "y": 1
+    },
+    {
+     "name": "汎",
+     "x": 3,
+     "y": 1
+    },
+    {
+     "name": "逆命",
+     "x": 2,
+     "y": 1
+    }
+   ]
+  },
+  "elite": {
+   "tier": "B",
+   "title": "達瑞文維爾戈",
+   "opMark": false
+  }
+ },
+ {
+  "rank": 18,
+  "name": "重裝戰士 悠咪",
+  "tier": "A",
+  "avgPlace": 4.46,
+  "top4": 50.65,
+  "winRate": 12.82,
+  "pickRate": 0.01,
+  "games": 6685,
+  "units": [
+   "悠咪",
+   "札克",
+   "塔莉雅",
+   "約瑞科",
+   "菲艾",
+   "梅爾",
+   "布郎姆",
+   "安妮",
+   "塔里克"
+  ],
+  "carries": [
+   {
+    "unit": "悠咪",
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "大天使之杖"
+    ]
+   },
+   {
+    "unit": "札克",
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "unit": "塔莉雅",
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "虛空之杖"
+    ]
+   }
+  ],
+  "opTier": "B",
+  "opRank": 22,
+  "score": 3.54,
+  "top2": 26.3,
+  "level": 9,
+  "reroll": false,
+  "difficulty": 2,
+  "lineup": [
+   {
+    "name": "悠咪",
+    "star": 2,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "大天使之杖"
+    ]
+   },
+   {
+    "name": "札克",
+    "star": 2,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "name": "塔莉雅",
+    "star": 1,
+    "role": "cap",
+    "core": true,
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "虛空之杖"
+    ]
+   },
+   {
+    "name": "約瑞科",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": [
+     "石像鬼磐核",
+     "好戰者鎧甲",
+     "振奮盔甲"
+    ]
+   },
+   {
+    "name": "菲艾",
+    "star": 1,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "梅爾",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "布郎姆",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "安妮",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "塔里克",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "d13e4ceb08fcad6d745f86765061cd80",
+  "board": {
+   "level": 9,
+   "units": [
+    {
+     "name": "塔里克",
+     "x": 2,
+     "y": 3
+    },
+    {
+     "name": "安妮",
+     "x": 3,
+     "y": 2
+    },
+    {
+     "name": "布郎姆",
+     "x": 2,
+     "y": 4
+    },
+    {
+     "name": "梅爾",
+     "x": 1,
+     "y": 2
+    },
+    {
+     "name": "約瑞科",
+     "x": 3,
+     "y": 4
+    },
+    {
+     "name": "悠咪",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "name": "札克",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "塔莉雅",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "菲艾",
+     "x": 1,
+     "y": 3
+    },
+    {
+     "name": "邦哥鼓",
+     "x": 2,
+     "y": 2
+    }
+   ]
+  }
+ },
+ {
+  "rank": 19,
   "name": "保鑣 阿璃",
   "tier": "A",
-  "avgPlace": 4.44,
-  "top4": 50.59,
-  "winRate": 14.48,
+  "avgPlace": 4.48,
+  "top4": 49.86,
+  "winRate": 14.14,
   "pickRate": 0.53,
-  "games": 173687,
+  "games": 253982,
   "units": [
    "阿璃",
    "悠咪",
@@ -2987,10 +3305,10 @@
     ]
    }
   ],
-  "opTier": "S",
-  "opRank": 5,
-  "score": 3.56,
-  "top2": 26,
+  "opTier": "A",
+  "opRank": 7,
+  "score": 3.52,
+  "top2": 25.3,
   "level": 9,
   "reroll": false,
   "difficulty": 2,
@@ -3129,329 +3447,20 @@
    ]
   },
   "elite": {
-   "tier": "B",
+   "tier": "C",
    "title": "K/DA阿璃",
    "opMark": false
   }
  },
  {
-  "rank": 18,
-  "name": "炫技射手 達瑞文/凱莎",
-  "tier": "A",
-  "avgPlace": 4.47,
-  "top4": 49.43,
-  "winRate": 15.62,
-  "pickRate": 0.02,
-  "games": 7944,
-  "units": [
-   "達瑞文",
-   "凱莎",
-   "阿姆姆",
-   "布郎姆",
-   "汎",
-   "古拉格斯",
-   "吶兒"
-  ],
-  "carries": [
-   {
-    "unit": "達瑞文",
-    "items": [
-     "無盡之刃",
-     "精進之矛",
-     "最後耳語"
-    ]
-   },
-   {
-    "unit": "凱莎",
-    "items": [
-     "鬼索的狂暴之刃",
-     "海妖之怒",
-     "最後耳語"
-    ]
-   },
-   {
-    "unit": "阿姆姆",
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "皇冠守衛"
-    ]
-   },
-   {
-    "unit": "布郎姆",
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   }
-  ],
-  "opTier": "A",
-  "opRank": 16,
-  "score": 3.53,
-  "top2": 27.8,
-  "level": 7,
-  "reroll": true,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "達瑞文",
-    "star": 3,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "無盡之刃",
-     "精進之矛",
-     "最後耳語"
-    ]
-   },
-   {
-    "name": "凱莎",
-    "star": 3,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "鬼索的狂暴之刃",
-     "海妖之怒",
-     "最後耳語"
-    ]
-   },
-   {
-    "name": "阿姆姆",
-    "star": 3,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "皇冠守衛"
-    ]
-   },
-   {
-    "name": "布郎姆",
-    "star": 3,
-    "role": "other",
-    "core": true,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "汎",
-    "star": 1,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "古拉格斯",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "吶兒",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "f0f75a7f6c0ef2bb1d28a1272db6c92e",
-  "board": {
-   "level": 7,
-   "units": [
-    {
-     "name": "吶兒",
-     "x": 5,
-     "y": 1
-    },
-    {
-     "name": "古拉格斯",
-     "x": 3,
-     "y": 2
-    },
-    {
-     "name": "阿姆姆",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "布郎姆",
-     "x": 5,
-     "y": 4
-    },
-    {
-     "name": "達瑞文",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "凱莎",
-     "x": 6,
-     "y": 1
-    },
-    {
-     "name": "汎",
-     "x": 4,
-     "y": 1
-    }
-   ]
-  },
-  "elite": {
-   "tier": "A",
-   "title": "達瑞文維爾戈",
-   "opMark": false
-  }
- },
- {
-  "rank": 19,
-  "name": "殺戮者 犽凝",
-  "tier": "A",
-  "avgPlace": 4.48,
-  "top4": 50.92,
-  "winRate": 6.52,
-  "pickRate": 0.01,
-  "games": 3896,
-  "units": [
-   "犽凝",
-   "犽宿",
-   "蓋倫",
-   "亞菲利歐",
-   "布蕾爾",
-   "維爾戈",
-   "卡蜜兒",
-   "慨影",
-   "阿璃"
-  ],
-  "carries": [
-   {
-    "unit": "犽凝",
-    "items": [
-     "泰坦的決意",
-     "嗜血者",
-     "最後耳語"
-    ]
-   },
-   {
-    "unit": "犽宿",
-    "items": [
-     "正義手套",
-     "無盡之刃",
-     "夜色緣界"
-    ]
-   },
-   {
-    "unit": "蓋倫",
-    "items": [
-     "史特拉克手套",
-     "石像鬼磐核",
-     "振奮盔甲"
-    ]
-   }
-  ],
-  "opTier": "C",
-  "opRank": 39,
-  "score": 3.52,
-  "top2": 18.1,
-  "level": 9,
-  "reroll": false,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "犽凝",
-    "star": 2,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "泰坦的決意",
-     "嗜血者",
-     "最後耳語"
-    ]
-   },
-   {
-    "name": "犽宿",
-    "star": 2,
-    "role": "other",
-    "core": true,
-    "items": [
-     "正義手套",
-     "無盡之刃",
-     "夜色緣界"
-    ]
-   },
-   {
-    "name": "蓋倫",
-    "star": 2,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "史特拉克手套",
-     "石像鬼磐核",
-     "振奮盔甲"
-    ]
-   },
-   {
-    "name": "亞菲利歐",
-    "star": 1,
-    "role": "cap",
-    "core": false,
-    "items": [
-     "鬼索的狂暴之刃",
-     "紅Buff",
-     "海妖之怒"
-    ]
-   },
-   {
-    "name": "布蕾爾",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "維爾戈",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "卡蜜兒",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "慨影",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "阿璃",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "521a2d44a5eac44797a6c235cdbe9e70"
- },
- {
   "rank": 20,
   "name": "不世之才 馬爾札哈",
   "tier": "B",
-  "avgPlace": 4.52,
-  "top4": 49.85,
+  "avgPlace": 4.53,
+  "top4": 48.89,
   "winRate": 13,
-  "pickRate": 0.02,
-  "games": 5025,
+  "pickRate": 0.01,
+  "games": 6786,
   "units": [
    "馬爾札哈",
    "馬爾札哈",
@@ -3482,9 +3491,9 @@
    }
   ],
   "opTier": "B",
-  "opRank": 23,
-  "score": 3.48,
-  "top2": 25.7,
+  "opRank": 25,
+  "score": 3.47,
+  "top2": 24.7,
   "level": 8,
   "reroll": true,
   "difficulty": 2,
@@ -3569,222 +3578,17 @@
     "items": []
    }
   ],
-  "opggId": "f188d3980e8d85e6295d2a02ddd524d3",
-  "board": {
-   "level": 8,
-   "units": [
-    {
-     "name": "妮可",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "拉克絲",
-     "x": 3,
-     "y": 1
-    },
-    {
-     "name": "阿姆姆",
-     "x": 3,
-     "y": 4
-    },
-    {
-     "name": "布郎姆",
-     "x": 4,
-     "y": 3
-    },
-    {
-     "name": "艾克",
-     "x": 5,
-     "y": 4
-    },
-    {
-     "name": "馬爾札哈",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "亞盧妮",
-     "x": 2,
-     "y": 1
-    },
-    {
-     "name": "亞盧妮",
-     "x": 5,
-     "y": 1
-    }
-   ]
-  }
+  "opggId": "f188d3980e8d85e6295d2a02ddd524d3"
  },
  {
   "rank": 21,
-  "name": "重裝戰士 達瑞文/凱莎",
-  "tier": "B",
-  "avgPlace": 4.56,
-  "top4": 47.97,
-  "winRate": 13.17,
-  "pickRate": 0.02,
-  "games": 5460,
-  "units": [
-   "達瑞文",
-   "凱莎",
-   "布郎姆",
-   "約瑞科",
-   "古拉格斯",
-   "吶兒",
-   "歐拉夫"
-  ],
-  "carries": [
-   {
-    "unit": "達瑞文",
-    "items": [
-     "無盡之刃",
-     "精進之矛",
-     "最後耳語"
-    ]
-   },
-   {
-    "unit": "凱莎",
-    "items": [
-     "鬼索的狂暴之刃",
-     "海妖之怒",
-     "最後耳語"
-    ]
-   },
-   {
-    "unit": "布郎姆",
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   }
-  ],
-  "opTier": "B",
-  "opRank": 25,
-  "score": 3.44,
-  "top2": 26.8,
-  "level": 7,
-  "reroll": true,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "達瑞文",
-    "star": 3,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "無盡之刃",
-     "精進之矛",
-     "最後耳語"
-    ]
-   },
-   {
-    "name": "凱莎",
-    "star": 3,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "鬼索的狂暴之刃",
-     "海妖之怒",
-     "最後耳語"
-    ]
-   },
-   {
-    "name": "布郎姆",
-    "star": 3,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "約瑞科",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "古拉格斯",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "吶兒",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "歐拉夫",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "38302bd04ae7d7f066f08d26c07dfd62",
-  "board": {
-   "level": 7,
-   "units": [
-    {
-     "name": "吶兒",
-     "x": 3,
-     "y": 1
-    },
-    {
-     "name": "歐拉夫",
-     "x": 3,
-     "y": 4
-    },
-    {
-     "name": "古拉格斯",
-     "x": 4,
-     "y": 3
-    },
-    {
-     "name": "布郎姆",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "達瑞文",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "凱莎",
-     "x": 2,
-     "y": 1
-    },
-    {
-     "name": "約瑞科",
-     "x": 5,
-     "y": 4
-    }
-   ]
-  }
- },
- {
-  "rank": 22,
   "name": "奧術大師 巴德",
   "tier": "B",
   "avgPlace": 4.56,
-  "top4": 48.97,
-  "winRate": 11.76,
-  "pickRate": 0.04,
-  "games": 11647,
+  "top4": 49.16,
+  "winRate": 10.57,
+  "pickRate": 0.03,
+  "games": 13603,
   "units": [
    "巴德",
    "阿姆姆",
@@ -3812,10 +3616,10 @@
     ]
    }
   ],
-  "opTier": "B",
-  "opRank": 28,
+  "opTier": "C",
+  "opRank": 30,
   "score": 3.44,
-  "top2": 24.9,
+  "top2": 24.2,
   "level": 7,
   "reroll": true,
   "difficulty": 2,
@@ -3844,7 +3648,7 @@
    },
    {
     "name": "梅爾",
-    "star": 1,
+    "star": 2,
     "role": "other",
     "core": false,
     "items": [
@@ -3934,14 +3738,323 @@
   }
  },
  {
+  "rank": 22,
+  "name": "搖滾樂 汎",
+  "tier": "B",
+  "avgPlace": 4.58,
+  "top4": 48.45,
+  "winRate": 8.48,
+  "pickRate": 0.02,
+  "games": 7676,
+  "units": [
+   "汎",
+   "銳兒",
+   "弗拉迪米爾",
+   "斯米奇",
+   "派克",
+   "犽凝",
+   "加里歐",
+   "斯溫",
+   "煞蜜拉"
+  ],
+  "carries": [
+   {
+    "unit": "汎",
+    "items": [
+     "鬼索的狂暴之刃",
+     "無盡之刃",
+     "最後耳語"
+    ]
+   },
+   {
+    "unit": "銳兒",
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "unit": "弗拉迪米爾",
+    "items": [
+     "黑魔禁書",
+     "藍Buff",
+     "精進之矛"
+    ]
+   }
+  ],
+  "opTier": "C",
+  "opRank": 37,
+  "score": 3.42,
+  "top2": 20.7,
+  "level": 9,
+  "reroll": false,
+  "difficulty": 3,
+  "lineup": [
+   {
+    "name": "汎",
+    "star": 2,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "鬼索的狂暴之刃",
+     "無盡之刃",
+     "最後耳語"
+    ]
+   },
+   {
+    "name": "銳兒",
+    "star": 2,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "name": "弗拉迪米爾",
+    "star": 1,
+    "role": "other",
+    "core": true,
+    "items": [
+     "黑魔禁書",
+     "藍Buff",
+     "精進之矛"
+    ]
+   },
+   {
+    "name": "斯米奇",
+    "star": 1,
+    "role": "other",
+    "core": false,
+    "items": [
+     "嗜血者",
+     "史特拉克手套",
+     "夜色緣界"
+    ]
+   },
+   {
+    "name": "派克",
+    "star": 1,
+    "role": "cap",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "犽凝",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "加里歐",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "斯溫",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "煞蜜拉",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "b49a4deda3c44322f84ee490cb72fe30"
+ },
+ {
   "rank": 23,
+  "name": "編舞者 阿璃",
+  "tier": "B",
+  "avgPlace": 4.59,
+  "top4": 48.53,
+  "winRate": 9.91,
+  "pickRate": 0.09,
+  "games": 41886,
+  "units": [
+   "阿璃",
+   "蓋倫",
+   "亞盧妮",
+   "雷歐娜",
+   "犽凝",
+   "馬爾札哈",
+   "維爾戈",
+   "卡桑帝"
+  ],
+  "carries": [
+   {
+    "unit": "阿璃",
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "打手連枷"
+    ]
+   },
+   {
+    "unit": "蓋倫",
+    "items": [
+     "史特拉克手套",
+     "石像鬼磐核",
+     "皇冠守衛"
+    ]
+   },
+   {
+    "unit": "亞盧妮",
+    "items": [
+     "黑魔禁書",
+     "虛空之杖",
+     "精進之矛"
+    ]
+   }
+  ],
+  "opTier": "C",
+  "opRank": 27,
+  "score": 3.41,
+  "top2": 20.5,
+  "level": 8,
+  "reroll": false,
+  "difficulty": 2,
+  "lineup": [
+   {
+    "name": "阿璃",
+    "star": 2,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "打手連枷"
+    ]
+   },
+   {
+    "name": "蓋倫",
+    "star": 2,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "史特拉克手套",
+     "石像鬼磐核",
+     "皇冠守衛"
+    ]
+   },
+   {
+    "name": "亞盧妮",
+    "star": 2,
+    "role": "other",
+    "core": true,
+    "items": [
+     "黑魔禁書",
+     "虛空之杖",
+     "精進之矛"
+    ]
+   },
+   {
+    "name": "雷歐娜",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "name": "犽凝",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "馬爾札哈",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "維爾戈",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "卡桑帝",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "1d68772c646265a111546b4f1b5f0b17",
+  "board": {
+   "level": 8,
+   "units": [
+    {
+     "name": "卡桑帝",
+     "x": 3,
+     "y": 4
+    },
+    {
+     "name": "馬爾札哈",
+     "x": 6,
+     "y": 1
+    },
+    {
+     "name": "維爾戈",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "阿璃",
+     "x": 7,
+     "y": 1
+    },
+    {
+     "name": "亞盧妮",
+     "x": 5,
+     "y": 1
+    },
+    {
+     "name": "蓋倫",
+     "x": 5,
+     "y": 4
+    },
+    {
+     "name": "雷歐娜",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "犽凝",
+     "x": 4,
+     "y": 1
+    }
+   ]
+  }
+ },
+ {
+  "rank": 24,
   "name": "奧術大師 歐羅拉",
   "tier": "B",
-  "avgPlace": 4.57,
-  "top4": 50.33,
-  "winRate": 10.14,
-  "pickRate": 0.21,
-  "games": 68512,
+  "avgPlace": 4.59,
+  "top4": 50.01,
+  "winRate": 10.12,
+  "pickRate": 0.2,
+  "games": 95273,
   "units": [
    "歐羅拉",
    "亞歷斯塔",
@@ -3971,9 +4084,9 @@
    }
   ],
   "opTier": "B",
-  "opRank": 21,
-  "score": 3.43,
-  "top2": 23.7,
+  "opRank": 24,
+  "score": 3.41,
+  "top2": 23.1,
   "level": 8,
   "reroll": false,
   "difficulty": 2,
@@ -4102,187 +4215,14 @@
   }
  },
  {
-  "rank": 24,
-  "name": "編舞者 阿璃",
-  "tier": "B",
-  "avgPlace": 4.64,
-  "top4": 47.75,
-  "winRate": 9.7,
-  "pickRate": 0.13,
-  "games": 41985,
-  "units": [
-   "阿璃",
-   "蓋倫",
-   "亞盧妮",
-   "雷歐娜",
-   "犽凝",
-   "馬爾札哈",
-   "維爾戈",
-   "卡桑帝"
-  ],
-  "carries": [
-   {
-    "unit": "阿璃",
-    "items": [
-     "寶石手套",
-     "精進之矛",
-     "打手連枷"
-    ]
-   },
-   {
-    "unit": "蓋倫",
-    "items": [
-     "史特拉克手套",
-     "石像鬼磐核",
-     "皇冠守衛"
-    ]
-   },
-   {
-    "unit": "亞盧妮",
-    "items": [
-     "黑魔禁書",
-     "虛空之杖",
-     "精進之矛"
-    ]
-   }
-  ],
-  "opTier": "C",
-  "opRank": 29,
-  "score": 3.36,
-  "top2": 20.3,
-  "level": 8,
-  "reroll": false,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "阿璃",
-    "star": 2,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "寶石手套",
-     "精進之矛",
-     "打手連枷"
-    ]
-   },
-   {
-    "name": "蓋倫",
-    "star": 2,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "史特拉克手套",
-     "石像鬼磐核",
-     "皇冠守衛"
-    ]
-   },
-   {
-    "name": "亞盧妮",
-    "star": 2,
-    "role": "other",
-    "core": true,
-    "items": [
-     "黑魔禁書",
-     "虛空之杖",
-     "精進之矛"
-    ]
-   },
-   {
-    "name": "雷歐娜",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "犽凝",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "馬爾札哈",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "維爾戈",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "卡桑帝",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "1d68772c646265a111546b4f1b5f0b17",
-  "board": {
-   "level": 8,
-   "units": [
-    {
-     "name": "卡桑帝",
-     "x": 3,
-     "y": 4
-    },
-    {
-     "name": "馬爾札哈",
-     "x": 6,
-     "y": 1
-    },
-    {
-     "name": "維爾戈",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "阿璃",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "亞盧妮",
-     "x": 5,
-     "y": 1
-    },
-    {
-     "name": "蓋倫",
-     "x": 5,
-     "y": 4
-    },
-    {
-     "name": "雷歐娜",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "犽凝",
-     "x": 4,
-     "y": 1
-    }
-   ]
-  }
- },
- {
   "rank": 25,
   "name": "超流行 瑟菈紛",
   "tier": "B",
-  "avgPlace": 4.66,
-  "top4": 46.32,
-  "winRate": 15.03,
-  "pickRate": 0.22,
-  "games": 73115,
+  "avgPlace": 4.62,
+  "top4": 46.91,
+  "winRate": 15.18,
+  "pickRate": 0.21,
+  "games": 98376,
   "units": [
    "瑟菈紛",
    "希格斯",
@@ -4320,9 +4260,9 @@
    }
   ],
   "opTier": "A",
-  "opRank": 12,
-  "score": 3.34,
-  "top2": 24.7,
+  "opRank": 11,
+  "score": 3.38,
+  "top2": 25.1,
   "level": 8,
   "reroll": true,
   "difficulty": 1,
@@ -4447,20 +4387,198 @@
    ]
   },
   "elite": {
-   "tier": "S",
+   "tier": "B",
    "title": "超流行瑟菈紛",
    "opMark": false
   }
  },
  {
   "rank": 26,
+  "name": "心鋼之聲 亞菲利歐",
+  "tier": "B",
+  "avgPlace": 4.65,
+  "top4": 46.67,
+  "winRate": 11.35,
+  "pickRate": 0.57,
+  "games": 271647,
+  "units": [
+   "亞菲利歐",
+   "卡桑帝",
+   "雷歐娜",
+   "犽凝",
+   "蒙多醫生",
+   "亞盧妮",
+   "伊澤瑞爾",
+   "賽特",
+   "慨影"
+  ],
+  "carries": [
+   {
+    "unit": "亞菲利歐",
+    "items": [
+     "鬼索的狂暴之刃",
+     "無盡之刃",
+     "最後耳語"
+    ]
+   },
+   {
+    "unit": "卡桑帝",
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "保衛者之誓"
+    ]
+   }
+  ],
+  "opTier": "B",
+  "opRank": 19,
+  "score": 3.35,
+  "top2": 22.3,
+  "level": 9,
+  "reroll": false,
+  "difficulty": 2,
+  "lineup": [
+   {
+    "name": "亞菲利歐",
+    "star": 1,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "鬼索的狂暴之刃",
+     "無盡之刃",
+     "最後耳語"
+    ]
+   },
+   {
+    "name": "卡桑帝",
+    "star": 2,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "保衛者之誓"
+    ]
+   },
+   {
+    "name": "雷歐娜",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "皇冠守衛"
+    ]
+   },
+   {
+    "name": "犽凝",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": [
+     "嗜血者",
+     "史特拉克手套",
+     "正義手套"
+    ]
+   },
+   {
+    "name": "蒙多醫生",
+    "star": 1,
+    "role": "cap",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "亞盧妮",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "伊澤瑞爾",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "賽特",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "慨影",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "567cf92bd4e9735fb30365c25bab3d4d",
+  "board": {
+   "level": 9,
+   "units": [
+    {
+     "name": "慨影",
+     "x": 2,
+     "y": 4
+    },
+    {
+     "name": "賽特",
+     "x": 6,
+     "y": 4
+    },
+    {
+     "name": "伊澤瑞爾",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "卡桑帝",
+     "x": 3,
+     "y": 4
+    },
+    {
+     "name": "亞盧妮",
+     "x": 6,
+     "y": 1
+    },
+    {
+     "name": "雷歐娜",
+     "x": 5,
+     "y": 4
+    },
+    {
+     "name": "犽凝",
+     "x": 7,
+     "y": 2
+    },
+    {
+     "name": "亞菲利歐",
+     "x": 7,
+     "y": 1
+    },
+    {
+     "name": "蒙多醫生",
+     "x": 4,
+     "y": 4
+    }
+   ]
+  }
+ },
+ {
+  "rank": 27,
   "name": "古風 剎雅",
   "tier": "B",
-  "avgPlace": 4.67,
-  "top4": 45.5,
-  "winRate": 14.67,
+  "avgPlace": 4.66,
+  "top4": 45.45,
+  "winRate": 14.69,
   "pickRate": 0.25,
-  "games": 81501,
+  "games": 119466,
   "units": [
    "剎雅",
    "悟空",
@@ -4492,7 +4610,7 @@
   ],
   "opTier": "A",
   "opRank": 13,
-  "score": 3.33,
+  "score": 3.34,
   "top2": 24.5,
   "level": 9,
   "reroll": false,
@@ -4630,212 +4748,8 @@
    ]
   },
   "elite": {
-   "tier": "B",
+   "tier": "A",
    "title": "古風剎雅",
-   "opMark": false
-  }
- },
- {
-  "rank": 27,
-  "name": "殺五社 凱爾",
-  "tier": "B",
-  "avgPlace": 4.7,
-  "top4": 45.96,
-  "winRate": 9.85,
-  "pickRate": 0.18,
-  "games": 59863,
-  "units": [
-   "凱爾",
-   "洛克",
-   "約瑞科",
-   "魔鬥凱薩",
-   "維爾戈",
-   "斯溫",
-   "卡爾瑟斯",
-   "歐拉夫",
-   "吶兒"
-  ],
-  "carries": [
-   {
-    "unit": "凱爾",
-    "items": [
-     "鬼索的狂暴之刃",
-     "寶石手套",
-     "虛空之杖"
-    ]
-   },
-   {
-    "unit": "洛克",
-    "items": [
-     "殺五社徽章",
-     "正義手套",
-     "寶石手套"
-    ]
-   },
-   {
-    "unit": "約瑞科",
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "unit": "魔鬥凱薩",
-    "items": [
-     "鬼索的狂暴之刃",
-     "夜色緣界",
-     "嗜血者"
-    ]
-   }
-  ],
-  "opTier": "C",
-  "opRank": 30,
-  "score": 3.3,
-  "top2": 20.8,
-  "level": 9,
-  "reroll": false,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "凱爾",
-    "star": 2,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "鬼索的狂暴之刃",
-     "寶石手套",
-     "虛空之杖"
-    ]
-   },
-   {
-    "name": "洛克",
-    "star": 2,
-    "role": "other",
-    "core": true,
-    "items": [
-     "殺五社徽章",
-     "正義手套",
-     "寶石手套"
-    ]
-   },
-   {
-    "name": "約瑞科",
-    "star": 2,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "魔鬥凱薩",
-    "star": 1,
-    "role": "cap",
-    "core": true,
-    "items": [
-     "鬼索的狂暴之刃",
-     "夜色緣界",
-     "嗜血者"
-    ]
-   },
-   {
-    "name": "維爾戈",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "斯溫",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "卡爾瑟斯",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "歐拉夫",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "吶兒",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "20ae5d45f6414c336a3901852b8b883f",
-  "board": {
-   "level": 9,
-   "units": [
-    {
-     "name": "吶兒",
-     "x": 2,
-     "y": 1
-    },
-    {
-     "name": "歐拉夫",
-     "x": 7,
-     "y": 4
-    },
-    {
-     "name": "卡爾瑟斯",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "斯溫",
-     "x": 5,
-     "y": 4
-    },
-    {
-     "name": "維爾戈",
-     "x": 1,
-     "y": 2
-    },
-    {
-     "name": "凱爾",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "洛克",
-     "x": 3,
-     "y": 4
-    },
-    {
-     "name": "約瑞科",
-     "x": 2,
-     "y": 4
-    },
-    {
-     "name": "魔鬥凱薩",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "煉獄偶像",
-     "x": 6,
-     "y": 4
-    }
-   ]
-  },
-  "elite": {
-   "tier": "S",
-   "title": "洛克歐羅拉",
    "opMark": false
   }
  },
@@ -4844,17 +4758,17 @@
   "name": "True Damage 姍娜",
   "tier": "B",
   "avgPlace": 4.73,
-  "top4": 45.22,
-  "winRate": 12.37,
-  "pickRate": 0.12,
-  "games": 40716,
+  "top4": 45.12,
+  "winRate": 12.9,
+  "pickRate": 0.14,
+  "games": 65783,
   "units": [
    "姍娜",
    "阿姆姆",
    "阿卡莉",
    "犽宿",
-   "犽凝",
    "艾克",
+   "犽凝",
    "凱能",
    "剎雅"
   ],
@@ -4877,9 +4791,9 @@
    }
   ],
   "opTier": "B",
-  "opRank": 26,
+  "opRank": 23,
   "score": 3.27,
-  "top2": 22.9,
+  "top2": 23.5,
   "level": 8,
   "reroll": true,
   "difficulty": 2,
@@ -4914,7 +4828,7 @@
     "items": [
      "寶石手套",
      "正義手套",
-     "黑魔禁書"
+     "夜色緣界"
     ]
    },
    {
@@ -4929,14 +4843,14 @@
     ]
    },
    {
-    "name": "犽凝",
-    "star": 2,
+    "name": "艾克",
+    "star": 3,
     "role": "other",
-    "core": false,
+    "core": true,
     "items": []
    },
    {
-    "name": "艾克",
+    "name": "犽凝",
     "star": 2,
     "role": "other",
     "core": false,
@@ -4963,7 +4877,7 @@
    "units": [
     {
      "name": "凱能",
-     "x": 2,
+     "x": 6,
      "y": 1
     },
     {
@@ -4973,91 +4887,73 @@
     },
     {
      "name": "艾克",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "姍娜",
      "x": 7,
      "y": 1
     },
     {
+     "name": "姍娜",
+     "x": 1,
+     "y": 1
+    },
+    {
      "name": "剎雅",
-     "x": 6,
+     "x": 2,
      "y": 1
     },
     {
      "name": "犽宿",
-     "x": 6,
+     "x": 2,
      "y": 2
     },
     {
      "name": "犽凝",
-     "x": 3,
+     "x": 5,
      "y": 1
     },
     {
      "name": "阿卡莉",
-     "x": 5,
+     "x": 3,
      "y": 1
     }
    ]
+  },
+  "elite": {
+   "tier": "A",
+   "title": "姍娜重抽",
+   "opMark": false
   }
  },
  {
   "rank": 29,
-  "name": "心鋼之聲 亞菲利歐",
-  "tier": "C",
-  "avgPlace": 4.76,
-  "top4": 44.55,
-  "winRate": 10.34,
-  "pickRate": 0.46,
-  "games": 151990,
+  "name": "殺五社 魔鬥凱薩/梅爾",
+  "tier": "B",
+  "avgPlace": 4.74,
+  "top4": 44.54,
+  "winRate": 10.27,
+  "pickRate": 0.19,
+  "games": 89652,
   "units": [
-   "亞菲利歐",
-   "雷歐娜",
-   "亞盧妮",
-   "犽凝",
-   "卡桑帝",
-   "蒙多醫生",
-   "伊澤瑞爾",
-   "賽特",
-   "慨影"
+   "魔鬥凱薩",
+   "約瑞科",
+   "凱爾",
+   "梅爾",
+   "蓋倫",
+   "維爾戈",
+   "卡爾瑟斯",
+   "歐拉夫",
+   "奈德麗"
   ],
   "carries": [
    {
-    "unit": "亞菲利歐",
+    "unit": "魔鬥凱薩",
     "items": [
      "鬼索的狂暴之刃",
-     "無盡之刃",
-     "最後耳語"
-    ]
-   }
-  ],
-  "opTier": "B",
-  "opRank": 27,
-  "score": 3.24,
-  "top2": 20.8,
-  "level": 9,
-  "reroll": false,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "亞菲利歐",
-    "star": 1,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "鬼索的狂暴之刃",
-     "無盡之刃",
-     "最後耳語"
+     "夜色緣界",
+     "嗜血者"
     ]
    },
    {
-    "name": "雷歐娜",
-    "star": 2,
-    "role": "tank",
-    "core": false,
+    "unit": "約瑞科",
     "items": [
      "石像鬼磐核",
      "振奮盔甲",
@@ -5065,127 +4961,166 @@
     ]
    },
    {
-    "name": "亞盧妮",
-    "star": 2,
-    "role": "other",
-    "core": false,
+    "unit": "凱爾",
     "items": [
-     "黑魔禁書",
-     "精進之矛",
-     "寶石手套"
+     "鬼索的狂暴之刃",
+     "寶石手套",
+     "虛空之杖"
+    ]
+   }
+  ],
+  "opTier": "C",
+  "opRank": 28,
+  "score": 3.26,
+  "top2": 20.7,
+  "level": 9,
+  "reroll": false,
+  "difficulty": 2,
+  "lineup": [
+   {
+    "name": "魔鬥凱薩",
+    "star": 1,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "鬼索的狂暴之刃",
+     "夜色緣界",
+     "嗜血者"
     ]
    },
    {
-    "name": "犽凝",
+    "name": "約瑞科",
     "star": 2,
-    "role": "other",
-    "core": false,
+    "role": "tank",
+    "core": true,
     "items": [
-     "嗜血者",
-     "正義手套",
-     "夜色緣界"
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
     ]
    },
    {
-    "name": "卡桑帝",
+    "name": "凱爾",
     "star": 2,
     "role": "other",
     "core": true,
+    "items": [
+     "鬼索的狂暴之刃",
+     "寶石手套",
+     "虛空之杖"
+    ]
+   },
+   {
+    "name": "梅爾",
+    "star": 2,
+    "role": "carry",
+    "core": false,
+    "items": [
+     "虛空之杖",
+     "黑魔禁書",
+     "殺五社徽章"
+    ]
+   },
+   {
+    "name": "蓋倫",
+    "star": 2,
+    "role": "other",
+    "core": false,
     "items": []
    },
    {
-    "name": "蒙多醫生",
+    "name": "維爾戈",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "卡爾瑟斯",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "歐拉夫",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "奈德麗",
     "star": 1,
-    "role": "cap",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "伊澤瑞爾",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "賽特",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "慨影",
-    "star": 2,
     "role": "other",
     "core": false,
     "items": []
    }
   ],
-  "opggId": "567cf92bd4e9735fb30365c25bab3d4d",
+  "opggId": "0735c78d4441e6eae264e8c76c3bcfc3",
   "board": {
    "level": 9,
    "units": [
     {
-     "name": "慨影",
-     "x": 2,
-     "y": 4
-    },
-    {
-     "name": "賽特",
-     "x": 6,
-     "y": 4
-    },
-    {
-     "name": "伊澤瑞爾",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "卡桑帝",
+     "name": "歐拉夫",
      "x": 3,
      "y": 4
     },
     {
-     "name": "亞盧妮",
+     "name": "卡爾瑟斯",
+     "x": 5,
+     "y": 1
+    },
+    {
+     "name": "維爾戈",
      "x": 6,
      "y": 1
     },
     {
-     "name": "雷歐娜",
+     "name": "蓋倫",
      "x": 5,
      "y": 4
     },
     {
-     "name": "犽凝",
-     "x": 7,
-     "y": 2
+     "name": "凱爾",
+     "x": 2,
+     "y": 1
     },
     {
-     "name": "亞菲利歐",
+     "name": "梅爾",
      "x": 7,
      "y": 1
     },
     {
-     "name": "蒙多醫生",
+     "name": "約瑞科",
      "x": 4,
      "y": 4
+    },
+    {
+     "name": "魔鬥凱薩",
+     "x": 7,
+     "y": 2
+    },
+    {
+     "name": "奈德麗",
+     "x": 1,
+     "y": 1
     }
    ]
   }
  },
  {
   "rank": 30,
-  "name": "爵士樂 巴德/路西恩",
+  "name": "爵士樂 路西恩/巴德",
   "tier": "C",
-  "avgPlace": 4.79,
-  "top4": 43.83,
-  "winRate": 11.66,
+  "avgPlace": 4.75,
+  "top4": 44.46,
+  "winRate": 12.04,
   "pickRate": 0.03,
-  "games": 9723,
+  "games": 15128,
   "units": [
-   "巴德",
    "路西恩",
+   "巴德",
    "加里歐",
    "斯溫",
    "伊澤瑞爾",
@@ -5194,19 +5129,19 @@
   ],
   "carries": [
    {
-    "unit": "巴德",
-    "items": [
-     "寶石手套",
-     "精進之矛",
-     "黑魔禁書"
-    ]
-   },
-   {
     "unit": "路西恩",
     "items": [
      "無盡之刃",
      "精進之矛",
      "最後耳語"
+    ]
+   },
+   {
+    "unit": "巴德",
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "黑魔禁書"
     ]
    },
    {
@@ -5219,24 +5154,13 @@
    }
   ],
   "opTier": "C",
-  "opRank": 36,
-  "score": 3.21,
-  "top2": 22.6,
+  "opRank": 34,
+  "score": 3.25,
+  "top2": 23.4,
   "level": 7,
   "reroll": true,
   "difficulty": 2,
   "lineup": [
-   {
-    "name": "巴德",
-    "star": 3,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "寶石手套",
-     "精進之矛",
-     "黑魔禁書"
-    ]
-   },
    {
     "name": "路西恩",
     "star": 3,
@@ -5246,6 +5170,17 @@
      "無盡之刃",
      "精進之矛",
      "最後耳語"
+    ]
+   },
+   {
+    "name": "巴德",
+    "star": 3,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "黑魔禁書"
     ]
    },
    {
@@ -5266,8 +5201,8 @@
     "core": false,
     "items": [
      "石像鬼磐核",
-     "振奮盔甲",
-     "Ionic Spark"
+     "Ionic Spark",
+     "振奮盔甲"
     ]
    },
    {
@@ -5292,150 +5227,137 @@
     "items": []
    }
   ],
-  "opggId": "61f29ecf07456396b1d1035e8b0208a0",
+  "opggId": "f9f085cce3f8de608d891ac8bca3a456",
   "board": {
    "level": 7,
    "units": [
     {
-     "name": "希格斯",
-     "x": 5,
-     "y": 1
-    },
-    {
-     "name": "伊澤瑞爾",
-     "x": 3,
-     "y": 1
-    },
-    {
-     "name": "路西恩",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "崔絲塔娜",
-     "x": 4,
-     "y": 1
-    },
-    {
-     "name": "巴德",
+     "name": "法洛士",
      "x": 2,
      "y": 1
     },
     {
+     "name": "希格斯",
+     "x": 6,
+     "y": 1
+    },
+    {
+     "name": "路西恩",
+     "x": 5,
+     "y": 3
+    },
+    {
+     "name": "崔絲塔娜",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "巴德",
+     "x": 7,
+     "y": 1
+    },
+    {
      "name": "加里歐",
-     "x": 4,
+     "x": 5,
      "y": 4
     },
     {
      "name": "斯溫",
-     "x": 3,
-     "y": 3
+     "x": 6,
+     "y": 2
     }
    ]
   },
   "elite": {
-   "tier": "C",
+   "tier": "+",
    "title": "路西恩重抽",
    "opMark": false
   }
  },
  {
   "rank": 31,
-  "name": "R&B 索娜",
+  "name": "編舞者 犽宿/犽凝",
   "tier": "C",
-  "avgPlace": 4.86,
-  "top4": 40.93,
-  "winRate": 17.55,
+  "avgPlace": 4.77,
+  "top4": 45.33,
+  "winRate": 6.92,
   "pickRate": 0.01,
-  "games": 3276,
+  "games": 6589,
   "units": [
-   "索娜",
-   "銳兒",
-   "梅爾",
-   "蒙多醫生",
-   "雷歐娜",
-   "加里歐",
-   "努努和威朗普",
+   "犽宿",
+   "犽凝",
    "蓋倫",
-   "斯溫",
-   "卡桑帝"
+   "雷歐娜",
+   "阿璃",
+   "維爾戈",
+   "卡桑帝",
+   "慨影"
   ],
   "carries": [
    {
-    "unit": "索娜",
+    "unit": "犽宿",
     "items": [
-     "適性神盔",
-     "藍Buff",
-     "寶石手套"
+     "正義手套",
+     "無盡之刃",
+     "夜色緣界"
     ]
    },
    {
-    "unit": "銳兒",
+    "unit": "犽凝",
     "items": [
+     "正義手套",
+     "無盡之刃",
+     "夜色緣界"
+    ]
+   },
+   {
+    "unit": "蓋倫",
+    "items": [
+     "史特拉克手套",
      "石像鬼磐核",
-     "好戰者鎧甲",
-     "振奮盔甲"
-    ]
-   },
-   {
-    "unit": "梅爾",
-    "items": [
-     "虛空之杖",
-     "黑魔禁書",
-     "精進之矛"
+     "皇冠守衛"
     ]
    }
   ],
-  "opTier": "B",
-  "opRank": 22,
-  "score": 3.14,
-  "top2": 25.3,
-  "level": 10,
+  "opTier": "D",
+  "opRank": 40,
+  "score": 3.23,
+  "top2": 17.1,
+  "level": 8,
   "reroll": false,
-  "difficulty": 3,
+  "difficulty": 2,
   "lineup": [
    {
-    "name": "索娜",
+    "name": "犽宿",
     "star": 2,
     "role": "carry",
     "core": true,
     "items": [
-     "適性神盔",
-     "藍Buff",
-     "寶石手套"
+     "正義手套",
+     "無盡之刃",
+     "夜色緣界"
     ]
    },
    {
-    "name": "銳兒",
+    "name": "犽凝",
     "star": 2,
-    "role": "cap",
+    "role": "carry",
     "core": true,
     "items": [
-     "石像鬼磐核",
-     "好戰者鎧甲",
-     "振奮盔甲"
+     "正義手套",
+     "無盡之刃",
+     "夜色緣界"
     ]
    },
    {
-    "name": "梅爾",
+    "name": "蓋倫",
     "star": 2,
-    "role": "other",
+    "role": "tank",
     "core": true,
     "items": [
-     "虛空之杖",
-     "黑魔禁書",
-     "精進之矛"
-    ]
-   },
-   {
-    "name": "蒙多醫生",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": [
+     "史特拉克手套",
      "石像鬼磐核",
-     "好戰者鎧甲",
-     "振奮盔甲"
+     "皇冠守衛"
     ]
    },
    {
@@ -5443,31 +5365,21 @@
     "star": 2,
     "role": "other",
     "core": false,
-    "items": []
+    "items": [
+     "均等法衣",
+     "石像鬼磐核",
+     "振奮盔甲"
+    ]
    },
    {
-    "name": "加里歐",
+    "name": "阿璃",
     "star": 2,
     "role": "other",
     "core": false,
     "items": []
    },
    {
-    "name": "努努和威朗普",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "蓋倫",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "斯溫",
+    "name": "維爾戈",
     "star": 2,
     "role": "other",
     "core": false,
@@ -5479,189 +5391,76 @@
     "role": "other",
     "core": false,
     "items": []
-   }
-  ],
-  "opggId": "39b8f0c9f6dbbb82c0a111307fef39ad"
- },
- {
-  "rank": 32,
-  "name": "不世之才 拉克絲",
-  "tier": "C",
-  "avgPlace": 4.88,
-  "top4": 42.53,
-  "winRate": 5.83,
-  "pickRate": 0.01,
-  "games": 3687,
-  "units": [
-   "拉克絲",
-   "安妮",
-   "亞盧妮",
-   "馬爾札哈",
-   "艾克",
-   "泰貝爾",
-   "妮可",
-   "雷歐娜"
-  ],
-  "carries": [
-   {
-    "unit": "拉克絲",
-    "items": [
-     "寶石手套",
-     "死亡之帽",
-     "大天使之杖"
-    ]
    },
    {
-    "unit": "安妮",
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "皇冠守衛"
-    ]
-   }
-  ],
-  "opTier": "D",
-  "opRank": 47,
-  "score": 3.12,
-  "top2": 15.7,
-  "level": 8,
-  "reroll": true,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "拉克絲",
-    "star": 3,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "寶石手套",
-     "死亡之帽",
-     "大天使之杖"
-    ]
-   },
-   {
-    "name": "安妮",
-    "star": 3,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "皇冠守衛"
-    ]
-   },
-   {
-    "name": "亞盧妮",
-    "star": 1,
-    "role": "other",
-    "core": false,
-    "items": [
-     "虛空之杖",
-     "黑魔禁書",
-     "精進之矛"
-    ]
-   },
-   {
-    "name": "馬爾札哈",
+    "name": "慨影",
     "star": 2,
-    "role": "other",
-    "core": false,
-    "items": [
-     "寶石手套",
-     "巨人殺手",
-     "死亡之帽"
-    ]
-   },
-   {
-    "name": "艾克",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "泰貝爾",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "妮可",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "雷歐娜",
-    "star": 1,
     "role": "other",
     "core": false,
     "items": []
    }
   ],
-  "opggId": "a8af5bfd171ea63142c72b069e51c79f",
+  "opggId": "14624fc087c6031d44c0d08b3381e61c",
   "board": {
    "level": 8,
    "units": [
     {
-     "name": "莉莉亞",
+     "name": "慨影",
      "x": 7,
-     "y": 3
+     "y": 1
     },
     {
-     "name": "妮可",
+     "name": "卡桑帝",
      "x": 2,
      "y": 1
     },
     {
-     "name": "古拉格斯",
-     "x": 5,
-     "y": 4
-    },
-    {
-     "name": "拉克絲",
-     "x": 7,
+     "name": "維爾戈",
+     "x": 3,
      "y": 1
     },
     {
-     "name": "艾克",
+     "name": "阿璃",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "蓋倫",
      "x": 3,
      "y": 4
     },
     {
-     "name": "馬爾札哈",
-     "x": 1,
+     "name": "雷歐娜",
+     "x": 5,
      "y": 1
     },
     {
-     "name": "亞盧妮",
+     "name": "犽宿",
      "x": 6,
      "y": 1
     },
     {
-     "name": "雷歐娜",
+     "name": "犽凝",
      "x": 4,
-     "y": 4
-    },
-    {
-     "name": "蒙多醫生",
-     "x": 1,
-     "y": 3
+     "y": 1
     }
    ]
+  },
+  "elite": {
+   "tier": "A",
+   "title": "心鋼之聲",
+   "opMark": false
   }
  },
  {
-  "rank": 33,
+  "rank": 32,
   "name": "K/DA 瑟菈紛",
   "tier": "C",
-  "avgPlace": 4.93,
-  "top4": 41.98,
-  "winRate": 12.04,
-  "pickRate": 0.08,
-  "games": 27771,
+  "avgPlace": 4.92,
+  "top4": 42.01,
+  "winRate": 12.09,
+  "pickRate": 0.07,
+  "games": 31963,
   "units": [
    "瑟菈紛",
    "妮可",
@@ -5698,9 +5497,9 @@
    }
   ],
   "opTier": "C",
-  "opRank": 33,
-  "score": 3.07,
-  "top2": 22.2,
+  "opRank": 35,
+  "score": 3.08,
+  "top2": 22.3,
   "level": 7,
   "reroll": true,
   "difficulty": 1,
@@ -5746,7 +5545,7 @@
     "items": [
      "寶石手套",
      "死亡之帽",
-     "打手連枷"
+     "正義手套"
     ]
    },
    {
@@ -5813,198 +5612,20 @@
    ]
   },
   "elite": {
-   "tier": "A",
+   "tier": "B",
    "title": "K/DA重抽",
    "opMark": false
   }
  },
  {
-  "rank": 34,
-  "name": "叛徒 葛雷夫",
-  "tier": "C",
-  "avgPlace": 4.94,
-  "top4": 41.08,
-  "winRate": 9.29,
-  "pickRate": 0.02,
-  "games": 5769,
-  "units": [
-   "葛雷夫",
-   "歐羅拉",
-   "派克",
-   "伊芙琳",
-   "姬亞娜",
-   "雷歐娜",
-   "艾克",
-   "煞蜜拉"
-  ],
-  "carries": [
-   {
-    "unit": "葛雷夫",
-    "items": [
-     "正義手套",
-     "夜色緣界",
-     "嗜血者"
-    ]
-   },
-   {
-    "unit": "歐羅拉",
-    "items": [
-     "寶石手套",
-     "精進之矛",
-     "死亡之帽"
-    ]
-   },
-   {
-    "unit": "派克",
-    "items": [
-     "正義手套",
-     "夜色緣界",
-     "嗜血者"
-    ]
-   }
-  ],
-  "opTier": "D",
-  "opRank": 42,
-  "score": 3.06,
-  "top2": 18,
-  "level": 8,
-  "reroll": false,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "葛雷夫",
-    "star": 2,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "正義手套",
-     "夜色緣界",
-     "嗜血者"
-    ]
-   },
-   {
-    "name": "歐羅拉",
-    "star": 2,
-    "role": "other",
-    "core": true,
-    "items": [
-     "寶石手套",
-     "精進之矛",
-     "死亡之帽"
-    ]
-   },
-   {
-    "name": "派克",
-    "star": 1,
-    "role": "cap",
-    "core": true,
-    "items": [
-     "正義手套",
-     "夜色緣界",
-     "嗜血者"
-    ]
-   },
-   {
-    "name": "伊芙琳",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "姬亞娜",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "雷歐娜",
-    "star": 2,
-    "role": "tank",
-    "core": false,
-    "items": [
-     "石像鬼磐核",
-     "好戰者鎧甲",
-     "振奮盔甲"
-    ]
-   },
-   {
-    "name": "艾克",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "煞蜜拉",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "5e40db965884f2258884041f7ab91db0",
-  "board": {
-   "level": 8,
-   "units": [
-    {
-     "name": "塔里克",
-     "x": 5,
-     "y": 4
-    },
-    {
-     "name": "煞蜜拉",
-     "x": 2,
-     "y": 1
-    },
-    {
-     "name": "伊芙琳",
-     "x": 5,
-     "y": 2
-    },
-    {
-     "name": "歐羅拉",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "葛雷夫",
-     "x": 6,
-     "y": 3
-    },
-    {
-     "name": "札克",
-     "x": 6,
-     "y": 4
-    },
-    {
-     "name": "派克",
-     "x": 4,
-     "y": 3
-    },
-    {
-     "name": "菲艾",
-     "x": 6,
-     "y": 2
-    },
-    {
-     "name": "雨笙",
-     "x": 5,
-     "y": 3
-    }
-   ]
-  }
- },
- {
-  "rank": 35,
+  "rank": 33,
   "name": "要不要來首安可曲 剎雅",
   "tier": "C",
-  "avgPlace": 4.95,
-  "top4": 41.06,
-  "winRate": 8.95,
+  "avgPlace": 4.96,
+  "top4": 40.26,
+  "winRate": 9.46,
   "pickRate": 0.02,
-  "games": 5945,
+  "games": 9004,
   "units": [
    "剎雅",
    "悠咪",
@@ -6037,18 +5658,18 @@
     "unit": "悟空",
     "items": [
      "石像鬼磐核",
-     "好戰者鎧甲",
-     "振奮盔甲"
+     "振奮盔甲",
+     "好戰者鎧甲"
     ]
    }
   ],
   "opTier": "D",
-  "opRank": 43,
-  "score": 3.05,
-  "top2": 19.3,
+  "opRank": 39,
+  "score": 3.04,
+  "top2": 18.6,
   "level": 9,
   "reroll": false,
-  "difficulty": 3,
+  "difficulty": 2,
   "lineup": [
    {
     "name": "剎雅",
@@ -6079,8 +5700,8 @@
     "core": true,
     "items": [
      "石像鬼磐核",
-     "好戰者鎧甲",
-     "振奮盔甲"
+     "振奮盔甲",
+     "好戰者鎧甲"
     ]
    },
    {
@@ -6126,239 +5747,24 @@
     "items": []
    }
   ],
-  "opggId": "78c9505013dbf509f02860a7d69f2e99",
-  "board": {
-   "level": 9,
-   "units": [
-    {
-     "name": "伊羅旖",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "路西恩",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "加里歐",
-     "x": 3,
-     "y": 4
-    },
-    {
-     "name": "悟空",
-     "x": 2,
-     "y": 4
-    },
-    {
-     "name": "剎雅",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "犽凝",
-     "x": 4,
-     "y": 1
-    },
-    {
-     "name": "悠咪",
-     "x": 3,
-     "y": 1
-    },
-    {
-     "name": "銳兒",
-     "x": 6,
-     "y": 4
-    },
-    {
-     "name": "斯米奇",
-     "x": 2,
-     "y": 1
-    }
-   ]
-  }
+  "opggId": "78c9505013dbf509f02860a7d69f2e99"
  },
  {
-  "rank": 36,
-  "name": "K/DA 凱莎/達瑞文",
-  "tier": "C",
-  "avgPlace": 4.95,
-  "top4": 40.65,
-  "winRate": 10.2,
-  "pickRate": 0.01,
-  "games": 4657,
-  "units": [
-   "凱莎",
-   "達瑞文",
-   "布郎姆",
-   "雷歐娜",
-   "古拉格斯",
-   "莉莉亞",
-   "逆命"
-  ],
-  "carries": [
-   {
-    "unit": "凱莎",
-    "items": [
-     "鬼索的狂暴之刃",
-     "海妖之怒",
-     "最後耳語"
-    ]
-   },
-   {
-    "unit": "達瑞文",
-    "items": [
-     "無盡之刃",
-     "精進之矛",
-     "最後耳語"
-    ]
-   },
-   {
-    "unit": "布郎姆",
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   }
-  ],
-  "opTier": "D",
-  "opRank": 41,
-  "score": 3.05,
-  "top2": 20.5,
-  "level": 7,
-  "reroll": true,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "凱莎",
-    "star": 3,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "鬼索的狂暴之刃",
-     "海妖之怒",
-     "最後耳語"
-    ]
-   },
-   {
-    "name": "達瑞文",
-    "star": 3,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "無盡之刃",
-     "精進之矛",
-     "最後耳語"
-    ]
-   },
-   {
-    "name": "布郎姆",
-    "star": 3,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "雷歐娜",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "古拉格斯",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "莉莉亞",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "逆命",
-    "star": 1,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "e57c05a07b0abcc04a2adf50586cddd6",
-  "board": {
-   "level": 7,
-   "units": [
-    {
-     "name": "莉莉亞",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "古拉格斯",
-     "x": 3,
-     "y": 4
-    },
-    {
-     "name": "布郎姆",
-     "x": 5,
-     "y": 4
-    },
-    {
-     "name": "達瑞文",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "凱莎",
-     "x": 6,
-     "y": 1
-    },
-    {
-     "name": "葛雷夫",
-     "x": 2,
-     "y": 3
-    },
-    {
-     "name": "雷歐娜",
-     "x": 6,
-     "y": 4
-    },
-    {
-     "name": "逆命",
-     "x": 1,
-     "y": 1
-    }
-   ]
-  }
- },
- {
-  "rank": 37,
+  "rank": 34,
   "name": "海灘流行樂 葛雷夫",
-  "tier": "C",
-  "avgPlace": 4.99,
-  "top4": 40.81,
-  "winRate": 5.73,
+  "tier": "D",
+  "avgPlace": 5.07,
+  "top4": 39.43,
+  "winRate": 4.93,
   "pickRate": 0.03,
-  "games": 8346,
+  "games": 14996,
   "units": [
    "葛雷夫",
    "札克",
    "塔莉雅",
+   "艾希",
    "星朵拉",
    "雷尼克頓",
-   "艾希",
    "柔依",
    "塔里克",
    "斯溫"
@@ -6368,16 +5774,16 @@
     "unit": "葛雷夫",
     "items": [
      "正義手套",
-     "史特拉克手套",
-     "嗜血者"
+     "嗜血者",
+     "史特拉克手套"
     ]
    },
    {
     "unit": "札克",
     "items": [
      "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
+     "好戰者鎧甲",
+     "振奮盔甲"
     ]
    },
    {
@@ -6390,9 +5796,9 @@
    }
   ],
   "opTier": "D",
-  "opRank": 48,
-  "score": 3.01,
-  "top2": 14.6,
+  "opRank": 47,
+  "score": 2.93,
+  "top2": 13.4,
   "level": 8,
   "reroll": false,
   "difficulty": 2,
@@ -6404,8 +5810,8 @@
     "core": true,
     "items": [
      "正義手套",
-     "史特拉克手套",
-     "嗜血者"
+     "嗜血者",
+     "史特拉克手套"
     ]
    },
    {
@@ -6415,8 +5821,8 @@
     "core": true,
     "items": [
      "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
+     "好戰者鎧甲",
+     "振奮盔甲"
     ]
    },
    {
@@ -6431,6 +5837,13 @@
     ]
    },
    {
+    "name": "艾希",
+    "star": 2,
+    "role": "other",
+    "core": true,
+    "items": []
+   },
+   {
     "name": "星朵拉",
     "star": 2,
     "role": "other",
@@ -6439,13 +5852,6 @@
    },
    {
     "name": "雷尼克頓",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "艾希",
     "star": 2,
     "role": "other",
     "core": false,
@@ -6479,43 +5885,43 @@
    "units": [
     {
      "name": "塔里克",
-     "x": 7,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "name": "法洛士",
+     "x": 3,
+     "y": 2
+    },
+    {
+     "name": "伊羅旖",
+     "x": 3,
      "y": 4
     },
     {
-     "name": "星朵拉",
-     "x": 2,
-     "y": 1
-    },
-    {
-     "name": "維爾戈",
+     "name": "雷尼克頓",
      "x": 4,
      "y": 3
     },
     {
-     "name": "阿璃",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "蓋倫",
-     "x": 4,
-     "y": 4
-    },
-    {
-     "name": "葛雷夫",
+     "name": "星朵拉",
      "x": 1,
      "y": 2
     },
     {
-     "name": "札克",
-     "x": 3,
-     "y": 4
+     "name": "葛雷夫",
+     "x": 4,
+     "y": 2
     },
     {
-     "name": "奈德麗",
-     "x": 3,
-     "y": 2
+     "name": "悠咪",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "name": "札克",
+     "x": 4,
+     "y": 4
     },
     {
      "name": "塔莉雅",
@@ -6523,104 +5929,80 @@
      "y": 1
     },
     {
-     "name": "沙鈴",
-     "x": 2,
-     "y": 2
-    },
-    {
-     "name": "烏克麗麗",
+     "name": "排笛",
      "x": 3,
      "y": 3
+    },
+    {
+     "name": "雨笙",
+     "x": 2,
+     "y": 2
     }
    ]
   }
  },
  {
-  "rank": 38,
-  "name": "主唱 艾希",
+  "rank": 35,
+  "name": "重裝戰士 卡爾瑟斯",
   "tier": "D",
-  "avgPlace": 5.01,
-  "top4": 41.67,
-  "winRate": 9.13,
-  "pickRate": 0.02,
-  "games": 6180,
+  "avgPlace": 5.12,
+  "top4": 38.66,
+  "winRate": 6.64,
+  "pickRate": 0.01,
+  "games": 6578,
   "units": [
-   "艾希",
-   "伊羅旖",
+   "卡爾瑟斯",
    "瑟菈紛",
-   "雷尼克頓",
+   "安妮",
    "塔里克",
-   "巴德",
-   "布郎姆"
+   "約瑞科",
+   "札克",
+   "布郎姆",
+   "歐拉夫"
   ],
   "carries": [
    {
-    "unit": "艾希",
+    "unit": "卡爾瑟斯",
     "items": [
-     "無盡之刃",
-     "鬼索的狂暴之刃",
-     "最後耳語"
-    ]
-   },
-   {
-    "unit": "伊羅旖",
-    "items": [
-     "保衛者之誓",
-     "石像鬼磐核",
-     "振奮盔甲"
+     "寶石手套",
+     "精進之矛",
+     "死亡之帽"
     ]
    },
    {
     "unit": "瑟菈紛",
     "items": [
+     "虛空之杖",
      "黑魔禁書",
-     "精進之矛",
-     "虛空之杖"
+     "精進之矛"
     ]
    },
    {
-    "unit": "雷尼克頓",
+    "unit": "安妮",
     "items": [
      "石像鬼磐核",
-     "均等法衣",
+     "好戰者鎧甲",
      "振奮盔甲"
-    ]
-   },
-   {
-    "unit": "塔里克",
-    "items": [
-     "主唱徽章"
     ]
    }
   ],
   "opTier": "D",
-  "opRank": 44,
-  "score": 2.99,
-  "top2": 18.9,
-  "level": 7,
+  "opRank": 45,
+  "score": 2.89,
+  "top2": 17.9,
+  "level": 8,
   "reroll": true,
   "difficulty": 1,
   "lineup": [
    {
-    "name": "艾希",
+    "name": "卡爾瑟斯",
     "star": 3,
     "role": "carry",
     "core": true,
     "items": [
-     "無盡之刃",
-     "鬼索的狂暴之刃",
-     "最後耳語"
-    ]
-   },
-   {
-    "name": "伊羅旖",
-    "star": 3,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "保衛者之誓",
-     "石像鬼磐核",
-     "振奮盔甲"
+     "寶石手套",
+     "精進之矛",
+     "死亡之帽"
     ]
    },
    {
@@ -6629,19 +6011,19 @@
     "role": "other",
     "core": true,
     "items": [
+     "虛空之杖",
      "黑魔禁書",
-     "精進之矛",
-     "虛空之杖"
+     "精進之矛"
     ]
    },
    {
-    "name": "雷尼克頓",
+    "name": "安妮",
     "star": 3,
-    "role": "other",
+    "role": "tank",
     "core": true,
     "items": [
      "石像鬼磐核",
-     "均等法衣",
+     "好戰者鎧甲",
      "振奮盔甲"
     ]
    },
@@ -6650,13 +6032,18 @@
     "star": 3,
     "role": "other",
     "core": true,
-    "items": [
-     "主唱徽章"
-    ]
+    "items": []
    },
    {
-    "name": "巴德",
-    "star": 2,
+    "name": "約瑞科",
+    "star": 1,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "札克",
+    "star": 1,
     "role": "other",
     "core": false,
     "items": []
@@ -6667,192 +6054,71 @@
     "role": "other",
     "core": false,
     "items": []
+   },
+   {
+    "name": "歐拉夫",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
    }
   ],
-  "opggId": "9c44f86159c7e98581bcbfea81f9594d",
+  "opggId": "9bccc97912817b23494e4e66ef938b6e",
   "board": {
-   "level": 7,
+   "level": 8,
    "units": [
     {
-     "name": "塔里克",
-     "x": 3,
-     "y": 2
-    },
-    {
-     "name": "艾希",
-     "x": 1,
-     "y": 1
-    },
-    {
-     "name": "伊羅旖",
+     "name": "歐拉夫",
      "x": 2,
-     "y": 3
+     "y": 4
     },
     {
-     "name": "雷尼克頓",
-     "x": 1,
-     "y": 2
+     "name": "塔里克",
+     "x": 7,
+     "y": 4
     },
     {
-     "name": "巴德",
-     "x": 3,
+     "name": "安妮",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "卡爾瑟斯",
+     "x": 4,
      "y": 1
     },
     {
      "name": "布郎姆",
-     "x": 1,
-     "y": 3
+     "x": 5,
+     "y": 4
     },
     {
-     "name": "沙鈴",
-     "x": 2,
-     "y": 2
+     "name": "約瑞科",
+     "x": 3,
+     "y": 4
+    },
+    {
+     "name": "札克",
+     "x": 6,
+     "y": 4
     },
     {
      "name": "瑟菈紛",
-     "x": 2,
+     "x": 1,
      "y": 1
     }
    ]
   }
  },
  {
-  "rank": 39,
-  "name": "金曲製造機 剎雅",
-  "tier": "D",
-  "avgPlace": 5.08,
-  "top4": 38.17,
-  "winRate": 8.26,
-  "pickRate": 0.01,
-  "games": 4889,
-  "units": [
-   "剎雅",
-   "希瓦娜",
-   "吉茵珂絲",
-   "悟空",
-   "好運姐",
-   "加里歐",
-   "路西恩",
-   "伊莉絲"
-  ],
-  "carries": [
-   {
-    "unit": "剎雅",
-    "items": [
-     "無盡之刃",
-     "精進之矛",
-     "最後耳語"
-    ]
-   },
-   {
-    "unit": "希瓦娜",
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "unit": "吉茵珂絲",
-    "items": [
-     "鬼索的狂暴之刃",
-     "無盡之刃",
-     "最後耳語"
-    ]
-   }
-  ],
-  "opTier": "D",
-  "opRank": 46,
-  "score": 2.92,
-  "top2": 16.9,
-  "level": 8,
-  "reroll": false,
-  "difficulty": 2,
-  "lineup": [
-   {
-    "name": "剎雅",
-    "star": 2,
-    "role": "carry",
-    "core": true,
-    "items": [
-     "無盡之刃",
-     "精進之矛",
-     "最後耳語"
-    ]
-   },
-   {
-    "name": "希瓦娜",
-    "star": 2,
-    "role": "tank",
-    "core": true,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "吉茵珂絲",
-    "star": 2,
-    "role": "other",
-    "core": true,
-    "items": [
-     "鬼索的狂暴之刃",
-     "無盡之刃",
-     "最後耳語"
-    ]
-   },
-   {
-    "name": "悟空",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": [
-     "石像鬼磐核",
-     "振奮盔甲",
-     "好戰者鎧甲"
-    ]
-   },
-   {
-    "name": "好運姐",
-    "star": 1,
-    "role": "cap",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "加里歐",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "路西恩",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "伊莉絲",
-    "star": 2,
-    "role": "other",
-    "core": false,
-    "items": []
-   }
-  ],
-  "opggId": "bbfa3ccab0e50d6b8e75a736f4ba60ed"
- },
- {
-  "rank": 40,
+  "rank": 36,
   "name": "要不要來首安可曲 伊澤瑞爾",
   "tier": "D",
-  "avgPlace": 5.1,
-  "top4": 39.43,
-  "winRate": 5.03,
+  "avgPlace": 5.13,
+  "top4": 38.22,
+  "winRate": 4.89,
   "pickRate": 0.02,
-  "games": 5471,
+  "games": 7627,
   "units": [
    "伊澤瑞爾",
    "路西恩",
@@ -6890,9 +6156,9 @@
    }
   ],
   "opTier": "D",
-  "opRank": 49,
-  "score": 2.9,
-  "top2": 13.9,
+  "opRank": 48,
+  "score": 2.87,
+  "top2": 13.4,
   "level": 8,
   "reroll": true,
   "difficulty": 1,
@@ -7015,88 +6281,104 @@
      "y": 1
     }
    ]
+  },
+  "elite": {
+   "tier": "B",
+   "title": "銀織黎明伊澤瑞爾重抽",
+   "opMark": false
   }
  },
  {
-  "rank": 41,
-  "name": "重裝戰士 卡爾瑟斯",
+  "rank": 37,
+  "name": "主唱 睿娜妲．格萊斯克",
   "tier": "D",
-  "avgPlace": 5.25,
-  "top4": 36.24,
-  "winRate": 5.67,
-  "pickRate": 0.02,
-  "games": 6846,
+  "avgPlace": 5.19,
+  "top4": 38.93,
+  "winRate": 8.99,
+  "pickRate": 0.05,
+  "games": 24693,
   "units": [
-   "卡爾瑟斯",
-   "瑟菈紛",
-   "安妮",
-   "塔里克",
-   "約瑞科",
-   "歐拉夫",
-   "札克",
-   "布郎姆"
+   "睿娜妲．格萊斯克",
+   "雷尼克頓",
+   "伊羅旖",
+   "瑟雷西",
+   "星朵拉",
+   "希瓦娜",
+   "加里歐",
+   "塔里克"
   ],
   "carries": [
    {
-    "unit": "卡爾瑟斯",
+    "unit": "睿娜妲．格萊斯克",
     "items": [
-     "寶石手套",
-     "死亡之帽",
-     "精進之矛"
+     "海克斯科技槍刃",
+     "大天使之杖",
+     "黑魔禁書"
     ]
    },
    {
-    "unit": "瑟菈紛",
+    "unit": "雷尼克頓",
     "items": [
-     "虛空之杖",
-     "黑魔禁書",
-     "精進之矛"
+     "適性神盔",
+     "正義手套",
+     "泰坦的決意"
     ]
    },
    {
-    "unit": "安妮",
+    "unit": "伊羅旖",
     "items": [
      "石像鬼磐核",
-     "好戰者鎧甲",
-     "振奮盔甲"
+     "保衛者之誓",
+     "好戰者鎧甲"
     ]
    }
   ],
   "opTier": "D",
-  "opRank": 50,
-  "score": 2.75,
-  "top2": 15.1,
-  "level": 8,
+  "opRank": 42,
+  "score": 2.81,
+  "top2": 18.8,
+  "level": 7,
   "reroll": true,
   "difficulty": 1,
   "lineup": [
    {
-    "name": "卡爾瑟斯",
+    "name": "睿娜妲．格萊斯克",
     "star": 3,
     "role": "carry",
     "core": true,
     "items": [
-     "寶石手套",
-     "死亡之帽",
-     "精進之矛"
+     "海克斯科技槍刃",
+     "大天使之杖",
+     "黑魔禁書"
     ]
    },
    {
-    "name": "瑟菈紛",
+    "name": "雷尼克頓",
+    "star": 3,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "適性神盔",
+     "正義手套",
+     "泰坦的決意"
+    ]
+   },
+   {
+    "name": "伊羅旖",
     "star": 3,
     "role": "other",
     "core": true,
     "items": [
-     "虛空之杖",
-     "黑魔禁書",
-     "精進之矛"
+     "石像鬼磐核",
+     "保衛者之誓",
+     "好戰者鎧甲"
     ]
    },
    {
-    "name": "安妮",
-    "star": 3,
-    "role": "tank",
-    "core": true,
+    "name": "瑟雷西",
+    "star": 1,
+    "role": "other",
+    "core": false,
     "items": [
      "石像鬼磐核",
      "好戰者鎧甲",
@@ -7104,97 +6386,273 @@
     ]
    },
    {
-    "name": "塔里克",
-    "star": 3,
-    "role": "other",
-    "core": true,
-    "items": []
-   },
-   {
-    "name": "約瑞科",
-    "star": 1,
-    "role": "other",
-    "core": false,
-    "items": []
-   },
-   {
-    "name": "歐拉夫",
+    "name": "星朵拉",
     "star": 2,
     "role": "other",
     "core": false,
     "items": []
    },
    {
-    "name": "札克",
+    "name": "希瓦娜",
     "star": 1,
     "role": "other",
     "core": false,
     "items": []
    },
    {
-    "name": "布郎姆",
+    "name": "加里歐",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "塔里克",
     "star": 2,
     "role": "other",
     "core": false,
     "items": []
    }
   ],
-  "opggId": "6c153e0e237322fbacbc9c0b9f1c007e",
+  "opggId": "7446098e851d84dc47c6ca198df7ea4f",
   "board": {
    "level": 8,
    "units": [
     {
-     "name": "吶兒",
-     "x": 7,
-     "y": 1
-    },
-    {
-     "name": "歐拉夫",
-     "x": 2,
-     "y": 4
-    },
-    {
      "name": "塔里克",
-     "x": 3,
-     "y": 4
+     "x": 1,
+     "y": 2
     },
     {
-     "name": "安妮",
-     "x": 4,
-     "y": 4
+     "name": "伊羅旖",
+     "x": 2,
+     "y": 3
     },
     {
-     "name": "卡爾瑟斯",
+     "name": "睿娜妲．格萊斯克",
      "x": 1,
      "y": 1
     },
     {
-     "name": "約瑞科",
-     "x": 5,
-     "y": 4
+     "name": "雷尼克頓",
+     "x": 1,
+     "y": 3
     },
     {
-     "name": "札克",
+     "name": "加里歐",
+     "x": 3,
+     "y": 2
+    },
+    {
+     "name": "星朵拉",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "name": "希瓦娜",
+     "x": 3,
+     "y": 1
+    },
+    {
+     "name": "瑟雷西",
+     "x": 4,
+     "y": 1
+    },
+    {
+     "name": "沙鈴",
+     "x": 2,
+     "y": 2
+    }
+   ]
+  },
+  "elite": {
+   "tier": "C",
+   "title": "睿娜妲．格萊斯克重抽",
+   "opMark": false
+  }
+ },
+ {
+  "rank": 38,
+  "name": "金曲製造機 剎雅",
+  "tier": "D",
+  "avgPlace": 5.23,
+  "top4": 35.53,
+  "winRate": 8.04,
+  "pickRate": 0.01,
+  "games": 5849,
+  "units": [
+   "剎雅",
+   "悟空",
+   "吉茵珂絲",
+   "希瓦娜",
+   "好運姐",
+   "加里歐",
+   "路西恩",
+   "安妮"
+  ],
+  "carries": [
+   {
+    "unit": "剎雅",
+    "items": [
+     "無盡之刃",
+     "精進之矛",
+     "最後耳語"
+    ]
+   },
+   {
+    "unit": "悟空",
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "unit": "吉茵珂絲",
+    "items": [
+     "鬼索的狂暴之刃",
+     "無盡之刃",
+     "最後耳語"
+    ]
+   }
+  ],
+  "opTier": "D",
+  "opRank": 46,
+  "score": 2.77,
+  "top2": 16,
+  "level": 8,
+  "reroll": false,
+  "difficulty": 3,
+  "lineup": [
+   {
+    "name": "剎雅",
+    "star": 2,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "無盡之刃",
+     "精進之矛",
+     "最後耳語"
+    ]
+   },
+   {
+    "name": "悟空",
+    "star": 2,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "name": "吉茵珂絲",
+    "star": 2,
+    "role": "other",
+    "core": true,
+    "items": [
+     "鬼索的狂暴之刃",
+     "無盡之刃",
+     "最後耳語"
+    ]
+   },
+   {
+    "name": "希瓦娜",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "name": "好運姐",
+    "star": 1,
+    "role": "cap",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "加里歐",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "路西恩",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "安妮",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "bbfa3ccab0e50d6b8e75a736f4ba60ed",
+  "board": {
+   "level": 8,
+   "units": [
+    {
+     "name": "伊莉絲",
      "x": 6,
      "y": 4
     },
     {
-     "name": "瑟菈紛",
+     "name": "賽特",
      "x": 2,
+     "y": 4
+    },
+    {
+     "name": "路西恩",
+     "x": 6,
      "y": 1
+    },
+    {
+     "name": "加里歐",
+     "x": 3,
+     "y": 4
+    },
+    {
+     "name": "斯溫",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "吉茵珂絲",
+     "x": 7,
+     "y": 1
+    },
+    {
+     "name": "希瓦娜",
+     "x": 5,
+     "y": 4
+    },
+    {
+     "name": "蒙多醫生",
+     "x": 1,
+     "y": 4
     }
    ]
   }
  },
  {
-  "rank": 42,
+  "rank": 39,
   "name": "迅捷先鋒 婕莉",
   "tier": "D",
   "avgPlace": 5.27,
-  "top4": 34.39,
-  "winRate": 9.92,
-  "pickRate": 0.14,
-  "games": 47766,
+  "top4": 34.44,
+  "winRate": 9.74,
+  "pickRate": 0.12,
+  "games": 55445,
   "units": [
    "婕莉",
    "蒙多醫生",
@@ -7225,9 +6683,9 @@
    }
   ],
   "opTier": "D",
-  "opRank": 45,
+  "opRank": 41,
   "score": 2.73,
-  "top2": 16.9,
+  "top2": 16.7,
   "level": 9,
   "reroll": false,
   "difficulty": 3,
@@ -7364,202 +6822,220 @@
    ]
   },
   "elite": {
-   "tier": "S",
+   "tier": "B",
    "title": "電子舞曲婕莉高費陣容",
    "opMark": false
   }
  },
  {
-  "rank": 43,
-  "name": "True Damage 犽宿",
+  "rank": 40,
+  "name": "主唱 瑟菈紛",
   "tier": "D",
-  "avgPlace": 5.39,
-  "top4": 31.46,
-  "winRate": 7.46,
-  "pickRate": 0.01,
-  "games": 3741,
+  "avgPlace": 5.29,
+  "top4": 36.82,
+  "winRate": 9.41,
+  "pickRate": 0.02,
+  "games": 7260,
   "units": [
-   "犽宿",
-   "約瑞科",
-   "阿卡莉",
-   "犽凝",
-   "派克",
-   "艾克",
-   "姬亞娜",
-   "凱能"
+   "瑟菈紛",
+   "雷尼克頓",
+   "伊羅旖",
+   "賽特",
+   "加里歐",
+   "斯溫",
+   "伊莉絲"
   ],
   "carries": [
    {
-    "unit": "犽宿",
+    "unit": "瑟菈紛",
     "items": [
-     "無盡之刃",
-     "嗜血者",
-     "史特拉克手套"
+     "黑魔禁書",
+     "精進之矛",
+     "寶石手套"
     ]
    },
    {
-    "unit": "約瑞科",
+    "unit": "雷尼克頓",
     "items": [
-     "均等法衣",
+     "適性神盔",
+     "正義手套",
+     "泰坦的決意"
+    ]
+   },
+   {
+    "unit": "伊羅旖",
+    "items": [
+     "保衛者之誓",
      "石像鬼磐核",
      "振奮盔甲"
     ]
    }
   ],
   "opTier": "D",
-  "opRank": 51,
-  "score": 2.61,
-  "top2": 13.7,
-  "level": 8,
-  "reroll": false,
-  "difficulty": 2,
+  "opRank": 44,
+  "score": 2.71,
+  "top2": 18.5,
+  "level": 7,
+  "reroll": true,
+  "difficulty": 1,
   "lineup": [
    {
-    "name": "犽宿",
-    "star": 2,
+    "name": "瑟菈紛",
+    "star": 3,
     "role": "carry",
     "core": true,
     "items": [
-     "無盡之刃",
-     "嗜血者",
-     "史特拉克手套"
+     "黑魔禁書",
+     "精進之矛",
+     "寶石手套"
     ]
    },
    {
-    "name": "約瑞科",
-    "star": 2,
+    "name": "雷尼克頓",
+    "star": 3,
     "role": "tank",
     "core": true,
     "items": [
-     "均等法衣",
+     "適性神盔",
+     "正義手套",
+     "泰坦的決意"
+    ]
+   },
+   {
+    "name": "伊羅旖",
+    "star": 3,
+    "role": "other",
+    "core": true,
+    "items": [
+     "保衛者之誓",
      "石像鬼磐核",
      "振奮盔甲"
     ]
    },
    {
-    "name": "阿卡莉",
-    "star": 1,
-    "role": "cap",
-    "core": false,
-    "items": [
-     "寶石手套",
-     "正義手套",
-     "夜色緣界"
-    ]
-   },
-   {
-    "name": "犽凝",
-    "star": 2,
+    "name": "賽特",
+    "star": 3,
     "role": "other",
-    "core": false,
-    "items": [
-     "泰坦的決意",
-     "正義手套",
-     "嗜血者"
-    ]
-   },
-   {
-    "name": "派克",
-    "star": 1,
-    "role": "other",
-    "core": false,
+    "core": true,
     "items": []
    },
    {
-    "name": "艾克",
+    "name": "加里歐",
     "star": 2,
     "role": "other",
     "core": false,
     "items": []
    },
    {
-    "name": "姬亞娜",
+    "name": "斯溫",
     "star": 2,
     "role": "other",
     "core": false,
     "items": []
    },
    {
-    "name": "凱能",
-    "star": 2,
+    "name": "伊莉絲",
+    "star": 3,
     "role": "other",
     "core": false,
     "items": []
    }
   ],
-  "opggId": "5418b5759ea5a975f441f43eedce6984"
+  "opggId": "fe20a81559d8d7c104df2452fec73588",
+  "board": {
+   "level": 7,
+   "units": [
+    {
+     "name": "伊莉絲",
+     "x": 6,
+     "y": 4
+    },
+    {
+     "name": "賽特",
+     "x": 7,
+     "y": 4
+    },
+    {
+     "name": "伊羅旖",
+     "x": 5,
+     "y": 4
+    },
+    {
+     "name": "雷尼克頓",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "馬爾札哈",
+     "x": 6,
+     "y": 1
+    },
+    {
+     "name": "斯溫",
+     "x": 3,
+     "y": 4
+    },
+    {
+     "name": "瑟菈紛",
+     "x": 7,
+     "y": 1
+    }
+   ]
+  }
  },
  {
-  "rank": 44,
-  "name": "奧術大師 梅爾",
+  "rank": 41,
+  "name": "保鑣 好運姐",
   "tier": "D",
-  "avgPlace": 5.46,
-  "top4": 31.15,
-  "winRate": 4.08,
-  "pickRate": 0.02,
-  "games": 5563,
+  "avgPlace": 5.37,
+  "top4": 32.42,
+  "winRate": 11.87,
+  "pickRate": 0.01,
+  "games": 5478,
   "units": [
-   "梅爾",
-   "弗拉迪米爾",
+   "好運姐",
+   "蒙多醫生",
+   "努努和威朗普",
+   "雷歐娜",
+   "逆命",
    "銳兒",
-   "斯溫",
-   "安妮",
-   "卡爾瑟斯",
-   "希瓦娜",
-   "柔依"
+   "加里歐",
+   "卡桑帝",
+   "路西恩"
   ],
   "carries": [
    {
-    "unit": "梅爾",
+    "unit": "好運姐",
     "items": [
-     "寶石手套",
+     "無盡之刃",
      "精進之矛",
-     "虛空之杖"
-    ]
-   },
-   {
-    "unit": "弗拉迪米爾",
-    "items": [
-     "寶石手套",
-     "精進之矛",
-     "藍Buff"
+     "最後耳語"
     ]
    }
   ],
   "opTier": "D",
-  "opRank": 52,
-  "score": 2.54,
-  "top2": 10.1,
+  "opRank": 43,
+  "score": 2.63,
+  "top2": 18.5,
   "level": 9,
   "reroll": false,
-  "difficulty": 2,
+  "difficulty": 3,
   "lineup": [
    {
-    "name": "梅爾",
+    "name": "好運姐",
     "star": 2,
     "role": "carry",
     "core": true,
     "items": [
-     "寶石手套",
+     "無盡之刃",
      "精進之矛",
-     "虛空之杖"
+     "最後耳語"
     ]
    },
    {
-    "name": "弗拉迪米爾",
-    "star": 1,
+    "name": "蒙多醫生",
+    "star": 2,
     "role": "cap",
-    "core": true,
-    "items": [
-     "寶石手套",
-     "精進之矛",
-     "藍Buff"
-    ]
-   },
-   {
-    "name": "銳兒",
-    "star": 1,
-    "role": "tank",
     "core": false,
     "items": [
      "石像鬼磐核",
@@ -7568,52 +7044,300 @@
     ]
    },
    {
-    "name": "斯溫",
+    "name": "努努和威朗普",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": [
+     "竊賊手套"
+    ]
+   },
+   {
+    "name": "雷歐娜",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": [
+     "石像鬼磐核",
+     "振奮盔甲",
+     "好戰者鎧甲"
+    ]
+   },
+   {
+    "name": "逆命",
     "star": 2,
     "role": "other",
     "core": true,
     "items": []
    },
    {
-    "name": "安妮",
+    "name": "銳兒",
     "star": 2,
     "role": "other",
     "core": false,
     "items": []
    },
    {
-    "name": "卡爾瑟斯",
+    "name": "加里歐",
     "star": 2,
     "role": "other",
     "core": false,
     "items": []
    },
    {
-    "name": "希瓦娜",
+    "name": "卡桑帝",
     "star": 2,
     "role": "other",
     "core": false,
     "items": []
    },
    {
-    "name": "柔依",
+    "name": "路西恩",
+    "star": 1,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "d65dd2db3f28639f160b9a0f0b0ad7be",
+  "board": {
+   "level": 9,
+   "units": [
+    {
+     "name": "路西恩",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "加里歐",
+     "x": 3,
+     "y": 4
+    },
+    {
+     "name": "卡桑帝",
+     "x": 6,
+     "y": 4
+    },
+    {
+     "name": "雷歐娜",
+     "x": 2,
+     "y": 4
+    },
+    {
+     "name": "蒙多醫生",
+     "x": 1,
+     "y": 4
+    },
+    {
+     "name": "好運姐",
+     "x": 7,
+     "y": 1
+    },
+    {
+     "name": "努努和威朗普",
+     "x": 7,
+     "y": 4
+    },
+    {
+     "name": "銳兒",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "逆命",
+     "x": 6,
+     "y": 1
+    },
+    {
+     "name": "訓練假人",
+     "x": 5,
+     "y": 4
+    }
+   ]
+  }
+ },
+ {
+  "rank": 42,
+  "name": "主唱 艾希",
+  "tier": "D",
+  "avgPlace": 5.38,
+  "top4": 34.96,
+  "winRate": 6.82,
+  "pickRate": 0.02,
+  "games": 10630,
+  "units": [
+   "艾希",
+   "伊羅旖",
+   "雷尼克頓",
+   "瑟菈紛",
+   "塔里克",
+   "巴德",
+   "布郎姆"
+  ],
+  "carries": [
+   {
+    "unit": "艾希",
+    "items": [
+     "鬼索的狂暴之刃",
+     "無盡之刃",
+     "最後耳語"
+    ]
+   },
+   {
+    "unit": "伊羅旖",
+    "items": [
+     "保衛者之誓",
+     "石像鬼磐核",
+     "振奮盔甲"
+    ]
+   },
+   {
+    "unit": "雷尼克頓",
+    "items": [
+     "適性神盔",
+     "正義手套",
+     "石像鬼磐核"
+    ]
+   },
+   {
+    "unit": "瑟菈紛",
+    "items": [
+     "黑魔禁書",
+     "精進之矛",
+     "虛空之杖"
+    ]
+   }
+  ],
+  "opTier": "D",
+  "opRank": 49,
+  "score": 2.62,
+  "top2": 15.4,
+  "level": 7,
+  "reroll": true,
+  "difficulty": 1,
+  "lineup": [
+   {
+    "name": "艾希",
+    "star": 3,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "鬼索的狂暴之刃",
+     "無盡之刃",
+     "最後耳語"
+    ]
+   },
+   {
+    "name": "伊羅旖",
+    "star": 3,
+    "role": "tank",
+    "core": true,
+    "items": [
+     "保衛者之誓",
+     "石像鬼磐核",
+     "振奮盔甲"
+    ]
+   },
+   {
+    "name": "雷尼克頓",
+    "star": 3,
+    "role": "other",
+    "core": true,
+    "items": [
+     "適性神盔",
+     "正義手套",
+     "石像鬼磐核"
+    ]
+   },
+   {
+    "name": "瑟菈紛",
+    "star": 3,
+    "role": "other",
+    "core": true,
+    "items": [
+     "黑魔禁書",
+     "精進之矛",
+     "虛空之杖"
+    ]
+   },
+   {
+    "name": "塔里克",
+    "star": 3,
+    "role": "other",
+    "core": true,
+    "items": []
+   },
+   {
+    "name": "巴德",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "布郎姆",
     "star": 2,
     "role": "other",
     "core": false,
     "items": []
    }
   ],
-  "opggId": "8ef7c4cb8ec13d91251c162e625c9edc"
+  "opggId": "9c44f86159c7e98581bcbfea81f9594d",
+  "board": {
+   "level": 7,
+   "units": [
+    {
+     "name": "塔里克",
+     "x": 3,
+     "y": 2
+    },
+    {
+     "name": "艾希",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "伊羅旖",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "雷尼克頓",
+     "x": 2,
+     "y": 3
+    },
+    {
+     "name": "巴德",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "name": "布郎姆",
+     "x": 1,
+     "y": 3
+    },
+    {
+     "name": "加里歐",
+     "x": 1,
+     "y": 2
+    },
+    {
+     "name": "邦哥鼓",
+     "x": 2,
+     "y": 2
+    }
+   ]
+  }
  },
  {
-  "rank": 45,
+  "rank": 43,
   "name": "K/DA 阿璃",
   "tier": "D",
-  "avgPlace": 5.83,
-  "top4": 23.53,
-  "winRate": 3.33,
+  "avgPlace": 5.72,
+  "top4": 25.57,
+  "winRate": 3.21,
   "pickRate": 0.03,
-  "games": 9453,
+  "games": 12222,
   "units": [
    "阿璃",
    "雷歐娜",
@@ -7621,8 +7345,8 @@
    "凱莎",
    "妮可",
    "莉莉亞",
-   "伊芙琳",
-   "古拉格斯"
+   "古拉格斯",
+   "伊芙琳"
   ],
   "carries": [
    {
@@ -7635,9 +7359,9 @@
    }
   ],
   "opTier": "D",
-  "opRank": 53,
-  "score": 2.17,
-  "top2": 7.1,
+  "opRank": 50,
+  "score": 2.28,
+  "top2": 7.8,
   "level": 8,
   "reroll": true,
   "difficulty": 2,
@@ -7701,14 +7425,14 @@
     "items": []
    },
    {
-    "name": "伊芙琳",
-    "star": 2,
+    "name": "古拉格斯",
+    "star": 3,
     "role": "other",
-    "core": false,
+    "core": true,
     "items": []
    },
    {
-    "name": "古拉格斯",
+    "name": "伊芙琳",
     "star": 2,
     "role": "other",
     "core": false,
@@ -7731,17 +7455,22 @@
     },
     {
      "name": "古拉格斯",
-     "x": 5,
+     "x": 2,
      "y": 4
     },
     {
      "name": "伊芙琳",
-     "x": 3,
-     "y": 1
+     "x": 5,
+     "y": 4
     },
     {
      "name": "凱莎",
-     "x": 5,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "name": "阿璃",
+     "x": 1,
      "y": 1
     },
     {
@@ -7751,13 +7480,161 @@
     },
     {
      "name": "阿卡莉",
+     "x": 2,
+     "y": 3
+    }
+   ]
+  }
+ },
+ {
+  "rank": 44,
+  "name": "奧術大師 梅爾",
+  "tier": "D",
+  "avgPlace": 5.81,
+  "top4": 24.99,
+  "winRate": 2.99,
+  "pickRate": 0.02,
+  "games": 8472,
+  "units": [
+   "梅爾",
+   "銳兒",
+   "弗拉迪米爾",
+   "斯溫",
+   "安妮",
+   "卡爾瑟斯",
+   "加里歐",
+   "柔依"
+  ],
+  "carries": [
+   {
+    "unit": "梅爾",
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "虛空之杖"
+    ]
+   }
+  ],
+  "opTier": "D",
+  "opRank": 51,
+  "score": 2.19,
+  "top2": 7.5,
+  "level": 8,
+  "reroll": false,
+  "difficulty": 2,
+  "lineup": [
+   {
+    "name": "梅爾",
+    "star": 2,
+    "role": "carry",
+    "core": true,
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "虛空之杖"
+    ]
+   },
+   {
+    "name": "銳兒",
+    "star": 1,
+    "role": "tank",
+    "core": false,
+    "items": [
+     "石像鬼磐核",
+     "好戰者鎧甲",
+     "振奮盔甲"
+    ]
+   },
+   {
+    "name": "弗拉迪米爾",
+    "star": 1,
+    "role": "cap",
+    "core": false,
+    "items": [
+     "寶石手套",
+     "精進之矛",
+     "藍Buff"
+    ]
+   },
+   {
+    "name": "斯溫",
+    "star": 2,
+    "role": "other",
+    "core": true,
+    "items": []
+   },
+   {
+    "name": "安妮",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "卡爾瑟斯",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "加里歐",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   },
+   {
+    "name": "柔依",
+    "star": 2,
+    "role": "other",
+    "core": false,
+    "items": []
+   }
+  ],
+  "opggId": "8ef7c4cb8ec13d91251c162e625c9edc",
+  "board": {
+   "level": 8,
+   "units": [
+    {
+     "name": "卡爾瑟斯",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "name": "斯溫",
+     "x": 3,
+     "y": 4
+    },
+    {
+     "name": "梅爾",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "name": "希瓦娜",
      "x": 5,
+     "y": 4
+    },
+    {
+     "name": "瑟雷西",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "name": "努努和威朗普",
+     "x": 3,
+     "y": 3
+    },
+    {
+     "name": "銳兒",
+     "x": 4,
      "y": 2
     },
     {
-     "name": "蒙多醫生",
-     "x": 1,
-     "y": 4
+     "name": "弗拉迪米爾",
+     "x": 4,
+     "y": 3
     }
    ]
   }

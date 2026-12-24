@@ -1,75 +1,31 @@
 [
  {
-  "id": 39,
-  "title": "索娜高費陣容",
+  "id": 20,
+  "title": "海灘流行樂悠咪",
   "tier": "A",
   "opMark": false,
   "reroll": false,
-  "damage": "AP",
+  "damage": "Mixed",
   "carry": {
-   "name": "索娜",
-   "cost": 7,
+   "name": "悠咪",
+   "cost": 4,
    "traits": [
-    "製作人",
-    "合作"
+    "IllBeats",
+    "要不要來首安可曲"
    ]
   },
   "coreItems": [
-   "寶石手套",
-   "好戰者鎧甲",
    "石像鬼磐核",
-   "皇冠守衛"
-  ]
- },
- {
-  "id": 31,
-  "title": "心鋼之聲",
-  "tier": "A",
-  "opMark": false,
-  "reroll": false,
-  "damage": "AD",
-  "carry": {
-   "name": "犽凝",
-   "cost": 4,
-   "traits": [
-    "心鋼之聲",
-    "殺戮者"
-   ]
-  },
-  "coreItems": [
-   "無盡之刃",
-   "正義手套",
-   "黑魔禁書",
-   "好戰者鎧甲",
-   "石像鬼磐核"
-  ]
- },
- {
-  "id": 25,
-  "title": "4重裝戰士葛雷夫",
-  "tier": "A",
-  "opMark": false,
-  "reroll": false,
-  "damage": "AD",
-  "carry": {
-   "name": "葛雷夫",
-   "cost": 4,
-   "traits": [
-    "海灘流行樂",
-    "叛徒"
-   ]
-  },
-  "coreItems": [
-   "正義手套",
-   "水銀兜帽",
-   "保衛者之誓",
-   "好戰者鎧甲"
+   "皇冠守衛",
+   "振奮盔甲",
+   "寶石手套",
+   "打手連枷"
   ]
  },
  {
   "id": 26,
   "title": "達瑞文凱莎",
-  "tier": "B",
+  "tier": "A",
   "opMark": false,
   "reroll": true,
   "damage": "AD",
@@ -86,6 +42,52 @@
    "海妖之怒",
    "最後耳語",
    "保衛者之誓"
+  ]
+ },
+ {
+  "id": 16,
+  "title": "殺五社魔鬥凱薩",
+  "tier": "A",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AP",
+  "carry": {
+   "name": "約瑞科",
+   "cost": 4,
+   "traits": [
+    "殺五社",
+    "重裝戰士"
+   ]
+  },
+  "coreItems": [
+   "鬼索的狂暴之刃",
+   "虛空之杖",
+   "寶石手套",
+   "石像鬼磐核",
+   "夜色緣界"
+  ]
+ },
+ {
+  "id": 55,
+  "title": "歐羅拉 巴德/梅爾",
+  "tier": "A",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AP",
+  "carry": {
+   "name": "歐羅拉",
+   "cost": 4,
+   "traits": [
+    "Ionic Spark",
+    "叛徒"
+   ]
+  },
+  "coreItems": [
+   "正義手套",
+   "寶石手套",
+   "黑魔禁書",
+   "保衛者之誓",
+   "虛空之杖"
   ]
  },
  {
@@ -108,72 +110,6 @@
    "正義手套",
    "鬼索的狂暴之刃",
    "海妖之怒"
-  ]
- },
- {
-  "id": 16,
-  "title": "7殺五社凱爾",
-  "tier": "B",
-  "opMark": false,
-  "reroll": false,
-  "damage": "AP",
-  "carry": {
-   "name": "約瑞科",
-   "cost": 4,
-   "traits": [
-    "殺五社",
-    "重裝戰士"
-   ]
-  },
-  "coreItems": [
-   "鬼索的狂暴之刃",
-   "虛空之杖",
-   "寶石手套",
-   "石像鬼磐核"
-  ]
- },
- {
-  "id": 35,
-  "title": "英雄強化雷尼克頓",
-  "tier": "B",
-  "opMark": false,
-  "reroll": true,
-  "damage": "AD",
-  "carry": {
-   "name": "雷尼克頓",
-   "cost": 2,
-   "traits": [
-    "海灘流行樂",
-    "主唱"
-   ]
-  },
-  "coreItems": [
-   "嗜血者",
-   "泰坦的決意",
-   "鬼索的狂暴之刃",
-   "最後耳語",
-   "保衛者之誓"
-  ]
- },
- {
-  "id": 24,
-  "title": "要不要來首安可曲重抽",
-  "tier": "B",
-  "opMark": false,
-  "reroll": true,
-  "damage": "AD",
-  "carry": {
-   "name": "伊澤瑞爾",
-   "cost": 2,
-   "traits": [
-    "心鋼之聲",
-    "要不要來首安可曲"
-   ]
-  },
-  "coreItems": [
-   "無盡之刃",
-   "精進之矛",
-   "最後耳語"
   ]
  },
  {
@@ -200,49 +136,49 @@
   ]
  },
  {
-  "id": 29,
-  "title": "6重裝戰士",
+  "id": 35,
+  "title": "英雄強化雷尼克頓",
   "tier": "B",
   "opMark": false,
-  "reroll": false,
-  "damage": "Mixed",
+  "reroll": true,
+  "damage": "AD",
   "carry": {
-   "name": "札克",
-   "cost": 4,
+   "name": "雷尼克頓",
+   "cost": 2,
    "traits": [
     "海灘流行樂",
+    "主唱"
+   ]
+  },
+  "coreItems": [
+   "嗜血者",
+   "泰坦的決意",
+   "鬼索的狂暴之刃",
+   "最後耳語",
+   "保衛者之誓"
+  ]
+ },
+ {
+  "id": 38,
+  "title": "英雄強化歐拉夫",
+  "tier": "B",
+  "opMark": false,
+  "reroll": true,
+  "damage": "AD",
+  "carry": {
+   "name": "歐拉夫",
+   "cost": 1,
+   "traits": [
+    "殺五社",
+    "搖滾樂",
     "重裝戰士"
    ]
   },
   "coreItems": [
-   "寶石手套",
-   "藍Buff",
-   "大天使之杖",
-   "保衛者之誓",
-   "皇冠守衛"
-  ]
- },
- {
-  "id": 14,
-  "title": "睿娜妲．格萊斯克重抽",
-  "tier": "B",
-  "opMark": false,
-  "reroll": true,
-  "damage": "AP",
-  "carry": {
-   "name": "睿娜妲．格萊斯克",
-   "cost": 2,
-   "traits": [
-    "古典樂",
-    "編舞者"
-   ]
-  },
-  "coreItems": [
-   "精進之矛",
-   "大天使之杖",
-   "海克斯科技槍刃",
-   "好戰者鎧甲",
-   "日炎斗篷"
+   "鬼索的狂暴之刃",
+   "無盡之刃",
+   "打手連枷",
+   "均等法衣"
   ]
  },
  {
@@ -298,23 +234,6 @@
    "traits": [
     "心鋼之聲",
     "殺戮者"
-   ]
-  },
-  "coreItems": []
- },
- {
-  "id": 33,
-  "title": "姍娜重抽",
-  "tier": "C",
-  "opMark": false,
-  "reroll": true,
-  "damage": "AD",
-  "carry": {
-   "name": "姍娜",
-   "cost": 3,
-   "traits": [
-    "True Damage",
-    "金曲製造機"
    ]
   },
   "coreItems": []
@@ -394,27 +313,26 @@
   ]
  },
  {
-  "id": 38,
-  "title": "英雄強化歐拉夫",
+  "id": 29,
+  "title": "6重裝戰士",
   "tier": "C",
   "opMark": false,
-  "reroll": true,
-  "damage": "AD",
+  "reroll": false,
+  "damage": "Mixed",
   "carry": {
-   "name": "歐拉夫",
-   "cost": 1,
+   "name": "札克",
+   "cost": 4,
    "traits": [
-    "殺五社",
-    "搖滾樂",
+    "海灘流行樂",
     "重裝戰士"
    ]
   },
   "coreItems": [
-   "鬼索的狂暴之刃",
-   "海妖之怒",
-   "無盡之刃",
-   "均等法衣",
-   "保衛者之誓"
+   "寶石手套",
+   "藍Buff",
+   "大天使之杖",
+   "保衛者之誓",
+   "皇冠守衛"
   ]
  },
  {
@@ -438,6 +356,28 @@
    "打手連枷",
    "精進之矛",
    "振奮盔甲"
+  ]
+ },
+ {
+  "id": 39,
+  "title": "索娜高費陣容",
+  "tier": "+",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AP",
+  "carry": {
+   "name": "索娜",
+   "cost": 7,
+   "traits": [
+    "製作人",
+    "合作"
+   ]
+  },
+  "coreItems": [
+   "寶石手套",
+   "好戰者鎧甲",
+   "石像鬼磐核",
+   "皇冠守衛"
   ]
  },
  {
@@ -574,5 +514,27 @@
    ]
   },
   "coreItems": []
+ },
+ {
+  "id": 41,
+  "title": "馬爾札哈巴龍納什",
+  "tier": "+",
+  "opMark": false,
+  "reroll": false,
+  "damage": "Mixed",
+  "carry": {
+   "name": "巴龍納什",
+   "cost": 7,
+   "traits": [
+    "一怪樂團"
+   ]
+  },
+  "coreItems": [
+   "精進之矛",
+   "死亡之帽",
+   "保衛者之誓",
+   "無盡之刃",
+   "正義手套"
+  ]
  }
 ]
