@@ -45,29 +45,6 @@
   ]
  },
  {
-  "id": 16,
-  "title": "殺五社魔鬥凱薩",
-  "tier": "A",
-  "opMark": false,
-  "reroll": false,
-  "damage": "AP",
-  "carry": {
-   "name": "約瑞科",
-   "cost": 4,
-   "traits": [
-    "殺五社",
-    "重裝戰士"
-   ]
-  },
-  "coreItems": [
-   "鬼索的狂暴之刃",
-   "虛空之杖",
-   "寶石手套",
-   "石像鬼磐核",
-   "夜色緣界"
-  ]
- },
- {
   "id": 55,
   "title": "歐羅拉 巴德/梅爾",
   "tier": "A",
