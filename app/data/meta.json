@@ -2,7 +2,7 @@
  "patch": "19.2b",
  "set": 19,
  "riotVersion": "16.24.1",
- "updatedAt": "2026-12-27T22:18:24.297Z",
+ "updatedAt": "2026-12-31T06:24:21.347Z",
  "title": "TFT棋組19強勢陣容與道具配置（19.2b版本）",
  "sources": {
   "comps": "https://op.gg/zh-tw/tft/meta-trends/comps.md",
@@ -10,9 +10,9 @@
   "items": "https://op.gg/zh-tw/tft/meta-trends/item.md"
  },
  "counts": {
-  "comps": 43,
+  "comps": 42,
   "augments": 344,
   "items": 145,
-  "champions": 62
+  "champions": 63
  }
 }

@@ -1,25 +1,47 @@
 [
  {
-  "id": 20,
-  "title": "海灘流行樂悠咪",
-  "tier": "A",
+  "id": 55,
+  "title": "歐羅拉 巴德/梅爾",
+  "tier": "S",
   "opMark": false,
   "reroll": false,
-  "damage": "Mixed",
+  "damage": "AP",
   "carry": {
-   "name": "悠咪",
+   "name": "歐羅拉",
    "cost": 4,
    "traits": [
-    "IllBeats",
-    "要不要來首安可曲"
+    "Ionic Spark",
+    "叛徒"
    ]
   },
   "coreItems": [
-   "石像鬼磐核",
-   "皇冠守衛",
-   "振奮盔甲",
+   "正義手套",
    "寶石手套",
-   "打手連枷"
+   "黑魔禁書",
+   "保衛者之誓",
+   "虛空之杖"
+  ]
+ },
+ {
+  "id": 56,
+  "title": "弗拉迪米爾高費陣容",
+  "tier": "A",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AP",
+  "carry": {
+   "name": "弗拉迪米爾",
+   "cost": 5,
+   "traits": [
+    "古典樂",
+    "奧術大師"
+   ]
+  },
+  "coreItems": [
+   "精進之矛",
+   "皇冠守衛",
+   "石像鬼磐核",
+   "振奮盔甲"
   ]
  },
  {
@@ -45,26 +67,49 @@
   ]
  },
  {
-  "id": 55,
-  "title": "歐羅拉 巴德/梅爾",
+  "id": 20,
+  "title": "海灘流行樂悠咪",
   "tier": "A",
   "opMark": false,
   "reroll": false,
-  "damage": "AP",
+  "damage": "Mixed",
   "carry": {
-   "name": "歐羅拉",
+   "name": "悠咪",
    "cost": 4,
    "traits": [
-    "Ionic Spark",
-    "叛徒"
+    "IllBeats",
+    "要不要來首安可曲"
    ]
   },
   "coreItems": [
-   "正義手套",
+   "石像鬼磐核",
+   "皇冠守衛",
+   "振奮盔甲",
    "寶石手套",
+   "打手連枷"
+  ]
+ },
+ {
+  "id": 31,
+  "title": "心鋼之聲",
+  "tier": "A",
+  "opMark": false,
+  "reroll": false,
+  "damage": "AD",
+  "carry": {
+   "name": "犽凝",
+   "cost": 4,
+   "traits": [
+    "心鋼之聲",
+    "殺戮者"
+   ]
+  },
+  "coreItems": [
+   "無盡之刃",
+   "正義手套",
    "黑魔禁書",
-   "保衛者之誓",
-   "虛空之杖"
+   "好戰者鎧甲",
+   "石像鬼磐核"
   ]
  },
  {
